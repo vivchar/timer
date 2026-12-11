@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <title>Training program in Fitmer</title>
+  <!-- Страница ссылки на программу тренировок (docs/specs/training-programs.md),
+       по образцу /workout. Данные программы — во фрагменте (#…), сервер их не
+       видит, поэтому превью в мессенджерах общее. Таймера здесь нет намеренно:
+       только название, дни, «Открыть в Fitmer» и сторы. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="A training program for you in Fitmer">
+  <meta property="og:description" content="Open this day-by-day training program in Fitmer, the interval timer for HIIT.">
+  <meta property="og:image" content="https://fitmer.web.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fitmer.web.app/og-image.png">
+  <link rel="icon" href="/favicon.png">
+  <style>
+    :root {
+      --bg: #0E0F12;
+      --surface: #17191E;
+      --line: #262A31;
+      --text: #E7E9EC;
+      --muted: #9AA3AD;
+      --green: #4BDE7F;
+      --on-green: #0B1A10;
+      --hue: #4BDE7F;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text);
+      font: 500 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { min-height: 100vh; min-height: 100dvh; max-width: 440px; margin: 0 auto;
+      padding: 40px 16px calc(32px + env(safe-area-inset-bottom));
+      display: flex; flex-direction: column; gap: 20px; }
+    .mark { font: 800 22px/1 system-ui, -apple-system, sans-serif; letter-spacing: .04em; }
+    .mark b { color: var(--green); font-weight: 800; }
+    .card { background: var(--surface); border: 1px solid var(--line);
+      border-top: 3px solid var(--hue); border-radius: 20px; padding: 20px; }
+    .mode { color: var(--hue); font-weight: 700; font-size: 13px;
+      letter-spacing: .08em; text-transform: uppercase; }
+    .name { font-size: 26px; font-weight: 800; line-height: 1.2; margin: 6px 0 10px;
+      overflow-wrap: anywhere; }
+    .params { color: var(--muted); font-size: 15px; }
+    .days { list-style: none; margin: 16px 0 0; padding: 0;
+      border-top: 1px solid var(--line); }
+    .days li { display: flex; align-items: baseline; gap: 10px; padding: 9px 0;
+      border-bottom: 1px solid var(--line); font-size: 15px; }
+    .days li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .days .d { flex: none; min-width: 52px; color: var(--muted);
+      font-variant-numeric: tabular-nums; }
+    .days .w { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .days .k { font-weight: 700; }
+    .days .wn { color: var(--muted); }
+    .days .t { flex: none; font: 600 15px/1.45 ui-monospace, "SF Mono", Menlo, monospace;
+      font-variant-numeric: tabular-nums; }
+    .days li.rest .w { color: var(--muted); }
+    p { margin: 0; color: var(--muted); }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 52px; border-radius: 16px; font-weight: 700; font-size: 17px;
+      text-decoration: none; border: 1px solid var(--line); color: var(--text);
+      background: var(--surface); }
+    .btn.primary { background: var(--green); color: var(--on-green); border-color: var(--green); }
+    .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stores .btn { font-size: 15px; }
+    .hint { font-size: 14px; text-align: center; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-label="Fitmer">FIT<b>MER</b></div>
+
+    <section class="card" id="card">
+      <div class="mode" id="mode" data-t="label"></div>
+      <div class="name" id="name" data-t="genericTitle"></div>
+      <div class="params" id="params"></div>
+      <ol class="days" id="days" hidden></ol>
+    </section>
+
+    <p id="lead" data-t="lead"></p>
+
+    <a class="btn primary" id="open" href="#" hidden data-t="open"></a>
+
+    <div class="stores">
+      <a class="btn" id="appstore" href="/go?ch=program">App Store</a>
+      <a class="btn" id="play" href="/go?ch=program">Google Play</a>
+    </div>
+    <p class="hint" id="hint" hidden></p>
+  </main>
+
+  <script>
+  (function () {
+    function ruPlural(n, one, few, many) {
+      var m10 = n % 10, m100 = n % 100;
+      return m10 === 1 && m100 !== 11 ? one
+        : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many;
+    }
+    var T = {
+      en: {
+        label: 'Program',
+        genericTitle: 'Training program in Fitmer',
+        lead: 'Fitmer is an interval timer for HIIT. Open this program in the app — it will lead you day by day.',
+        open: 'Open in Fitmer',
+        hintIos: 'Just installed Fitmer? Tap the link in your message again to open the program.',
+        hintDesktop: 'Open this link on your phone to start the program in Fitmer.',
+        workouts: function (n) { return n + (n === 1 ? ' workout' : ' workouts'); },
+        restDays: function (n) { return n + (n === 1 ? ' rest day' : ' rest days'); },
+        day: function (n) { return 'Day ' + n; },
+        rest: 'Rest'
+      },
+      ru: {
+        label: 'Программа',
+        genericTitle: 'Программа тренировок в Fitmer',
+        lead: 'Fitmer — интервальный таймер для тренировок. Откройте программу в приложении, оно поведёт вас по дням.',
+        open: 'Открыть в Fitmer',
+        hintIos: 'Только что поставили Fitmer? Нажмите ссылку в сообщении ещё раз, чтобы открыть программу.',
+        hintDesktop: 'Откройте эту ссылку на телефоне, чтобы начать программу в Fitmer.',
+        workouts: function (n) { return n + ' ' + ruPlural(n, 'тренировка', 'тренировки', 'тренировок'); },
+        restDays: function (n) { return n + ' ' + ruPlural(n, 'день', 'дня', 'дней') + ' отдыха'; },
+        day: function (n) { return 'День ' + n; },
+        rest: 'Отдых'
+      }
+    };
+    var lang = /^(ru|uk|be|kk)\b/i.test(navigator.language || '') ? 'ru' : 'en';
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      el.textContent = t[el.getAttribute('data-t')];
+    });
+
+    // Цвета и имена режимов — как в приложении (DS fm-hue-*) и на /workout.
+    var MODES = {
+      tabata: { name: 'Tabata', hue: '#4BDE7F' },
+      emom: { name: 'EMOM', hue: '#5AB8FF' },
+      amrap: { name: 'AMRAP', hue: '#FFB547' },
+      fortime: { name: 'AFAP', hue: '#A98BFF' },
+      rounds: { name: 'Intervals', hue: '#3FD1C2' }
+    };
+
+    function mmss(s) {
+      var m = Math.floor(s / 60), r = s % 60;
+      return m + ':' + (r < 10 ? '0' : '') + r;
+    }
+
+    // Payload: фрагмент ссылки (…/program#<payload>) или ?d=<payload>.
+    var payload = new URLSearchParams(location.search).get('d') ||
+      location.hash.replace(/^#/, '');
+    // Тот же предел, что в приложении (kSharePayloadMaxLength): длиннее —
+    // не наша ссылка, не распаковываем и не передаём в приложение.
+    if (payload.length > 4096) payload = '';
+
+    var ua = navigator.userAgent || '';
+    var isAndroid = /android/i.test(ua);
+    // iPadOS притворяется Mac'ом с сенсором; Android — никогда не iOS.
+    var isIOS = !isAndroid && (/iphone|ipad|ipod/i.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+
+    // «Открыть в Fitmer». Universal Link внутри того же домена iOS не
+    // перехватывает, поэтому здесь не https, а схема/intent. Без приложения
+    // Android уходит в Play через /go (там же клик считается в GoatCounter).
+    var open = document.getElementById('open');
+    var playFallback = 'https://fitmer.web.app/go?ch=program';
+    if (payload && /^[A-Za-z0-9_-]+$/.test(payload)) {
+      if (isIOS) {
+        open.href = 'fitmer://program?d=' + payload;
+        open.hidden = false;
+      } else if (isAndroid) {
+        open.href = 'intent://program?d=' + payload +
+          '#Intent;scheme=fitmer;package=com.vivchar.fitmer;S.browser_fallback_url=' +
+          encodeURIComponent(playFallback) + ';end';
+        open.hidden = false;
+      }
+    }
+
+    // Сторы: на телефоне — только свой, на десктопе — оба.
+    var appstore = document.getElementById('appstore');
+    var play = document.getElementById('play');
+    if (isIOS) { play.hidden = true; appstore.parentElement.style.gridTemplateColumns = '1fr'; }
+    if (isAndroid) { appstore.hidden = true; play.parentElement.style.gridTemplateColumns = '1fr'; }
+
+    var hint = document.getElementById('hint');
+    if (isIOS) { hint.textContent = t.hintIos; hint.hidden = false; }
+    else if (!isAndroid) { hint.textContent = t.hintDesktop; hint.hidden = false; }
+
+    if (!payload) return;
+
+    function b64urlToBytes(s) {
+      s = s.replace(/-/g, '+').replace(/_/g, '/');
+      while (s.length % 4) s += '=';
+      var bin = atob(s), out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function inflate(bytes) {
+      if (typeof DecompressionStream === 'undefined') return Promise.reject();
+      var stream = new Blob([bytes]).stream()
+        .pipeThrough(new DecompressionStream('deflate-raw'));
+      return new Response(stream).text();
+    }
+
+    // Длительность тренировки пула, секунды; не посчитать — null.
+    // interval — та же арифметика, что plannedSeconds в приложении и на /workout;
+    // customInterval — сумма блоков с повторами циклов.
+    function seconds(c) {
+      if (!c) return null;
+      if (c.type === 'interval') {
+        var cycles = c.cycles || 1;
+        return (c.work + c.rest) * c.rounds * cycles +
+          (cycles - 1) * (c.restBetweenCycles || 0);
+      }
+      if (c.type === 'amrap' || c.type === 'fortime') return c.capSeconds;
+      if (c.type === 'customInterval') {
+        var sum = 0;
+        (c.items || []).forEach(function (it) {
+          if (it.type === 'block') sum += (it.block && it.block.duration) || 0;
+          else if (it.type === 'cycle') {
+            var one = 0;
+            (it.blocks || []).forEach(function (b) { one += b.duration || 0; });
+            sum += one * Math.max(1, it.rounds || 1);
+          }
+        });
+        return sum;
+      }
+      return null;
+    }
+
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+
+    // Те же пределы, что разбор в приложении (program_codec.dart): чужое —
+    // остаётся общий заголовок.
+    function valid(env) {
+      if (!env || env.v !== 1 || typeof env.i !== 'string') return false;
+      if (!/^[a-z0-9-]{1,32}$/.test(env.i)) return false;
+      if (!Array.isArray(env.w) || !env.w.length || env.w.length > 30) return false;
+      if (!Array.isArray(env.d) || !env.d.length || env.d.length > 90) return false;
+      var any = false;
+      for (var i = 0; i < env.d.length; i++) {
+        var d = env.d[i];
+        if (!Array.isArray(d) || d.length > 1) return false;
+        if (d.length) {
+          if (typeof d[0] !== 'number' || d[0] < 0 || d[0] >= env.w.length ||
+              !env.w[d[0]] || !MODES[env.w[d[0]].k]) return false;
+          any = true;
+        }
+      }
+      return any;
+    }
+
+    function render(env) {
+      if (!valid(env)) return;
+      var name = typeof env.n === 'string' ? env.n.trim() : '';
+      if (name) {
+        document.getElementById('name').textContent = name;
+        document.title = name + ' · Fitmer';
+      }
+      var work = 0;
+      env.d.forEach(function (d) { if (d.length) work++; });
+      var rest = env.d.length - work;
+      var parts = [t.workouts(work)];
+      if (rest) parts.push(t.restDays(rest));
+      document.getElementById('params').textContent = parts.join(' · ');
+
+      var list = document.getElementById('days');
+      env.d.forEach(function (d, i) {
+        var li = el('li');
+        li.appendChild(el('span', 'd', t.day(i + 1)));
+        if (!d.length) {
+          li.className = 'rest';
+          li.appendChild(el('span', 'w', t.rest));
+        } else {
+          var w = env.w[d[0]], m = MODES[w.k];
+          var box = el('span', 'w');
+          var k = el('span', 'k', m.name);
+          k.style.color = m.hue;
+          box.appendChild(k);
+          var wn = typeof w.n === 'string' ? w.n.trim() : '';
+          if (wn && wn !== m.name) box.appendChild(el('span', 'wn', ' · ' + wn));
+          li.appendChild(box);
+          var s = seconds(w.c);
+          if (s) li.appendChild(el('span', 't', mmss(s)));
+        }
+        list.appendChild(li);
+      });
+      list.hidden = false;
+    }
+
+    try {
+      inflate(b64urlToBytes(payload))
+        .then(function (json) {
+          if (json.length > 65536) return;  // как kShareJsonMaxLength
+          render(JSON.parse(json));
+        })
+        .catch(function () {});
+    } catch (e) {}
+  })();
+  </script>
+</body>
+</html>

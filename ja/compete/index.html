@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <!-- Шаблон страницы /compete для организаторов онлайн-турниров (docs/marketing/competition-pitch.md).
+       Собирается tools/web-site/build_landing.py: /compete (en) и /<lang>/compete/; строки c_* —
+       tools/web-site/i18n/<lang>.json. Стиль — лендинга (/landing/landing.css), здесь только рамки
+       телефонов и кнопки. Экраны — из кода приложения: test/competition/site_shots.dart →
+       site/compete/img/<lang>/*.webp. Не писать, что приложение бесплатное (правило владельца):
+       только код для участников, который раздаём сами. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>オンラインCrossFit大会向けタイマー入り証拠動画 · Fitmer</title>
+  <meta name="description" content="WodProofの代替に。選手がFitmerでWODを撮影すると、タイマー、名前、合言葉、録画時刻が映像に焼き込まれます。オンライン大会やCrossFit Openに。">
+  <meta name="keywords" content="証拠動画, タイマー付き動画, 動画 タイマー 表示, wodproof, wod proof, wodproof 代わり, オンライン大会 クロスフィット, クロスフィット オンライン大会, オンライン予選, 動画審査, crossfit open 動画, wod タイマー, クロスフィット タイマー アプリ, fitmer">
+  <link rel="canonical" href="https://fitmer.web.app/ja/compete/">
+  <link rel="alternate" hreflang="en" href="https://fitmer.web.app/compete">
+  <link rel="alternate" hreflang="ru" href="https://fitmer.web.app/ru/compete/">
+  <link rel="alternate" hreflang="uk" href="https://fitmer.web.app/uk/compete/">
+  <link rel="alternate" hreflang="de" href="https://fitmer.web.app/de/compete/">
+  <link rel="alternate" hreflang="es" href="https://fitmer.web.app/es/compete/">
+  <link rel="alternate" hreflang="fr" href="https://fitmer.web.app/fr/compete/">
+  <link rel="alternate" hreflang="pt" href="https://fitmer.web.app/pt/compete/">
+  <link rel="alternate" hreflang="it" href="https://fitmer.web.app/it/compete/">
+  <link rel="alternate" hreflang="nl" href="https://fitmer.web.app/nl/compete/">
+  <link rel="alternate" hreflang="da" href="https://fitmer.web.app/da/compete/">
+  <link rel="alternate" hreflang="nb" href="https://fitmer.web.app/nb/compete/">
+  <link rel="alternate" hreflang="cs" href="https://fitmer.web.app/cs/compete/">
+  <link rel="alternate" hreflang="hr" href="https://fitmer.web.app/hr/compete/">
+  <link rel="alternate" hreflang="hu" href="https://fitmer.web.app/hu/compete/">
+  <link rel="alternate" hreflang="tr" href="https://fitmer.web.app/tr/compete/">
+  <link rel="alternate" hreflang="id" href="https://fitmer.web.app/id/compete/">
+  <link rel="alternate" hreflang="ja" href="https://fitmer.web.app/ja/compete/">
+  <link rel="alternate" hreflang="ko" href="https://fitmer.web.app/ko/compete/">
+  <link rel="alternate" hreflang="th" href="https://fitmer.web.app/th/compete/">
+  <link rel="alternate" hreflang="ar" href="https://fitmer.web.app/ar/compete/">
+  <link rel="alternate" hreflang="x-default" href="https://fitmer.web.app/compete">
+  <meta property="og:url" content="https://fitmer.web.app/ja/compete/">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="theme-color" content="#1F242B">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="Fitmer — オンライン大会向けタイマー入り証拠動画">
+  <meta property="og:description" content="タイマー、選手名、合言葉、録画時刻を撮影中に映像へ焼き込みます。オンライン予選向けのWodProof代替。">
+  <meta property="og:image" content="https://fitmer.web.app/og-image.png">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preload" href="/landing/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/landing/fonts/Oswald.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/landing/landing.css?v=adf97b1a3f">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Fitmer", "applicationCategory": "HealthApplication", "operatingSystem": "iOS, Android", "url": "https://fitmer.web.app/ja/compete/", "description": "証拠動画を撮れるインターバルタイマー。タイマー、選手名、合言葉、録画時刻を撮影中に映像へ焼き込みます。オンラインCrossFit大会向け。", "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "FitmerとWodProofの違いは？", "acceptedAnswer": {"@type": "Answer", "text": "目的は同じで、審判向けにタイマー入りでワークアウトを撮影することです。Fitmerはさらに選手名、大会の合言葉、モード、ラウンドを焼き込み、下部に録画IDとUTCの録画時刻のスタンプを入れます。時刻はスマホの時計ではなくネットワークから取得します。"}}, {"@type": "Question", "name": "オンライン大会の証拠動画はどう撮ればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "Fitmerで大会モードをオンにし、全身と器具がフレームに入るようにスマホを横に置いてRECをタップします。名乗って重量を見せたら「タイマー開始」をタップ。カウントダウンのあとワークアウトが始まり、動画はスマホの写真アプリに保存されます。"}}, {"@type": "Question", "name": "この動画の時刻やタイマーを偽造することはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "タイマーは映像内で0:00から一時停止もリセットもなく進むため、カットすると数字が飛びます。スタンプの録画時刻はタイムサーバーから取得するので、スマホの時計を変えても影響しません。"}}, {"@type": "Question", "name": "どのWOD形式に対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "AMRAP、For Time、EMOM、Tabata、インターバルです。映像の時計は常に0:00からの合計時間をカウントアップし、モードとラウンドは数字の上に表示されます。"}}, {"@type": "Question", "name": "対応しているスマホは？", "acceptedAnswer": {"@type": "Answer", "text": "iPhoneとAndroidで、縦向き・横向きどちらでも使えます。Fitmerは2020年からApp StoreとGoogle Playで配信しています。"}}]}]}</script>
+  <script>window.FITMER_LANGS = {"cur": "ja", "pages": {"en": {"u": "/compete", "t": "English version →"}, "ru": {"u": "/ru/compete/", "t": "Есть русская версия →"}, "uk": {"u": "/uk/compete/", "t": "Читати українською →"}, "de": {"u": "/de/compete/", "t": "Auf Deutsch lesen →"}, "es": {"u": "/es/compete/", "t": "Versión en español →"}, "fr": {"u": "/fr/compete/", "t": "Lire en français →"}, "pt": {"u": "/pt/compete/", "t": "Versão em português →"}, "it": {"u": "/it/compete/", "t": "Leggi in italiano →"}, "nl": {"u": "/nl/compete/", "t": "Lees in het Nederlands →"}, "da": {"u": "/da/compete/", "t": "Læs på dansk →"}, "nb": {"u": "/nb/compete/", "t": "Les på norsk →"}, "cs": {"u": "/cs/compete/", "t": "Číst česky →"}, "hr": {"u": "/hr/compete/", "t": "Čitaj na hrvatskom →"}, "hu": {"u": "/hu/compete/", "t": "Olvasd magyarul →"}, "tr": {"u": "/tr/compete/", "t": "Türkçe oku →"}, "id": {"u": "/id/compete/", "t": "Baca dalam bahasa Indonesia →"}, "ja": {"u": "/ja/compete/", "t": "日本語版はこちら →"}, "ko": {"u": "/ko/compete/", "t": "한국어로 보기 →"}, "th": {"u": "/th/compete/", "t": "อ่านเป็นภาษาไทย →"}, "ar": {"u": "/ar/compete/", "t": "اقرأ بالعربية →"}}};</script>
+  <script src="/landing/lang.js?v=6fffc10b47" defer></script>
+  <style>
+    /* Кнопки — как липкая кнопка стора лендинга (.mbar). */
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; text-shadow: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 26px; border-radius: 999px;
+      font-size: 16px; font-weight: 900; letter-spacing: .3px; text-decoration: none; white-space: nowrap; }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn--primary { background: var(--brand); color: var(--on-brand) !important; box-shadow: var(--rim-accent); }
+    .btn--primary:hover { background: #5FE58D; }
+    .btn--sec { background: var(--surface); color: var(--ink) !important; box-shadow: var(--rim-control); }
+    .btn--sec:hover { background: var(--surface-2); }
+    .top .pill svg { color: var(--brand); }
+
+    /* Телефон — как центральный в веере лендинга: корпус, скругление, Dynamic Island. */
+    .dev { position: relative; flex: none; width: 272px; aspect-ratio: 390 / 844; padding: 9px; border-radius: 46px; background: #0F1318;
+      box-shadow: 0 40px 90px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.08); }
+    .dev .scr { position: relative; width: 100%; height: 100%; border-radius: 37px; overflow: hidden; background: #000; }
+    .dev .scr img { width: 100%; height: 100%; object-fit: cover; }
+    .dev .isl { position: absolute; z-index: 2; left: 50%; top: 1.4%; width: 32%; height: 4.4%; transform: translateX(-50%); border-radius: 999px; background: #000; }
+    .dev.land { width: min(100%, 600px); aspect-ratio: 844 / 390; border-radius: 40px; padding: 8px; }
+    .dev.land .scr { border-radius: 33px; }
+    .dev.land .isl { left: 1.4%; top: 50%; width: 4.4%; height: 32%; transform: translateY(-50%); }
+    /* Кадр в файле 9:16 — без корпуса, как видео в плеере судьи. */
+    .clip { width: 300px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.08); }
+    .clip img { width: 100%; height: 100%; object-fit: cover; }
+
+    .hero .shot { position: relative; z-index: 1; flex: 1 1 380px; display: flex; justify-content: center; }
+    .hero .glow { width: 520px; height: 520px; margin: -260px 0 0 -260px; }
+
+    .feat .demo { position: relative; }
+    .feat .demo .glow { z-index: 0; }
+    .feat .demo > :not(.glow) { position: relative; z-index: 1; }
+    .feat .no { color: var(--brand); }
+    .ticks { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .ticks li { position: relative; padding-left: 28px; font-size: 17px; line-height: 1.45; color: var(--ink-soft); }
+    .ticks li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 12px; height: 7px; border: solid var(--brand); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+
+    /* Подписи режимов — как строка над цифрами в кадре. */
+    .modes { display: grid; gap: 10px; }
+    .modes div { padding: 12px 16px; border-radius: 16px; background: var(--ground); box-shadow: var(--rim-panel);
+      font-size: 14px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; }
+    .modes small { display: block; margin-top: 2px; font-size: 12px; font-weight: 700; letter-spacing: .3px; text-transform: none; color: var(--ink-muted); }
+
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 24px 0 8px; }
+    .pair .card h3 { margin: 0; font-size: 26px; font-weight: 800; color: var(--ink-strong); }
+    .pair .card p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink-soft); }
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .facts b { display: block; font-family: var(--num); font-weight: 600; font-size: 40px; line-height: 1; color: var(--brand); }
+    .facts span { display: block; margin-top: 6px; font-size: 13px; color: var(--ink-muted); }
+
+    .faq { padding: 56px 0 8px; }
+    .faq h2 { font-size: 48px; line-height: 1.05; margin-bottom: 24px; }
+    .qas { display: grid; gap: 12px; }
+    .qa { gap: 0; padding: 0; }
+    .qa summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 20px 22px; font-size: 19px; font-weight: 800; color: var(--ink-strong); }
+    .qa summary::-webkit-details-marker { display: none; }
+    .qa summary::after { content: "+"; flex: none; font-family: var(--num); font-size: 24px; line-height: 1; color: var(--brand); }
+    .qa[open] summary::after { content: "−"; }
+    .qa p { margin: 0; padding: 0 22px 20px; font-size: 17px; line-height: 1.55; color: var(--ink-soft); }
+
+    @media (max-width: 900px) {
+      .pair { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .top .pill .t { display: none; }
+      .hero .shot { flex-basis: 100%; }
+      .dev { width: 236px; padding: 8px; border-radius: 40px; }
+      .dev .scr { border-radius: 32px; }
+      .dev.land { width: 100%; border-radius: 26px; padding: 5px; }
+      .dev.land .scr { border-radius: 21px; }
+      .clip { width: 240px; }
+      .btns .btn { flex: 1 1 100%; }
+      .ticks li { font-size: 16px; }
+      .facts b { font-size: 32px; }
+      .pair .card h3 { font-size: 22px; }
+      .faq h2 { font-size: 30px; }
+      .qa summary { font-size: 17px; padding: 16px 18px; }
+      .qa p { font-size: 16px; padding: 0 18px 16px; }
+    }
+  </style>
+</head>
+<body data-lang="ja" data-ch="compete-ja">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="/ja/" aria-label="Fitmer, made for athletes"><span class="mark">FIT<span>MER</span></span><span class="tagline">Made for athletes</span></a>
+  <nav class="nav" aria-label="セクション">
+    <a class="anchor" href="#judges">審判に見えるもの</a>
+    <a class="anchor" href="#how">撮影方法</a>
+    <a class="anchor" href="#modes">モード</a>
+    <details class="lang" id="lang"><summary aria-label="言語: 日本語"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="ll">日本語</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li><a href="/compete" hreflang="en" lang="en">English</a></li><li><a href="/ru/compete/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/compete/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/de/compete/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/compete/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/compete/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt/compete/" hreflang="pt" lang="pt">Português</a></li><li><a href="/it/compete/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/compete/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/da/compete/" hreflang="da" lang="da">Dansk</a></li><li><a href="/nb/compete/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/cs/compete/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/hr/compete/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hu/compete/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/tr/compete/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/compete/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/ja/compete/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/compete/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/th/compete/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ar/compete/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li></ul></details>
+    <a class="pill" href="#contact"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span class="t">大会について相談する</span></a>
+  </nav>
+</header>
+<a class="lang-hint" id="lang-hint" href="/ja/"></a>
+
+<main>
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="strip">
+      <img src="/landing/img/towel-shaker.webp" alt="" width="560" height="840" style="object-position: 50% 20%">
+      <img src="/landing/img/barbell-back-squat.webp" alt="" width="560" height="840" style="object-position: 50% 25%">
+      <img src="/landing/img/mountain-climber-02.webp" alt="" width="560" height="840" style="object-position: 30% 60%">
+      <img src="/landing/img/kettlebell-squat.webp" alt="" width="560" height="840" style="object-position: 50% 30%">
+      <img src="/landing/img/standing-phone.webp" alt="" width="560" height="840" style="object-position: 50% 20%">
+    </div>
+    <div class="tint"></div><div class="dots"></div><div class="shade"></div>
+  </div>
+
+  <div class="hero-copy">
+    <span class="eyebrow">オンライン大会の主催者の方へ</span>
+    <h1>大会<br><span>モード</span></h1>
+    <p class="lead">選手はFitmerでワークアウトを撮影します。タイマー、名前、合言葉、録画時刻が撮影中に映像へ焼き込まれるので、審判はレップを数えるだけです。</p>
+    <div class="btns">
+      <a class="btn btn--primary" href="#contact">大会について相談する</a>
+      <a class="btn btn--sec" href="#how">仕組みを見る</a>
+    </div>
+  </div>
+
+  <div class="shot">
+    <div class="glow"></div>
+    <div class="dev"><div class="scr"><span class="isl"></span><img src="/compete/img/ja/running.webp" alt="録画画面：ケトルベルスクワットをする選手。名前、AMRAP、ラウンド5、タイマー03:27、ラウンドボタン、RECが映っている" width="780" height="1688"></div></div>
+  </div>
+</section>
+
+<ul class="platforms">
+  <li>2020年からApp StoreとGoogle Playで配信</li>
+  <li aria-hidden="true">·</li>
+  <li>iPhoneとAndroid</li>
+  <li aria-hidden="true">·</li>
+  <li>縦向きでも横向きでも</li>
+  <li aria-hidden="true">·</li>
+  <li>6つのタイマーモード</li>
+</ul>
+
+<section class="features">
+  <h2 id="judges">審判に見えるもの</h2>
+
+  <div class="feat">
+    <div class="no">01</div>
+    <div class="txt">
+      <h3>確認すべき情報はすべて映像の中に</h3>
+      <p>撮影後に何かを足したり変えたりはできません。カットすれば数字が飛ぶのでわかります。アプリのボタンは映像に映りません。</p>
+      <ul class="ticks">
+        <li>ワークアウト全体の時計。CrossFitのスタンダード通り、0:00から一時停止もリセットもなくカウントアップ</li>
+        <li>数字の上に選手名、モード、ラウンド</li>
+        <li>下部にスタンプ：録画IDとUTCの録画時刻。センサー接続時は心拍数も</li>
+        <li>隅にFITMERのマーク</li>
+      </ul>
+    </div>
+    <div class="demo"><div class="glow"></div><div class="clip"><img src="/compete/img/frame.webp" alt="動画のフレーム：名前、AMRAP、ラウンド5、タイマー03:27。下部に心拍数、録画ID、UTC時刻" width="720" height="1280" loading="lazy"></div></div>
+  </div>
+
+  <div class="feat">
+    <div class="no">02</div>
+    <div class="txt">
+      <h3>時刻はスマホではなくネットワークから</h3>
+      <p>スタンプの時刻はタイムサーバーから取得します。スマホの時計を変えても動画の日付は変わりません。選手には警告が表示され、スタンプには正しい時刻が入ります。</p>
+    </div>
+    <div class="demo"><div class="glow"></div><div class="dev"><div class="scr"><span class="isl"></span><img src="/compete/img/ja/clock.webp" alt="「録画の前に」カード：スマホの時計が3日ずれている。スタンプには正確なネットワーク時刻が入る" width="780" height="1688" loading="lazy"></div></div></div>
+  </div>
+
+  <h2 id="how" style="margin-top:72px">選手の撮影の流れ</h2>
+
+  <div class="feat">
+    <div class="no">03</div>
+    <div class="txt">
+      <h3>録画前のヒント</h3>
+      <p>3つの手順と、減点につながりやすいポイントへの注意。</p>
+      <ul class="ticks">
+        <li>スマホは横に置き、全身と器具がフレームに入るように</li>
+        <li>大会の合言葉が名前の横に表示される</li>
+        <li>広角.5xは映像が歪むため、審判に認められないことがある</li>
+        <li>アプリを閉じず、おやすみモードをオンに</li>
+      </ul>
+    </div>
+    <div class="demo"><div class="glow"></div><div class="dev"><div class="scr"><span class="isl"></span><img src="/compete/img/ja/ready.webp" alt="録画前のカメラ：3つの手順、名前、合言葉、注意事項が並ぶ「録画の前に」カード" width="780" height="1688" loading="lazy"></div></div></div>
+  </div>
+
+  <div class="feat">
+    <div class="no">04</div>
+    <div class="txt">
+      <h3>イントロ：名乗って重量を見せる</h3>
+      <p>録画は始まっていて、タイマーは待機中。選手は名乗り、重量とセットアップを見せ、合言葉を言います。それから「タイマー開始」をタップします。</p>
+    </div>
+    <div class="demo"><div class="glow"></div><div class="dev"><div class="scr"><span class="isl"></span><img src="/compete/img/ja/intro.webp" alt="イントロ：名乗って重量を見せるよう促す大きな表示、「タイマー開始」ボタン、録画中" width="780" height="1688" loading="lazy"></div></div></div>
+  </div>
+
+  <div class="feat">
+    <div class="no">05</div>
+    <div class="txt">
+      <h3>カウントダウンとスタート</h3>
+      <p>大きな数字と音声でカウント。バーの前に移動する時間があります。その間、映像にはGET READYと表示されます。</p>
+    </div>
+    <div class="demo"><div class="glow" style="--glow: rgba(255,176,32,.2)"></div><div class="dev"><div class="scr"><span class="isl"></span><img src="/compete/img/ja/countdown.webp" alt="カウントダウン：あと7でスタート、映像にGET READY" width="780" height="1688" loading="lazy"></div></div></div>
+  </div>
+
+  <div class="feat">
+    <div class="no">06</div>
+    <div class="txt">
+      <h3>ワークアウト</h3>
+      <p>選手はRECの両側のボタンでラウンドを記録します。録画はRECの長押しでしか止まらないので、うっかり触れても終わりません。動画はスマホの写真アプリに保存されます。</p>
+    </div>
+    <div class="demo"><div class="glow"></div><div class="dev"><div class="scr"><span class="isl"></span><img src="/compete/img/ja/running.webp" alt="ワークアウト中：タイマー03:27、ラウンド5、ラウンドボタンとREC" width="780" height="1688" loading="lazy"></div></div></div>
+  </div>
+
+  <h2 id="modes" style="margin-top:72px">どんな形式のWODにも</h2>
+
+  <div class="feat">
+    <div class="no">07</div>
+    <div class="txt">
+      <h3>すべてのタイマーモードに対応</h3>
+      <p>映像の時計は常に同じで、0:00からの合計時間をカウントアップします。モードと選手の進行状況は数字の上のラベルに、常に英語で表示されます。</p>
+    </div>
+    <div class="demo">
+      <div class="card modes" aria-label="映像に表示されるモードのラベル">
+        <div class="c-work" dir="ltr">AMRAP · ROUND 5 · CAP 12:00<small dir="auto">ラウンドとキャップ</small></div>
+        <div class="c-work" dir="ltr">FOR TIME · ROUND 3 · CAP 15:00<small dir="auto">キャップ（設定時）</small></div>
+        <div class="c-work" dir="ltr">EMOM · MINUTE 4/10 · 0:33<small dir="auto">何分目かと残り時間</small></div>
+        <div class="c-work" dir="ltr">TABATA · WORK 3/8 · 0:13<small dir="auto">ワーク：フェーズ、インターバル、残り時間</small></div>
+        <div class="c-rest" dir="ltr">TABATA · REST 3/8 · 0:08<small dir="auto">レストは青で表示</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="no">08</div>
+    <div class="txt">
+      <h3>横向きにも対応</h3>
+      <p>16:9のフルフレームで、ボタンは横に。CrossFitのスタンダードは向きを指定していないので、選手は撮りやすい向きで撮影できます。</p>
+    </div>
+    <div class="demo"><div class="glow"></div><div class="dev land"><div class="scr"><span class="isl"></span><img src="/compete/img/ja/land-running.webp" alt="横向きの録画：プランク中の選手、隅にタイマー03:27、右側にボタン" width="1688" height="780" loading="lazy"></div></div></div>
+  </div>
+</section>
+
+<div class="pair">
+  <div class="card">
+    <span class="eyebrow">仲介なし</span>
+    <h3>直接お話ししましょう</h3>
+    <p>大会の形式、日程、参加人数をお聞かせください。InstagramのDMでお返事します。</p>
+    <p>大会の参加者にはコードで大会モードを開放するので、参加者の支払いは一切ありません。</p>
+  </div>
+  <div class="card">
+    <span class="eyebrow">私たちについて</span>
+    <h3>2020年からのFitmer</h3>
+    <p>トレーニング用のインターバルタイマーです。動画撮影機能は、CrossFitのコーチや選手の要望から生まれました。 Instagram <a href="https://www.instagram.com/fitmer.app/">@fitmer.app</a> とYouTube <a href="https://www.youtube.com/@fitmerapp">@fitmerapp</a> で発信しています。</p>
+    <div class="facts">
+      <div><b>2020</b><span>年からストアで配信</span></div>
+      <div><b>6</b><span>モード</span></div>
+      <div><b>18</b><span>言語</span></div>
+      <div><b>2</b><span>方向</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="faq" id="faq">
+  <h2>よくある質問</h2>
+  <div class="qas">
+    <details class="card qa"><summary>FitmerとWodProofの違いは？</summary><p>目的は同じで、審判向けにタイマー入りでワークアウトを撮影することです。Fitmerはさらに選手名、大会の合言葉、モード、ラウンドを焼き込み、下部に録画IDとUTCの録画時刻のスタンプを入れます。時刻はスマホの時計ではなくネットワークから取得します。</p></details>
+    <details class="card qa"><summary>オンライン大会の証拠動画はどう撮ればいいですか？</summary><p>Fitmerで大会モードをオンにし、全身と器具がフレームに入るようにスマホを横に置いてRECをタップします。名乗って重量を見せたら「タイマー開始」をタップ。カウントダウンのあとワークアウトが始まり、動画はスマホの写真アプリに保存されます。</p></details>
+    <details class="card qa"><summary>この動画の時刻やタイマーを偽造することはできますか？</summary><p>タイマーは映像内で0:00から一時停止もリセットもなく進むため、カットすると数字が飛びます。スタンプの録画時刻はタイムサーバーから取得するので、スマホの時計を変えても影響しません。</p></details>
+    <details class="card qa"><summary>どのWOD形式に対応していますか？</summary><p>AMRAP、For Time、EMOM、Tabata、インターバルです。映像の時計は常に0:00からの合計時間をカウントアップし、モードとラウンドは数字の上に表示されます。</p></details>
+    <details class="card qa"><summary>対応しているスマホは？</summary><p>iPhoneとAndroidで、縦向き・横向きどちらでも使えます。Fitmerは2020年からApp StoreとGoogle Playで配信しています。</p></details>
+  </div>
+</section>
+
+<section class="final" id="contact">
+  <div class="copy">
+    <span class="eyebrow">ご提案</span>
+    <h2>大会ルールに<br><span>Fitmerを追加</span></h2>
+    <p>WodProofやWeTimeと並べて、選手が選べるように。</p>
+    <div class="btns">
+      <a class="btn btn--primary" href="https://ig.me/m/fitmer.app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>InstagramでDMを送る</a>
+      <a class="btn btn--sec" href="/go?ch=compete-ja">Fitmerをダウンロード</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="brand" href="/ja/" aria-label="Fitmer, made for athletes"><span class="mark">FIT<span>MER</span></span><span class="tagline">Made for athletes</span></a>
+  <nav aria-label="リンク">
+    <a href="https://www.instagram.com/fitmer.app/" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/@fitmerapp" rel="noopener">YouTube</a>
+    <a href="https://www.tiktok.com/@fitmerapp" rel="noopener">TikTok</a>
+    <a href="/ja/">ウェブサイト</a>
+    <a href="/privacy.html">プライバシー</a>
+  </nav>
+</footer>
+</div>
+</body>
+</html>

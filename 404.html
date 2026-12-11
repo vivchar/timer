@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <title>Fitmer — page not found</title>
+  <!-- Нужен зеркалу fitmer.tom.ru: у GitHub Pages нет rewrites и redirects, на любой
+       неизвестный путь он отдаёт этот файл. Firebase делает то же правилами в
+       firebase.json и сюда попадает только на настоящий 404.
+       - /online/<экран>: Flutter-приложение — уводим на /online/?p=<путь>, web/index.html
+         восстанавливает путь до загрузки приложения;
+       - старые адреса экранов в корне (/settings, /privacy…) — на /online/<путь>;
+       - /strength — старый адрес калькулятора (на Firebase это 301 в firebase.json);
+       - мусор в конце ссылки (звёздочки разметки, точка, скобка из текста сообщения:
+         /calculator**, /workout).) — отрезаем и открываем страницу, если она есть. -->
+  <script>
+    (function () {
+      var path = location.pathname, tail = location.search + location.hash;
+      var APP = /^\/(setup|run|results|settings|about|rewards|stats|famous|reminders|paywall|privacy|terms|dev)(\/|$)/;
+      var PAGES = /^\/(calculator|workout|program|code|go|start|rate|ru|online)\/?$/;
+      var clean = decodeURIComponent(path).replace(/[*_.,;:!?)\]»"'’`~\s]+$/, '');
+      if (path.indexOf('/online/') === 0 && path !== '/online/') {
+        location.replace('/online/?p=' + encodeURIComponent(path.slice('/online'.length) + location.search) + location.hash);
+      } else if (APP.test(path)) {
+        location.replace('/online' + path + tail);
+      } else if (/^\/strength(\/|$)/.test(clean)) {
+        location.replace('/calculator/' + tail);
+      } else if (clean !== path && (clean === '' || PAGES.test(clean))) {
+        location.replace((clean || '/') + tail);
+      }
+    })();
+  </script>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/code/share-page.css">
+  <style>
+    main { justify-content: center; padding-bottom: calc(28px + env(safe-area-inset-bottom)); gap: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand .tagline { padding-left: 12px; border-left: 2px solid var(--brand); font-size: 11px; font-weight: 800;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--ink-muted); line-height: 1.2; }
+    .code { font: 700 120px/0.9 var(--num); color: var(--brand); letter-spacing: 2px; }
+    h1 { font-size: 34px; }
+    p { margin: 0; color: var(--ink-muted); font-size: 17px; }
+    .actions { display: flex; flex-direction: column; gap: 10px; }
+    .links { list-style: none; margin: 0; padding: 4px 0; border-radius: 26px; background: var(--surface); box-shadow: var(--rim-panel); }
+    .links li + li { border-top: 1px solid var(--hairline); }
+    .links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px;
+      color: var(--ink); text-decoration: none; }
+    .links b { display: block; font-size: 16px; color: var(--ink-strong); }
+    .links span span { display: block; font-size: 14px; color: var(--ink-muted); }
+    .links .go { color: var(--brand); font: 600 22px/1 var(--num); }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="/" aria-label="Fitmer, made for athletes"><span class="mark">FIT<span>MER</span></span><span class="tagline">Made for athletes</span></a>
+
+    <div>
+      <div class="code" aria-hidden="true">404</div>
+      <h1 data-t="title">This page doesn’t exist</h1>
+    </div>
+    <p data-t="lead">The link may be broken or outdated. Here is where you can go instead.</p>
+
+    <ul class="links">
+      <li><a data-h="/"><span><b data-t="home">Fitmer home</b><span data-t="homeS">Interval timer for HIIT, Tabata and EMOM</span></span><span class="go" aria-hidden="true">→</span></a></li>
+      <li><a href="/online/"><span><b data-t="timer">Open the timer</b><span data-t="timerS">Works right in the browser</span></span><span class="go" aria-hidden="true">→</span></a></li>
+      <li><a href="/calculator/"><span><b data-t="calc">Who is stronger?</b><span data-t="calcS">Strength per bodyweight calculator</span></span><span class="go" aria-hidden="true">→</span></a></li>
+    </ul>
+
+    <div class="actions">
+      <a class="btn btn--primary" data-h="/" data-t="cta">Go to the home page</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      if (!/^(ru|uk|be|kk)\b/i.test(navigator.language || '')) {
+        document.querySelectorAll('[data-h]').forEach(function (a) { a.href = '/'; });
+        return;
+      }
+      var T = {
+        title: 'Такой страницы нет',
+        lead: 'Ссылка сломалась или устарела. Вот куда можно пойти.',
+        home: 'Главная Fitmer', homeS: 'Интервальный таймер для HIIT, табаты и EMOM',
+        timer: 'Открыть таймер', timerS: 'Работает прямо в браузере',
+        calc: 'Кто сильнее?', calcS: 'Калькулятор силы на килограмм веса',
+        cta: 'На главную'
+      };
+      document.documentElement.lang = 'ru';
+      document.title = 'Fitmer — страница не найдена';
+      document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[el.getAttribute('data-t')]; });
+      document.querySelectorAll('[data-h]').forEach(function (a) { a.href = '/ru/'; });
+    })();
+  </script>
+</body>
+</html>

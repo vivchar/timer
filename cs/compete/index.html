@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="cs" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <!-- Шаблон страницы /compete для организаторов онлайн-турниров (docs/marketing/competition-pitch.md).
+       Собирается tools/web-site/build_landing.py: /compete (en) и /<lang>/compete/; строки c_* —
+       tools/web-site/i18n/<lang>.json. Стиль — лендинга (/landing/landing.css), здесь только рамки
+       телефонов и кнопки. Экраны — из кода приложения: test/competition/site_shots.dart →
+       site/compete/img/<lang>/*.webp. Не писать, что приложение бесплатное (правило владельца):
+       только код для участников, который раздаём сами. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Video s časovačem pro online soutěže v CrossFitu · Fitmer</title>
+  <meta name="description" content="Alternativa k WodProof: sportovci natočí WOD ve Fitmeru a časovač, jméno, kódové slovo a čas nahrávání se vypálí do záběru. Pro online závody a CrossFit Open.">
+  <meta name="keywords" content="video s časovačem, časovač ve videu, wodproof, wod proof, alternativa wodproof, online závody crossfit, online soutěž crossfit, online kvalifikace, crossfit open video, video pro rozhodčí, crossfit závody, wod časovač, fitmer">
+  <link rel="canonical" href="https://fitmer.web.app/cs/compete/">
+  <link rel="alternate" hreflang="en" href="https://fitmer.web.app/compete">
+  <link rel="alternate" hreflang="ru" href="https://fitmer.web.app/ru/compete/">
+  <link rel="alternate" hreflang="uk" href="https://fitmer.web.app/uk/compete/">
+  <link rel="alternate" hreflang="de" href="https://fitmer.web.app/de/compete/">
+  <link rel="alternate" hreflang="es" href="https://fitmer.web.app/es/compete/">
+  <link rel="alternate" hreflang="fr" href="https://fitmer.web.app/fr/compete/">
+  <link rel="alternate" hreflang="pt" href="https://fitmer.web.app/pt/compete/">
+  <link rel="alternate" hreflang="it" href="https://fitmer.web.app/it/compete/">
+  <link rel="alternate" hreflang="nl" href="https://fitmer.web.app/nl/compete/">
+  <link rel="alternate" hreflang="da" href="https://fitmer.web.app/da/compete/">
+  <link rel="alternate" hreflang="nb" href="https://fitmer.web.app/nb/compete/">
+  <link rel="alternate" hreflang="cs" href="https://fitmer.web.app/cs/compete/">
+  <link rel="alternate" hreflang="hr" href="https://fitmer.web.app/hr/compete/">
+  <link rel="alternate" hreflang="hu" href="https://fitmer.web.app/hu/compete/">
+  <link rel="alternate" hreflang="tr" href="https://fitmer.web.app/tr/compete/">
+  <link rel="alternate" hreflang="id" href="https://fitmer.web.app/id/compete/">
+  <link rel="alternate" hreflang="ja" href="https://fitmer.web.app/ja/compete/">
+  <link rel="alternate" hreflang="ko" href="https://fitmer.web.app/ko/compete/">
+  <link rel="alternate" hreflang="th" href="https://fitmer.web.app/th/compete/">
+  <link rel="alternate" hreflang="ar" href="https://fitmer.web.app/ar/compete/">
+  <link rel="alternate" hreflang="x-default" href="https://fitmer.web.app/compete">
+  <meta property="og:url" content="https://fitmer.web.app/cs/compete/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta name="theme-color" content="#1F242B">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="Fitmer — video s časovačem pro online závody">
+  <meta property="og:description" content="Časovač, jméno sportovce, kódové slovo a čas nahrávání se vypálí do záběru přímo při natáčení. Alternativa k WodProof pro online kvalifikace.">
+  <meta property="og:image" content="https://fitmer.web.app/og-image.png">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preload" href="/landing/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/landing/fonts/Oswald.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/landing/landing.css?v=adf97b1a3f">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Fitmer", "applicationCategory": "HealthApplication", "operatingSystem": "iOS, Android", "url": "https://fitmer.web.app/cs/compete/", "description": "Intervalový časovač, který natáčí videa pro rozhodčí: časovač, jméno sportovce, kódové slovo a čas nahrávání se vypálí do záběru přímo při natáčení. Pro online soutěže v CrossFitu.", "inLanguage": "cs"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Čím se Fitmer liší od WodProof?", "acceptedAnswer": {"@type": "Answer", "text": "Úkol je stejný: natočit trénink s časovačem v záběru pro rozhodčí. Fitmer navíc vypálí do záběru jméno sportovce, kódové slovo závodu, režim a kolo a dole razítko s ID záznamu a časem nahrávání v UTC. Čas pochází ze sítě, ne z hodin telefonu."}}, {"@type": "Question", "name": "Jak natočit video pro online závod?", "acceptedAnswer": {"@type": "Answer", "text": "Zapněte ve Fitmeru soutěžní režim, postavte telefon bokem tak, aby bylo v záběru celé tělo i náčiní, klepněte na REC, představte se a ukažte závaží, pak klepněte na Spustit časovač. Po odpočtu začne trénink a video se uloží do galerie telefonu."}}, {"@type": "Question", "name": "Dá se čas nebo časovač v takovém videu zfalšovat?", "acceptedAnswer": {"@type": "Answer", "text": "Časovač běží v záběru od 0:00 bez pauz a nulování, takže střih se projeví skokem v číslech. Čas nahrávání v razítku pochází z časových serverů a změna hodin v telefonu ho neovlivní."}}, {"@type": "Question", "name": "Jaké formáty WODů jsou podporované?", "acceptedAnswer": {"@type": "Answer", "text": "AMRAP, For Time, EMOM, Tabata a intervaly. Čas v záběru vždy ukazuje celkový čas od 0:00 nahoru, režim a kolo jsou popsané nad čísly."}}, {"@type": "Question", "name": "Na jakých telefonech to funguje?", "acceptedAnswer": {"@type": "Answer", "text": "Na iPhonu i Androidu, na výšku i na šířku. Fitmer je v App Store a na Google Play od roku 2020."}}]}]}</script>
+  <script>window.FITMER_LANGS = {"cur": "cs", "pages": {"en": {"u": "/compete", "t": "English version →"}, "ru": {"u": "/ru/compete/", "t": "Есть русская версия →"}, "uk": {"u": "/uk/compete/", "t": "Читати українською →"}, "de": {"u": "/de/compete/", "t": "Auf Deutsch lesen →"}, "es": {"u": "/es/compete/", "t": "Versión en español →"}, "fr": {"u": "/fr/compete/", "t": "Lire en français →"}, "pt": {"u": "/pt/compete/", "t": "Versão em português →"}, "it": {"u": "/it/compete/", "t": "Leggi in italiano →"}, "nl": {"u": "/nl/compete/", "t": "Lees in het Nederlands →"}, "da": {"u": "/da/compete/", "t": "Læs på dansk →"}, "nb": {"u": "/nb/compete/", "t": "Les på norsk →"}, "cs": {"u": "/cs/compete/", "t": "Číst česky →"}, "hr": {"u": "/hr/compete/", "t": "Čitaj na hrvatskom →"}, "hu": {"u": "/hu/compete/", "t": "Olvasd magyarul →"}, "tr": {"u": "/tr/compete/", "t": "Türkçe oku →"}, "id": {"u": "/id/compete/", "t": "Baca dalam bahasa Indonesia →"}, "ja": {"u": "/ja/compete/", "t": "日本語版はこちら →"}, "ko": {"u": "/ko/compete/", "t": "한국어로 보기 →"}, "th": {"u": "/th/compete/", "t": "อ่านเป็นภาษาไทย →"}, "ar": {"u": "/ar/compete/", "t": "اقرأ بالعربية →"}}};</script>
+  <script src="/landing/lang.js?v=6fffc10b47" defer></script>
+  <style>
+    /* Кнопки — как липкая кнопка стора лендинга (.mbar). */
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; text-shadow: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 26px; border-radius: 999px;
+      font-size: 16px; font-weight: 900; letter-spacing: .3px; text-decoration: none; white-space: nowrap; }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn--primary { background: var(--brand); color: var(--on-brand) !important; box-shadow: var(--rim-accent); }
+    .btn--primary:hover { background: #5FE58D; }
+    .btn--sec { background: var(--surface); color: var(--ink) !important; box-shadow: var(--rim-control); }
+    .btn--sec:hover { background: var(--surface-2); }
+    .top .pill svg { color: var(--brand); }
+
+    /* Телефон — как центральный в веере лендинга: корпус, скругление, Dynamic Island. */
+    .dev { position: relative; flex: none; width: 272px; aspect-ratio: 390 / 844; padding: 9px; border-radius: 46px; background: #0F1318;
+      box-shadow: 0 40px 90px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.08); }
+    .dev .scr { position: relative; width: 100%; height: 100%; border-radius: 37px; overflow: hidden; background: #000; }
+    .dev .scr img { width: 100%; height: 100%; object-fit: cover; }
+    .dev .isl { position: absolute; z-index: 2; left: 50%; top: 1.4%; width: 32%; height: 4.4%; transform: translateX(-50%); border-radius: 999px; background: #000; }
+    .dev.land { width: min(100%, 600px); aspect-ratio: 844 / 390; border-radius: 40px; padding: 8px; }
+    .dev.land .scr { border-radius: 33px; }
+    .dev.land .isl { left: 1.4%; top: 50%; width: 4.4%; height: 32%; transform: translateY(-50%); }
+    /* Кадр в файле 9:16 — без корпуса, как видео в плеере судьи. */
+    .clip { width: 300px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.08); }
+    .clip img { width: 100%; height: 100%; object-fit: cover; }
+
+    .hero .shot { position: relative; z-index: 1; flex: 1 1 380px; display: flex; justify-content: center; }
+    .hero .glow { width: 520px; height: 520px; margin: -260px 0 0 -260px; }
+
+    .feat .demo { position: relative; }
+    .feat .demo .glow { z-index: 0; }
+    .feat .demo > :not(.glow) { position: relative; z-index: 1; }
+    .feat .no { color: var(--brand); }
+    .ticks { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .ticks li { position: relative; padding-left: 28px; font-size: 17px; line-height: 1.45; color: var(--ink-soft); }
+    .ticks li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 12px; height: 7px; border: solid var(--brand); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+
+    /* Подписи режимов — как строка над цифрами в кадре. */
+    .modes { display: grid; gap: 10px; }
+    .modes div { padding: 12px 16px; border-radius: 16px; background: var(--ground); box-shadow: var(--rim-panel);
+      font-size: 14px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; }
+    .modes small { display: block; margin-top: 2px; font-size: 12px; font-weight: 700; letter-spacing: .3px; text-transform: none; color: var(--ink-muted); }
+
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 24px 0 8px; }
+    .pair .card h3 { margin: 0; font-size: 26px; font-weight: 800; color: var(--ink-strong); }
+    .pair .card p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink-soft); }
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .facts b { display: block; font-family: var(--num); font-weight: 600; font-size: 40px; line-height: 1; color: var(--brand); }
+    .facts span { display: block; margin-top: 6px; font-size: 13px; color: var(--ink-muted); }
+
+    .faq { padding: 56px 0 8px; }
+    .faq h2 { font-size: 48px; line-height: 1.05; margin-bottom: 24px; }
+    .qas { display: grid; gap: 12px; }
+    .qa { gap: 0; padding: 0; }
+    .qa summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 20px 22px; font-size: 19px; font-weight: 800; color: var(--ink-strong); }
+    .qa summary::-webkit-details-marker { display: none; }
+    .qa summary::after { content: "+"; flex: none; font-family: var(--num); font-size: 24px; line-height: 1; color: var(--brand); }
+    .qa[open] summary::after { content: "−"; }
+    .qa p { margin: 0; padding: 0 22px 20px; font-size: 17px; line-height: 1.55; color: var(--ink-soft); }
+
+    @media (max-width: 900px) {
+      .pair { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .top .pill .t { display: none; }
+      .hero .shot { flex-basis: 100%; }
+      .dev { width: 236px; padding: 8px; border-radius: 40px; }
+      .dev .scr { border-radius: 32px; }
+      .dev.land { width: 100%; border-radius: 26px; padding: 5px; }
+      .dev.land .scr { border-radius: 21px; }
+      .clip { width: 240px; }
+      .btns .btn { flex: 1 1 100%; }
+      .ticks li { font-size: 16px; }
+      .facts b { font-size: 32px; }
+      .pair .card h3 { font-size: 22px; }
+      .faq h2 { font-size: 30px; }
+      .qa summary { font-size: 17px; padding: 16px 18px; }
+      .qa p { font-size: 16px; padding: 0 18px 16px; }
+    }
+  </style>
+</head>
+<body data-lang="cs" data-ch="compete-cs">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="/cs/" aria-label="Fitmer, made for athletes"><span class="mark">FIT<span>MER</span></span><span class="tagline">Made for athletes</span></a>
+  <nav class="nav" aria-label="Sekce">
+    <a class="anchor" href="#judges">Pro rozhodčí</a>
+    <a class="anchor" href="#how">Jak natáčet</a>
+    <a class="anchor" href="#modes">Režimy</a>
+    <details class="lang" id="lang"><summary aria-label="Jazyk: Čeština"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="ll">Čeština</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li><a href="/compete" hreflang="en" lang="en">English</a></li><li><a href="/ru/compete/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/compete/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/de/compete/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/compete/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/compete/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt/compete/" hreflang="pt" lang="pt">Português</a></li><li><a href="/it/compete/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/compete/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/da/compete/" hreflang="da" lang="da">Dansk</a></li><li><a href="/nb/compete/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/cs/compete/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/hr/compete/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hu/compete/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/tr/compete/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/compete/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/ja/compete/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/compete/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/th/compete/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ar/compete/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li></ul></details>
+    <a class="pill" href="#contact"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span class="t">Probrat váš závod</span></a>
+  </nav>
+</header>
+<a class="lang-hint" id="lang-hint" href="/cs/"></a>
+
+<main>
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="strip">
+      <img src="/landing/img/towel-shaker.webp" alt="" width="560" height="840" style="object-position: 50% 20%">
+      <img src="/landing/img/barbell-back-squat.webp" alt="" width="560" height="840" style="object-position: 50% 25%">
+      <img src="/landing/img/mountain-climber-02.webp" alt="" width="560" height="840" style="object-position: 30% 60%">
+      <img src="/landing/img/kettlebell-squat.webp" alt="" width="560" height="840" style="object-position: 50% 30%">
+      <img src="/landing/img/standing-phone.webp" alt="" width="560" height="840" style="object-position: 50% 20%">
+    </div>
+    <div class="tint"></div><div class="dots"></div><div class="shade"></div>
+  </div>
+
+  <div class="hero-copy">
+    <span class="eyebrow">Pro pořadatele online závodů</span>
+    <h1>Soutěžní<br><span>režim</span></h1>
+    <p class="lead">Sportovci natočí trénink ve Fitmeru. Časovač, jejich jméno, kódové slovo a čas nahrávání se vypálí do záběru přímo při natáčení. Rozhodčí jen počítají opakování.</p>
+    <div class="btns">
+      <a class="btn btn--primary" href="#contact">Probrat váš závod</a>
+      <a class="btn btn--sec" href="#how">Jak to funguje</a>
+    </div>
+  </div>
+
+  <div class="shot">
+    <div class="glow"></div>
+    <div class="dev"><div class="scr"><span class="isl"></span><img src="/compete/img/cs/running.webp" alt="Obrazovka nahrávání: sportovec dělá dřepy s kettlebellem, v záběru je jméno, AMRAP, kolo 5, časovač 03:27, tlačítka kol a REC" width="780" height="1688"></div></div>
+  </div>
+</section>
+
+<ul class="platforms">
+  <li>V App Store a na Google Play od roku 2020</li>
+  <li aria-hidden="true">·</li>
+  <li>iPhone a Android</li>
+  <li aria-hidden="true">·</li>
+  <li>Na výšku i na šířku</li>
+  <li aria-hidden="true">·</li>
+  <li>6 režimů časovače</li>
+</ul>
+
+<section class="features">
+  <h2 id="judges">Co vidí rozhodčí</h2>
+
+  <div class="feat">
+    <div class="no">01</div>
+    <div class="txt">
+      <h3>Vše, co je třeba ověřit, je už v záběru</h3>
+      <p>Po natočení nelze nic přidat ani změnit: střih se projeví skokem v číslech. Tlačítka aplikace ve videu nejsou.</p>
+      <ul class="ticks">
+        <li>Čas celého tréninku, který běží od 0:00 bez pauz a nulování, jak vyžadují standardy CrossFitu</li>
+        <li>Jméno sportovce, režim a kolo nad čísly</li>
+        <li>Razítko dole: ID záznamu a čas nahrávání v UTC. Tep, pokud je připojený snímač</li>
+        <li>Značka FITMER v rohu</li>
+      </ul>
+    </div>
+    <div class="demo"><div class="glow"></div><div class="clip"><img src="/compete/img/frame.webp" alt="Záběr z videa: jméno, AMRAP, kolo 5, časovač 03:27, dole tep, ID záznamu a čas v UTC" width="720" height="1280" loading="lazy"></div></div>
+  </div>
+
+  <div class="feat">
+    <div class="no">02</div>
+    <div class="txt">
+      <h3>Čas ze sítě, ne z telefonu</h3>
+      <p>Čas v razítku pochází z časových serverů. Když sportovec posune hodiny v telefonu, datum ve videu se nezmění: uvidí upozornění a razítko dostane správný čas.</p>
+    </div>
+    <div class="demo"><div class="glow"></div><div class="dev"><div class="scr"><span class="isl"></span><img src="/compete/img/cs/clock.webp" alt="Karta Před nahráváním: hodiny v telefonu se liší o 3 dny, razítko použije přesný čas ze sítě" width="780" height="1688" loading="lazy"></div></div></div>
+  </div>
+
+  <h2 id="how" style="margin-top:72px">Jak sportovci natáčejí</h2>
+
+  <div class="feat">
+    <div class="no">03</div>
+    <div class="txt">
+      <h3>Tipy před nahráváním</h3>
+      <p>Tři kroky a upozornění na to, co nejčastěji stojí body.</p>
+      <ul class="ticks">
+        <li>Postavit telefon bokem: celé tělo i náčiní v záběru</li>
+        <li>Kódové slovo závodu je v záběru vedle jména</li>
+        <li>Širokoúhlý objektiv .5x zkresluje obraz, rozhodčí ho nemusí uznat</li>
+        <li>Neodcházet z aplikace a zapnout Nerušit</li>
+      </ul>
+    </div>
+    <div class="demo"><div class="glow"></div><div class="dev"><div class="scr"><span class="isl"></span><img src="/compete/img/cs/ready.webp" alt="Kamera před nahráváním: karta Před nahráváním se třemi kroky, jménem, kódovým slovem a upozorněními" width="780" height="1688" loading="lazy"></div></div></div>
+  </div>
+
+  <div class="feat">
+    <div class="no">04</div>
+    <div class="txt">
+      <h3>Úvod: představit se a ukázat závaží</h3>
+      <p>Nahrávání běží, časovač čeká. Sportovec se představí, ukáže závaží a vybavení a řekne kódové slovo. Pak klepne na Spustit časovač.</p>
+    </div>
+    <div class="demo"><div class="glow"></div><div class="dev"><div class="scr"><span class="isl"></span><img src="/compete/img/cs/intro.webp" alt="Úvod: velká výzva představit se a ukázat závaží, tlačítko Spustit časovač, probíhá nahrávání" width="780" height="1688" loading="lazy"></div></div></div>
+  </div>
+
+  <div class="feat">
+    <div class="no">05</div>
+    <div class="txt">
+      <h3>Odpočet a start</h3>
+      <p>Velké číslo a hlas, čas dojít k čince. V záběru mezitím svítí GET READY.</p>
+    </div>
+    <div class="demo"><div class="glow" style="--glow: rgba(255,176,32,.2)"></div><div class="dev"><div class="scr"><span class="isl"></span><img src="/compete/img/cs/countdown.webp" alt="Odpočet: start za 7, v záběru GET READY" width="780" height="1688" loading="lazy"></div></div></div>
+  </div>
+
+  <div class="feat">
+    <div class="no">06</div>
+    <div class="txt">
+      <h3>Trénink</h3>
+      <p>Sportovci odklepávají kola tlačítky po obou stranách REC. Nahrávání se zastaví jen dlouhým podržením REC, takže náhodné klepnutí ho neukončí. Video se uloží do galerie telefonu.</p>
+    </div>
+    <div class="demo"><div class="glow"></div><div class="dev"><div class="scr"><span class="isl"></span><img src="/compete/img/cs/running.webp" alt="Probíhající trénink: časovač 03:27, kolo 5, tlačítka kol a REC" width="780" height="1688" loading="lazy"></div></div></div>
+  </div>
+
+  <h2 id="modes" style="margin-top:72px">Jakýkoli formát tréninku</h2>
+
+  <div class="feat">
+    <div class="no">07</div>
+    <div class="txt">
+      <h3>Všechny režimy časovače</h3>
+      <p>Čas v záběru je vždy stejný: celkový čas od 0:00 nahoru. Režim a to, kde sportovec právě je, ukazuje popisek nad čísly, vždy anglicky.</p>
+    </div>
+    <div class="demo">
+      <div class="card modes" aria-label="Popisky režimů v záběru">
+        <div class="c-work" dir="ltr">AMRAP · ROUND 5 · CAP 12:00<small dir="auto">Kola a limit</small></div>
+        <div class="c-work" dir="ltr">FOR TIME · ROUND 3 · CAP 15:00<small dir="auto">Limit, pokud je nastavený</small></div>
+        <div class="c-work" dir="ltr">EMOM · MINUTE 4/10 · 0:33<small dir="auto">Číslo minuty a zbývající čas</small></div>
+        <div class="c-work" dir="ltr">TABATA · WORK 3/8 · 0:13<small dir="auto">Práce: fáze, interval, zbývající čas</small></div>
+        <div class="c-rest" dir="ltr">TABATA · REST 3/8 · 0:08<small dir="auto">Pauza je modře</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="no">08</div>
+    <div class="txt">
+      <h3>I na šířku</h3>
+      <p>Celý záběr 16:9, tlačítka na boku. Standardy CrossFitu orientaci nepředepisují, takže sportovci natáčejí, jak jim to vyhovuje.</p>
+    </div>
+    <div class="demo"><div class="glow"></div><div class="dev land"><div class="scr"><span class="isl"></span><img src="/compete/img/cs/land-running.webp" alt="Nahrávání na šířku: sportovec v planku, časovač 03:27 v rohu, tlačítka vpravo" width="1688" height="780" loading="lazy"></div></div></div>
+  </div>
+</section>
+
+<div class="pair">
+  <div class="card">
+    <span class="eyebrow">Bez prostředníků</span>
+    <h3>Domluvme se napřímo</h3>
+    <p>Napište nám o svém závodě: formát, termíny a počet sportovců. Odpovídáme v přímých zprávách na Instagramu.</p>
+    <p>Soutěžní režim vašim účastníkům odemkneme kódem, takže nebudou muset nic platit.</p>
+  </div>
+  <div class="card">
+    <span class="eyebrow">O nás</span>
+    <h3>Fitmer od roku 2020</h3>
+    <p>Intervalový časovač na trénink. Nahrávání videa jsme přidali na přání trenérů a sportovců CrossFitu. Publikujeme na Instagramu <a href="https://www.instagram.com/fitmer.app/">@fitmer.app</a> a na YouTube <a href="https://www.youtube.com/@fitmerapp">@fitmerapp</a>.</p>
+    <div class="facts">
+      <div><b>2020</b><span>v obchodech</span></div>
+      <div><b>6</b><span>režimů</span></div>
+      <div><b>18</b><span>jazyků</span></div>
+      <div><b>2</b><span>orientace</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="faq" id="faq">
+  <h2>Časté dotazy</h2>
+  <div class="qas">
+    <details class="card qa"><summary>Čím se Fitmer liší od WodProof?</summary><p>Úkol je stejný: natočit trénink s časovačem v záběru pro rozhodčí. Fitmer navíc vypálí do záběru jméno sportovce, kódové slovo závodu, režim a kolo a dole razítko s ID záznamu a časem nahrávání v UTC. Čas pochází ze sítě, ne z hodin telefonu.</p></details>
+    <details class="card qa"><summary>Jak natočit video pro online závod?</summary><p>Zapněte ve Fitmeru soutěžní režim, postavte telefon bokem tak, aby bylo v záběru celé tělo i náčiní, klepněte na REC, představte se a ukažte závaží, pak klepněte na Spustit časovač. Po odpočtu začne trénink a video se uloží do galerie telefonu.</p></details>
+    <details class="card qa"><summary>Dá se čas nebo časovač v takovém videu zfalšovat?</summary><p>Časovač běží v záběru od 0:00 bez pauz a nulování, takže střih se projeví skokem v číslech. Čas nahrávání v razítku pochází z časových serverů a změna hodin v telefonu ho neovlivní.</p></details>
+    <details class="card qa"><summary>Jaké formáty WODů jsou podporované?</summary><p>AMRAP, For Time, EMOM, Tabata a intervaly. Čas v záběru vždy ukazuje celkový čas od 0:00 nahoru, režim a kolo jsou popsané nad čísly.</p></details>
+    <details class="card qa"><summary>Na jakých telefonech to funguje?</summary><p>Na iPhonu i Androidu, na výšku i na šířku. Fitmer je v App Store a na Google Play od roku 2020.</p></details>
+  </div>
+</section>
+
+<section class="final" id="contact">
+  <div class="copy">
+    <span class="eyebrow">Nabídka</span>
+    <h2>Přidejte Fitmer do<br><span>pravidel závodu</span></h2>
+    <p>Vedle WodProof a WeTime, ať si sportovci vyberou.</p>
+    <div class="btns">
+      <a class="btn btn--primary" href="https://ig.me/m/fitmer.app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Napsat na Instagramu</a>
+      <a class="btn btn--sec" href="/go?ch=compete-cs">Stáhnout Fitmer</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="brand" href="/cs/" aria-label="Fitmer, made for athletes"><span class="mark">FIT<span>MER</span></span><span class="tagline">Made for athletes</span></a>
+  <nav aria-label="Odkazy">
+    <a href="https://www.instagram.com/fitmer.app/" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/@fitmerapp" rel="noopener">YouTube</a>
+    <a href="https://www.tiktok.com/@fitmerapp" rel="noopener">TikTok</a>
+    <a href="/cs/">Web</a>
+    <a href="/privacy.html">Soukromí</a>
+  </nav>
+</footer>
+</div>
+</body>
+</html>

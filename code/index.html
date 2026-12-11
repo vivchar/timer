@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1F242B">
+  <title>Fitmer — код из рилса</title>
+  <!-- Код награды из рилса (docs/publishing/install-attribution.md).
+       С кодом в адресе (?code=FITMER-XXXX — так шлёт кнопка «Активировать код» из
+       tools/ig-codes): «Активировать в Fitmer» открывает приложение по fitmer://code
+       (Android — intent://), и Fitmer 2.27+ сам включает код. Не открылось за 1,5 с —
+       экран «Сначала поставь Fitmer». Что открывает код, страница не пишет: это
+       сюрприз в приложении. Ручной ввод — под «Ввести код вручную».
+       Встроенный браузер Instagram (iOS, проверено 2026-11-29): https-ссылки в
+       приложение не пускает, fitmer:// по нажатию открывает сразу, без нажатия —
+       нет, поэтому автооткрытия при загрузке нет.
+       Без кода (переход с /start): инструкция, как получить код. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="Your Fitmer code">
+  <meta property="og:description" content="Tap “Activate in Fitmer” and the code turns on by itself.">
+  <meta property="og:image" content="https://fitmer.web.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fitmer.web.app/og-image.png">
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/code/share-page.css">
+  <style>
+    .sub { margin: -6px 0 0; font-size: 15px; color: var(--ink-muted); }
+
+    .what { display: flex; gap: 12px; align-items: center; }
+    .what .disc { width: 44px; height: 44px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; flex: none; }
+    .what b { display: block; font-size: 17px; }
+    .what span { display: block; font-size: 14px; color: var(--ink-muted); }
+    .code { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 18px; border-radius: 999px;
+      background: var(--surface-inset); box-shadow: var(--rim-inset); }
+    .code output { flex: 1; font: 600 20px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 1px; color: var(--ink-strong);
+      user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; }
+    .copied { min-height: 18px; margin-top: -4px; font-size: 13px; color: var(--brand); text-align: center; }
+
+    .hint { margin: -2px 0 0; font-size: 13px; color: var(--ink-muted); text-align: center; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 0 16px;
+      border-radius: 18px; background: var(--surface); box-shadow: var(--rim-control); color: var(--ink); text-decoration: none; font-size: 15px; }
+    .row b { color: var(--brand); }
+    .row .chev { color: var(--ink-muted); font-weight: 800; }
+    .linkish { display: block; margin: 0 auto; padding: 10px 12px; border: 0; background: none; font: 500 14px var(--ui);
+      color: var(--ink-muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .stepbtn { margin-top: 10px; height: 52px; font-size: 15px; }
+    .dock .btn--secondary { width: 100%; }
+    .manual { display: flex; flex-direction: column; gap: 12px; }
+    .manual .note { font-size: 13px; color: var(--ink-faint); text-align: center; }
+
+    .steps .n.done { color: var(--ink-faint); }
+
+    /* Мини-схема «где вводить код»: три кадра из DS (не скриншоты). Тексты — из T, как в приложении (app_*.arb). */
+    .steps li.wide { flex-wrap: wrap; }
+    .howto { flex-basis: calc(100% + 20px); display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: start; gap: 3px; margin: 4px -10px 0; }
+    .howto .arrow { align-self: center; margin-top: -30px; color: var(--brand); font: 700 16px var(--ui); }
+    .shot { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .frame { height: 112px; border-radius: 16px; background: var(--ground); box-shadow: var(--rim-inset); padding: 7px; overflow: hidden;
+      display: flex; flex-direction: column; gap: 6px; font-size: 10px; line-height: 1.2; }
+    .shot .cap { font-size: 11.5px; line-height: 1.25; color: var(--ink-muted); text-align: center; }
+    .howto .f-bar { display: flex; align-items: center; justify-content: space-between; }
+    .howto .f-mark { font-weight: 900; font-size: 10px; white-space: nowrap; color: var(--ink-strong); }
+    .howto .f-mark span { display: inline; font-size: inherit; color: var(--brand); }
+    .howto .f-gear { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--brand), 0 0 12px rgba(75,222,127,.45);
+      display: grid; place-items: center; color: var(--ink-strong); }
+    .howto .f-card { border-radius: 9px; background: var(--surface); box-shadow: var(--rim-panel); height: 18px; }
+    .howto .f-card.dim { opacity: .55; }
+    .howto .f-label { font-size: 8px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--ink-faint); margin-top: 2px; }
+    .howto .f-row { border-radius: 9px; background: var(--surface); padding: 6px 7px; box-shadow: 0 0 0 2px var(--brand), 0 0 12px rgba(75,222,127,.35); }
+    .howto .f-row b { display: block; font-size: 10.5px; color: var(--ink-strong); }
+    .howto .f-row i { display: block; font-style: normal; font-size: 8.5px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .howto .f-sheet { margin: auto -3px -3px; border-radius: 12px 12px 8px 8px; background: var(--surface); box-shadow: var(--rim-panel); padding: 7px 6px; display: flex; flex-direction: column; gap: 5px; }
+    .howto .f-sheet b { font-size: 10.5px; color: var(--ink-strong); }
+    .howto .f-field { border-radius: 999px; background: var(--surface-inset); box-shadow: var(--rim-inset); padding: 4px 6px;
+      font: 600 8px ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink-strong); white-space: nowrap; overflow: hidden; }
+    .howto .f-btn { border-radius: 999px; background: var(--brand); color: var(--on-brand); font-weight: 900; font-size: 7.5px; letter-spacing: 0;
+      text-transform: uppercase; text-align: center; padding: 5px 2px; white-space: nowrap; overflow: hidden; box-shadow: var(--rim-accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="mark">FIT<span>MER</span></span>
+
+    <!-- С кодом, обычный экран: из лички -->
+    <section id="withCode" hidden style="display:contents">
+      <h1 data-t="ready"></h1>
+      <div class="panel">
+        <div class="what">
+          <span class="disc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13"/><path d="M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/></svg></span>
+          <div><b data-t="hidden"></b><span data-t="hiddenSub"></span></div>
+        </div>
+        <div class="code">
+          <output data-code-text></output>
+          <button class="btn btn--secondary btn--sm" data-copy type="button" data-t="copy"></button>
+        </div>
+        <div class="copied" data-copied aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- С кодом, приложение не открылось: «Сначала поставь Fitmer» -->
+    <section id="missing" hidden style="display:contents">
+      <h1 data-t="mTitle"></h1>
+      <p class="sub" id="mSub"></p>
+      <ol class="steps">
+        <li><span class="n">1</span><div style="flex:1"><b data-t="m1"></b>
+          <a class="btn btn--primary stepbtn" id="mStore" href="#"></a></div></li>
+        <li><span class="n">2</span><div><b data-t="m2"></b><span data-t="m2s"></span></div></li>
+      </ol>
+      <div class="panel">
+        <div class="code">
+          <output data-code-text></output>
+          <button class="btn btn--secondary btn--sm" data-copy type="button" data-t="copy"></button>
+        </div>
+        <div class="copied" data-copied aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Ручной ввод: раскрывается по «Ввести код вручную» -->
+    <section id="manual" hidden class="manual">
+      <ol class="steps">
+        <li><span class="n" id="n1">1</span><div><b data-t="s1"></b><span data-t="s1s"></span></div></li>
+        <li class="wide"><span class="n">2</span><div><b data-t="s3"></b><span data-t="s3s"></span></div><div class="howto"></div></li>
+      </ol>
+      <p class="note" data-t="old"></p>
+    </section>
+
+    <!-- Без кода: из шапки -->
+    <section id="noCode" hidden style="display:contents">
+      <h1 data-t="how"></h1>
+      <p class="sub" data-t="howSub"></p>
+      <ol class="steps">
+        <li><span class="n">1</span><div><b data-t="h1"></b><span data-t="h1s"></span></div></li>
+        <li><span class="n">2</span><div><b data-t="h2"></b><span data-t="h2s"></span></div></li>
+        <li><span class="n">3</span><div><b data-t="h3"></b><span data-t="h3s"></span></div></li>
+        <li class="wide"><span class="n">4</span><div><b data-t="h4"></b><span data-t="s3s"></span></div><div class="howto"></div></li>
+      </ol>
+    </section>
+
+    <template id="howtoTpl">
+      <div class="shot">
+        <div class="frame">
+          <div class="f-bar"><span class="f-mark">FIT<span>MER</span></span>
+            <span class="f-gear"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54A.5.5 0 0 0 13.9 2.5h-3.84a.5.5 0 0 0-.49.42l-.36 2.54a7 7 0 0 0-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.68 8.98a.5.5 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.38 1.04.7 1.62.94l.36 2.54c.04.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54a7 7 0 0 0 1.62-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></span></div>
+          <div class="f-card"></div><div class="f-card"></div><div class="f-card dim"></div>
+        </div>
+        <span class="cap" data-t="c1"></span>
+      </div>
+      <span class="arrow" aria-hidden="true">›</span>
+      <div class="shot">
+        <div class="frame">
+          <div class="f-card dim"></div>
+          <span class="f-label" data-t="about"></span>
+          <div class="f-row"><b data-t="enter"></b><i data-t="enterSub"></i></div>
+          <div class="f-card dim"></div>
+        </div>
+        <span class="cap" data-t="c2"></span>
+      </div>
+      <span class="arrow" aria-hidden="true">›</span>
+      <div class="shot">
+        <div class="frame">
+          <div class="f-sheet"><b data-t="enter"></b><span class="f-field" data-code></span><span class="f-btn" data-t="activate"></span></div>
+        </div>
+        <span class="cap" data-t="c3"></span>
+      </div>
+    </template>
+    <div class="dock">
+      <!-- С кодом на телефоне: «Активировать в Fitmer». Без кода или на компьютере: стор / веб. -->
+      <a class="btn btn--primary" id="main" href="https://fitmer.web.app/online/"></a>
+      <p class="hint" id="mainHint" hidden></p>
+      <a class="row" id="getRow" href="#" hidden><span><span data-t="noApp"></span> <b data-t="get"></b></span><span class="chev" aria-hidden="true">›</span></a>
+      <div class="stores" id="stores" hidden>
+        <a class="badge" id="ios" href="#"><img src="/landing/badges/app-store-en.svg" alt="Download Fitmer on the App Store" data-ru-alt="Скачать Fitmer в App Store" width="150" height="50"></a>
+        <a class="badge" id="android" href="#"><img src="/landing/badges/google-play-en.png" alt="Get Fitmer on Google Play" data-ru-alt="Установить Fitmer из Google Play" width="168" height="50"></a>
+      </div>
+      <button class="linkish" id="manualBtn" type="button" data-t="manual" hidden></button>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    // Те же адреса и метки, что у /go (web/go/index.html): менять в обоих местах сразу.
+    var APPLE = 'https://apps.apple.com/app/apple-store/id1509055701?pt=121440697&mt=8&ct=';
+    var PLAY  = 'https://play.google.com/store/apps/details?id=com.vivchar.fitmer&referrer=';
+    var WEB   = 'https://fitmer.web.app/online/';
+    var GC    = 'https://fitmer.goatcounter.com/count';
+    // Сколько ждать, что приложение открылось (страница ушла в фон), прежде чем
+    // показать «Сначала поставь Fitmer».
+    var OPEN_WAIT_MS = 1500;
+
+    var p = new URLSearchParams(location.search);
+    // Код: ?code=FITMER-XXXX (кнопка из лички) или #FITMER-XXXX. Чужой мусор не показываем.
+    var code = (p.get('code') || location.hash.replace(/^#/, '') || '').toUpperCase().trim();
+    if (!/^[A-Z0-9]{2,12}-[A-Z0-9]{2,12}$/.test(code)) code = '';
+    var ch = (p.get('ch') || (code ? 'ig-dm' : 'instagram')).toLowerCase();
+    if (!/^[a-z0-9_-]{1,40}$/.test(ch)) ch = 'other';
+    var camp = (p.get('c') || (code ? 'code' : 'bio')).toLowerCase();
+    if (!/^[a-z0-9_-]{1,40}$/.test(camp)) camp = 'code';
+    // ?missing=1 — сюда вернул Android: intent:// не нашёл приложение (browser_fallback_url).
+    var cameBackMissing = p.get('missing') === '1';
+
+    var ua = navigator.userAgent || '';
+    var isAndroid = /android/i.test(ua);
+    // Android проверяем первым: эмуляторы и часть устройств отдают platform MacIntel с тачем.
+    var isIOS = !isAndroid && (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+    var platform = isIOS ? 'ios' : isAndroid ? 'android' : 'web';
+
+    // ?lang=ru|en — принудительно (проверка вёрстки), иначе по языку браузера.
+    var lang = /^(ru|en)$/.test(p.get('lang') || '') ? p.get('lang') : /^(ru|uk|be|kk)\b/i.test(navigator.language || '') ? 'ru' : 'en';
+    var T = {
+      ru: { ready: 'Твой код готов', hidden: 'Скрытая функция Fitmer', hiddenSub: 'Что внутри, узнаешь после активации',
+        open: 'Активировать в Fitmer', openHint: 'Откроется Fitmer, и код включится сам', noApp: 'Ещё нет Fitmer?', get: 'Скачать',
+        manual: 'Ввести код вручную', manualHide: 'Скрыть ручной ввод',
+        mTitle: 'Сначала поставь Fitmer', mSubCopied: 'Похоже, приложения ещё нет. Код скопирован и никуда не денется.',
+        mSub: 'Похоже, приложения ещё нет. Код никуда не денется: он остался в личке.',
+        m1: 'Поставь Fitmer', m2: 'Вернись в личку', m2s: 'и снова нажми «Активировать код». Код включится сам.',
+        retry: 'Fitmer уже стоит? Открыть',
+        old: 'Fitmer открылся, но код не включился? Обнови приложение в сторе.',
+        copy: 'Копировать', copied: 'Код скопирован', copyFail: 'Выдели код и скопируй вручную',
+        s1: 'Скопируй код', s1s: 'Кнопка «Копировать» вверху. Потом останется только вставить.',
+        s3: 'Вставь код в Fitmer', s3s: 'В приложении Fitmer:', settings: 'Настройки', enter: 'Ввести код',
+        enterSub: 'Мгновенно открыть функцию', about: 'О приложении', activate: 'Активировать',
+        c1: 'Шестерёнка справа вверху', c2: 'Пролистай до «О приложении»', c3: 'Вставь и нажми «Активировать»',
+        how: 'Как получить код из рилса', howSub: 'Код открывает в Fitmer закрытую функцию. Займёт минуту.',
+        h1: 'Напиши кодовое слово', h1s: 'В комментарии под рилсом. Слово называем в конце ролика.',
+        h2: 'Получи код в директ', h2s: 'Придёт сам через пару секунд. Вида FITMER-XXXX.',
+        h3: 'Поставь Fitmer', h3s: 'Кнопка внизу ведёт в твой стор.', h4: 'Введи код',
+        ios: 'Скачать из App Store', android: 'Скачать из Google Play', web: 'Ввести код в веб-версии' },
+      en: { ready: 'Your code is ready', hidden: 'A hidden Fitmer feature', hiddenSub: 'You’ll see what it is once it’s on',
+        open: 'Activate in Fitmer', openHint: 'Fitmer opens and turns the code on by itself', noApp: 'No Fitmer yet?', get: 'Get it',
+        manual: 'Enter the code manually', manualHide: 'Hide manual entry',
+        mTitle: 'Install Fitmer first', mSubCopied: 'Looks like you don’t have the app yet. The code is copied and safe.',
+        mSub: 'Looks like you don’t have the app yet. The code is safe: it’s still in your DMs.',
+        m1: 'Install Fitmer', m2: 'Go back to the DM', m2s: 'and tap “Activate code” again. It turns on by itself.',
+        retry: 'Already have Fitmer? Open it',
+        old: 'Fitmer opened but the code didn’t turn on? Update the app in the store.',
+        copy: 'Copy', copied: 'Code copied', copyFail: 'Select the code and copy it',
+        s1: 'Copy the code', s1s: 'The “Copy” button at the top. Then you only need to paste it.',
+        s3: 'Paste the code in Fitmer', s3s: 'In the Fitmer app:', settings: 'Settings', enter: 'Enter a code',
+        enterSub: 'Unlock a feature instantly', about: 'About', activate: 'Activate',
+        c1: 'Gear icon, top right', c2: 'Scroll down to “About”', c3: 'Paste and tap “Activate”',
+        how: 'How to get a code from a reel', howSub: 'A code unlocks a hidden feature in Fitmer. Takes a minute.',
+        h1: 'Comment the code word', h1s: 'Under the reel. We say the word at the end of the video.',
+        h2: 'Get the code in DMs', h2s: 'It arrives in a few seconds. Looks like FITMER-XXXX.',
+        h3: 'Install Fitmer', h3s: 'The button below opens your store.', h4: 'Enter the code',
+        ios: 'Get it on the App Store', android: 'Get it on Google Play', web: 'Enter the code on the web' }
+    }[lang];
+    document.documentElement.lang = lang;
+    if (lang === 'ru') {
+      document.querySelectorAll('.badge img').forEach(function (img) {
+        img.src = img.getAttribute('src').replace('-en.', '-ru.');
+        img.alt = img.getAttribute('data-ru-alt');
+      });
+    }
+    var $ = function (id) { return document.getElementById(id); };
+    var tpl = $('howtoTpl');
+    document.querySelectorAll('.howto').forEach(function (h) { h.appendChild(tpl.content.cloneNode(true)); });
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[el.getAttribute('data-t')]; });
+    document.querySelectorAll('[data-code]').forEach(function (el) { el.textContent = code || 'FITMER-XXXX'; });
+    document.querySelectorAll('[data-code-text]').forEach(function (el) { el.textContent = code; });
+
+    // ---- ссылки ----
+    var iosUrl = APPLE + encodeURIComponent(ch);
+    var playUrl = PLAY + encodeURIComponent('utm_source=' + ch + '&utm_medium=social&utm_campaign=' + camp);
+    var webUrl = WEB + '?utm_source=' + encodeURIComponent(ch) + '&utm_medium=social';
+    var storeUrl = platform === 'android' ? playUrl : iosUrl;
+    var main = $('main');
+    $('ios').href = iosUrl;
+    $('android').href = playUrl;
+
+    // Открыть Fitmer с кодом. iOS — схема fitmer://. Android — intent://: нет
+    // приложения — Android сам вернёт на эту страницу с ?missing=1.
+    function openUrl() {
+      var q = 'code?code=' + encodeURIComponent(code);
+      if (platform !== 'android') return 'fitmer://' + q;
+      var back = new URL(location.href);
+      back.searchParams.set('missing', '1');
+      return 'intent://' + q + '#Intent;scheme=fitmer;package=com.vivchar.fitmer;S.browser_fallback_url=' +
+        encodeURIComponent(back.toString()) + ';end';
+    }
+
+    // ---- копирование ----
+    function copyCode(done) {
+      var ok = function () { if (done) done(true); };
+      var fail = function () {
+        var el = document.querySelector('[data-code-text]');
+        var sel = window.getSelection(), rg = document.createRange();
+        rg.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(rg);
+        var res = false;
+        try { res = document.execCommand('copy'); } catch (e) {}
+        sel.removeAllRanges();
+        if (done) done(res);
+      };
+      try { navigator.clipboard.writeText(code).then(ok, fail); } catch (e) { fail(); }
+    }
+    var codeCopied = false;
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = btn.parentNode, msg = box.nextElementSibling;
+        copyCode(function (res) {
+          if (res) { codeCopied = true; msg.textContent = T.copied; $('n1').classList.add('done'); count('copy'); }
+          else {
+            var sel = window.getSelection(), rg = document.createRange();
+            rg.selectNodeContents(box.querySelector('[data-code-text]')); sel.removeAllRanges(); sel.addRange(rg);
+            msg.textContent = T.copyFail;
+          }
+        });
+      });
+    });
+
+    // ---- экраны ----
+    function showMissing() {
+      $('withCode').hidden = true;
+      $('missing').hidden = false;
+      $('mSub').textContent = codeCopied ? T.mSubCopied : T.mSub;
+      $('mStore').href = storeUrl;
+      $('mStore').textContent = T[platform] || T.ios;
+      main.className = 'btn btn--secondary';
+      main.textContent = T.retry;
+      $('mainHint').hidden = true;
+      $('getRow').hidden = true;
+      window.scrollTo(0, 0);
+    }
+
+    var waitTimer = null;
+    document.addEventListener('visibilitychange', function () {
+      // Страница ушла в фон — приложение открылось.
+      if (document.visibilityState === 'hidden' && waitTimer) { clearTimeout(waitTimer); waitTimer = null; }
+    });
+    window.addEventListener('pagehide', function () { if (waitTimer) { clearTimeout(waitTimer); waitTimer = null; } });
+
+    function activate(e) {
+      e.preventDefault();
+      count('activate-' + platform);
+      // Копируем заранее: если Fitmer не стоит, код уже в буфере для ручного ввода.
+      copyCode(function (res) { codeCopied = res || codeCopied; });
+      if (waitTimer) clearTimeout(waitTimer);
+      waitTimer = setTimeout(function () {
+        waitTimer = null;
+        if (document.visibilityState === 'visible') { count('fallback-' + platform); showMissing(); }
+      }, OPEN_WAIT_MS);
+      location.href = openUrl();
+    }
+
+    var manualOpen = false;
+    $('manualBtn').addEventListener('click', function () {
+      manualOpen = !manualOpen;
+      $('manual').hidden = !manualOpen;
+      $('manualBtn').textContent = manualOpen ? T.manualHide : T.manual;
+      if (manualOpen) { count('manual'); $('manual').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+
+    if (code && platform !== 'web') {
+      $('withCode').hidden = false;
+      main.textContent = T.open;
+      main.href = openUrl();
+      main.addEventListener('click', activate);
+      $('mainHint').textContent = T.openHint;
+      $('mainHint').hidden = false;
+      $('getRow').href = storeUrl;
+      $('getRow').hidden = false;
+      $('manualBtn').hidden = false;
+      if (cameBackMissing) { count('fallback-' + platform); showMissing(); }
+    } else if (code) {
+      // Компьютер: приложения тут нет — веб-версия, сторы и ручной ввод сразу.
+      $('withCode').hidden = false;
+      $('manual').hidden = false;
+      main.href = webUrl; main.textContent = T.web;
+      $('stores').hidden = false;
+    } else {
+      $('noCode').hidden = false;
+      if (platform === 'ios') { main.href = iosUrl; main.textContent = T.ios; }
+      else if (platform === 'android') { main.href = playUrl; main.textContent = T.android; }
+      else { main.href = webUrl; main.textContent = T.web; $('stores').hidden = false; }
+    }
+
+    // ---- запись в GoatCounter: /code/<канал>/<событие> (сам код не отправляем) ----
+    // fetch с keepalive переживает уход со страницы, и по нему видно, что запись дошла.
+    // Встроенный браузер Instagram на iOS гасит страницу при переходе в App Store, и
+    // sendBeacon за 250 мс до перехода часто не успевал: показов в сторе было в 1,5–1,8 раза
+    // больше, чем кликов. Поэтому в стор уводим после ответа (но не дольше 800 мс).
+    function hit(path, done) {
+      var fired = false;
+      function fin() { if (!fired) { fired = true; if (done) done(); } }
+      var url = GC + '?p=' + encodeURIComponent(path) + '&rnd=' + Math.random().toString(36).slice(2);
+      try {
+        if (window.fetch) fetch(url, { mode: 'no-cors', keepalive: true, credentials: 'omit' }).then(fin, fin);
+        else { var i = new Image(); i.onload = i.onerror = fin; i.src = url; window.__gc = i; }
+      } catch (e) { fin(); }
+      setTimeout(fin, 800);
+    }
+    // Клик по ссылке: записать и перейти после ответа. Клик с модификатором, в новой вкладке
+    // или по пустой ссылке не трогаем: только записываем.
+    function track(a, path) {
+      if (!a) return;
+      a.addEventListener('click', function (e) {
+        var pth = typeof path === 'function' ? path() : path;
+        var href = a.getAttribute('href');
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
+            a.target === '_blank' || !href || href.charAt(0) === '#') { hit(pth); return; }
+        e.preventDefault();
+        hit(pth, function () { location.href = href; });
+      });
+    }
+    function count(ev) { hit('/code/' + ch + '/' + ev); }
+    var at = function (ev) { return '/code/' + ch + '/' + ev; };
+    count((code ? 'view-code-' : 'view-howto-') + platform);
+    // Кнопка main с кодом на телефоне считается в activate(); на ней track не нужен.
+    if (!(code && platform !== 'web')) track(main, at(platform === 'web' ? 'web' : 'store-' + platform));
+    track($('getRow'), at('store-' + platform));
+    track($('mStore'), at('store-' + platform + '-missing'));
+    track($('ios'), at('store-ios'));
+    track($('android'), at('store-android'));
+  })();
+  </script>
+</body>
+</html>

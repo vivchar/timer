@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Who is stronger? Bench press per bodyweight calculator · Fitmer</title>
+  <meta name="description" content="Compare your bench press or powerlifting total with a friend of a different bodyweight: lift ÷ bodyweight, allometric scaling (bodyweight^0.67), IPF GL, DOTS and Wilks.">
+  <!-- Калькулятор «Кто сильнее» (рилс 77 «Жим на килограмм веса»): пара «ты и друг»,
+       пять способов сравнения. Всё считается в браузере, данные только в адресе (?y=90,130&f=60,100),
+       чтобы ссылку можно было переслать другу. Константы и источники — в списке SOURCES ниже
+       и в creatives/reels/77-pound-for-pound/BRIEF.md. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="Who is stronger — you or your friend?">
+  <meta property="og:description" content="Five ways to compare strength across bodyweights: per kilogram, allometric, IPF GL, DOTS, Wilks.">
+  <meta property="og:image" content="https://fitmer.web.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fitmer.web.app/og-image.png">
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/code/share-page.css">
+  <style>
+    /* Стиль — как у лендинга и /code: токены Classic · Dark из share-page.css, панели с кромкой сверху,
+       цифры Oswald, кнопки-пилюли, официальные бейджи сторов. */
+    main { max-width: 480px; padding-bottom: calc(28px + env(safe-area-inset-bottom)); gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand .tagline { padding-left: 12px; border-left: 2px solid var(--brand); font-size: 11px; font-weight: 800;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--ink-muted); line-height: 1.2; }
+    .eyebrow { font-size: 13px; font-weight: 800; letter-spacing: 2px; color: var(--brand); text-transform: uppercase; }
+    h1 { font-size: 34px; margin-top: 6px; }
+    h1 b { font-weight: inherit; }
+    h1 span { color: var(--brand); }
+    .lead { margin: 10px 0 0; color: var(--ink-muted); }
+    h2 { margin: 0; font-size: 20px; font-weight: 900; color: var(--ink-strong); }
+    p { margin: 0; }
+
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 999px;
+      background: var(--surface-inset); box-shadow: var(--rim-inset); }
+    .seg button { height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-muted);
+      font: 800 13px var(--ui); letter-spacing: .5px; text-transform: uppercase; cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); box-shadow: var(--rim-accent); }
+
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+    .who { font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--brand); }
+    .who.friend { color: var(--ink-strong); }
+    label { display: block; font-size: 13px; color: var(--ink-muted); margin: 10px 0 6px; }
+    input { width: 100%; height: 56px; padding: 0 16px; border: 0; border-radius: 18px;
+      background: var(--surface-inset); box-shadow: var(--rim-inset); color: var(--ink-strong);
+      font: 600 28px/1 var(--num); font-variant-numeric: tabular-nums; }
+    input:focus { outline: 2px solid var(--brand); outline-offset: 0; }
+
+    .verdict .big { font: 700 40px/1.05 var(--num); text-transform: uppercase; color: var(--ink-strong); letter-spacing: .5px; }
+    .verdict .big.you { color: var(--brand); }
+    .verdict .note { color: var(--ink-muted); font-size: 15px; }
+    .verdict .note b { color: var(--ink-strong); font: 600 18px var(--num); }
+
+    .methods { border-radius: 26px; background: var(--surface); box-shadow: var(--rim-panel); padding: 4px 16px; }
+    .row { display: grid; grid-template-columns: 1fr 58px 58px 64px; align-items: center; gap: 6px; padding: 14px 0; }
+    .row + .row { border-top: 1px solid var(--hairline); }
+    .row.head { padding: 12px 0 8px; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-faint); }
+    .row .name b { display: block; font-size: 15px; color: var(--ink-strong); }
+    .row .name span { display: block; font-size: 12px; color: var(--ink-muted); }
+    .row .v { text-align: right; font: 600 20px/1 var(--num); font-variant-numeric: tabular-nums; color: var(--ink-muted); }
+    .row.head .v { font: inherit; }
+    .row .v.win { color: var(--brand); }
+    .row .v.lose { color: var(--ink-faint); }
+    .row .v.tie { color: var(--ink-strong); }
+    .row .v.need { color: var(--ink-strong); }
+
+    .toast { text-align: center; font-size: 14px; color: var(--brand); min-height: 20px; margin-top: -10px; }
+    .why p { color: var(--ink-muted); }
+    .why p + p { margin-top: 10px; }
+    .src { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-faint); }
+    .src li + li { margin-top: 6px; }
+    .src a { color: var(--ink-muted); }
+    .app p { color: var(--ink-muted); }
+    /* Бейджи — прямоугольные кнопки, как на главной. Влезают в строку — делят её поровну,
+       не влезают (узкий экран) — каждая на всю ширину. Серую рамку картинки обрезаем, фон кнопки чёрный. */
+    .stores { flex-wrap: wrap; gap: 10px; }
+    .stores .badge { flex: 1 1 150px; height: 56px; display: flex; align-items: center; justify-content: center;
+      border-radius: 12px; background: #000; box-shadow: var(--rim-control); overflow: hidden; line-height: 0; }
+    .stores .badge img { height: 44px; width: auto; clip-path: inset(3px round 7px); }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="/" aria-label="Fitmer, made for athletes"><span class="mark">FIT<span>MER</span></span><span class="tagline">Made for athletes</span></a>
+
+    <header>
+      <div class="eyebrow" data-t="eyebrow"></div>
+      <h1><b data-t="title1"></b> <span data-t="title2"></span></h1>
+      <p class="lead" data-t="lead"></p>
+    </header>
+
+    <section class="panel">
+      <div class="seg" id="lift">
+        <button type="button" data-v="bench" data-t="bench"></button>
+        <button type="button" data-v="total" data-t="total"></button>
+      </div>
+      <div class="seg" id="sex">
+        <button type="button" data-v="m" data-t="men"></button>
+        <button type="button" data-v="f" data-t="women"></button>
+      </div>
+      <div class="seg" id="unit">
+        <button type="button" data-v="kg" data-t="kg"></button>
+        <button type="button" data-v="lb" data-t="lb"></button>
+      </div>
+      <div class="pair">
+        <div>
+          <div class="who" data-t="you"></div>
+          <label for="yb"><span data-t="bw"></span>, <span class="u"></span></label>
+          <input id="yb" inputmode="decimal" autocomplete="off">
+          <label for="yl"><span class="liftName"></span>, <span class="u"></span></label>
+          <input id="yl" inputmode="decimal" autocomplete="off">
+        </div>
+        <div>
+          <div class="who friend" data-t="friend"></div>
+          <label for="fb"><span data-t="bw"></span>, <span class="u"></span></label>
+          <input id="fb" inputmode="decimal" autocomplete="off">
+          <label for="fl"><span class="liftName"></span>, <span class="u"></span></label>
+          <input id="fl" inputmode="decimal" autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <section class="panel verdict" id="verdict" aria-live="polite"></section>
+
+    <section class="methods">
+      <div class="row head"><span data-t="method"></span><span class="v" data-t="you"></span><span class="v" data-t="friend"></span><span class="v" data-t="needCol"></span></div>
+      <div id="rows"></div>
+    </section>
+
+    <button class="btn btn--primary" id="share" type="button" data-t="share"></button>
+    <div class="toast" id="toast"></div>
+
+    <section class="why">
+      <h2 data-t="whyTitle"></h2>
+      <p style="margin-top:10px" data-t="why1"></p>
+      <p data-t="why2"></p>
+      <p data-t="why3"></p>
+    </section>
+
+    <section>
+      <h2 data-t="srcTitle"></h2>
+      <ol class="src" id="src"></ol>
+    </section>
+
+    <section class="panel app">
+      <p data-t="app"></p>
+      <div class="stores">
+        <a class="badge" id="appstore" href="/go?ch=calculator"><img src="/landing/badges/app-store-en.svg" alt="Download Fitmer on the App Store" data-ru-alt="Скачать Fitmer в App Store" width="150" height="50"></a>
+        <a class="badge" id="play" href="/go?ch=calculator"><img src="/landing/badges/google-play-en.png" alt="Get Fitmer on Google Play" data-ru-alt="Установить Fitmer из Google Play" width="168" height="50"></a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    // ── Формулы ────────────────────────────────────────────────────────────
+    // IPF GL: очки = результат × 100 / (A − B·e^(−C·вес)). IPF GL Coefficients 2020, таблица 1.
+    var GL = {
+      m: { bench: [320.98041, 281.40258, 0.01008], total: [1199.72839, 1025.18162, 0.00921] },
+      f: { bench: [142.40398, 442.52671, 0.04724], total: [610.32796, 1045.59282, 0.03048] }
+    };
+    function glCoef(sex, lift, bw) {
+      var p = GL[sex][lift];
+      return 100 / (p[0] - p[1] * Math.exp(-p[2] * bw));
+    }
+    // DOTS: 500 / (a·x⁴ + b·x³ + c·x² + d·x + e), вес зажат 40–210 (м) / 40–150 (ж). OpenPowerlifting dots.rs.
+    var DOTS = {
+      m: [-0.0000010930, 0.0007391293, -0.1918759221, 24.0900756, -307.75076, 40, 210],
+      f: [-0.0000010706, 0.0005158568, -0.1126655495, 13.6175032, -57.96288, 40, 150]
+    };
+    function dotsCoef(sex, bw) {
+      var k = DOTS[sex], x = Math.min(Math.max(bw, k[5]), k[6]);
+      return 500 / (k[0] * Math.pow(x, 4) + k[1] * Math.pow(x, 3) + k[2] * x * x + k[3] * x + k[4]);
+    }
+    // Wilks (исходный): 500 / (A + Bx + Cx² + Dx³ + Ex⁴ + Fx⁵). OpenPowerlifting wilks.rs.
+    var WILKS = {
+      m: [-216.0475144, 16.2606339, -0.002388645, -0.00113732, 7.01863e-06, -1.291e-08, 40, 201.9],
+      f: [594.31747775582, -27.23842536447, 0.82112226871, -0.00930733913, 0.00004731582, -0.00000009054, 26.51, 154.53]
+    };
+    function wilksCoef(sex, bw) {
+      var k = WILKS[sex], x = Math.min(Math.max(bw, k[6]), k[7]), s = 0;
+      for (var i = 5; i >= 0; i--) s = s * x + k[i];
+      return 500 / s;
+    }
+    // Коэффициент метода: очки = результат × coef(вес).
+    var METHODS = [
+      { id: 'ratio', coef: function (o, bw) { return 1 / bw; }, dp: 2 },
+      { id: 'allo', coef: function (o, bw) { return 1 / Math.pow(bw, 0.67); }, dp: 2 },
+      { id: 'gl', coef: function (o, bw) { return glCoef(o.sex, o.lift, bw); }, dp: 1 },
+      { id: 'dots', coef: function (o, bw) { return dotsCoef(o.sex, bw); }, dp: 1 },
+      { id: 'wilks', coef: function (o, bw) { return wilksCoef(o.sex, bw); }, dp: 1 }
+    ];
+    var TIE = 0.01; // разница меньше 1 % — ничья
+
+    // ── Тексты ─────────────────────────────────────────────────────────────
+    var T = {
+      en: {
+        eyebrow: 'Strength calculator', title1: 'Who is stronger —', title2: 'you or your friend?',
+        title: 'Who is stronger — you or your friend?',
+        lead: 'Your friend lifts less but weighs less too, and says that per kilogram they are stronger. Enter both of you and see what five scoring methods say.',
+        kg: 'kg', lb: 'lb',
+        bench: 'Bench press', total: 'Powerlifting total', men: 'Men', women: 'Women',
+        you: 'You', friend: 'Friend', bw: 'Bodyweight', method: 'Method', needCol: 'Need', fairBy: 'By allometric scaling',
+        share: 'Send to your friend', copied: 'Link copied — send it to your friend',
+        m_ratio: 'Lift ÷ bodyweight', s_ratio: 'what your friend uses',
+        m_allo: 'Allometric', s_allo: 'lift ÷ bodyweight^0.67',
+        m_gl: 'IPF GL', s_gl_bench: 'classic bench, IPF', s_gl_total: 'classic total, IPF',
+        m_dots: 'DOTS', s_dots: 'made for the total',
+        m_wilks: 'Wilks', s_wilks: 'original, made for the total',
+        youBy: function (p) { return 'You are ' + p + '% stronger'; },
+        friendBy: function (p) { return 'Friend is ' + p + '% stronger'; },
+        tie: 'It’s a draw',
+        score: function (a, b, c) { return 'All five methods: you win ' + a + ', your friend wins ' + b + ', draws ' + c + '.'; },
+        fairNote: function (need, u, have, lift) {
+          return 'You need about ' + need + ' ' + u + ' to match your friend. You ' + (lift === 'bench' ? 'bench ' : 'total ') + have + ' ' + u + '.';
+        },
+        fill: 'Enter bodyweight and lift for both of you',
+        whyTitle: 'Why lift ÷ bodyweight is unfair',
+        why1: 'Muscle strength grows roughly with the cross-sectional area of the muscle, and bodyweight grows with the whole volume. Volume grows faster than area: a box twice as heavy has faces only about 60% bigger.',
+        why2: 'So dividing by bodyweight gives the lighter person a head start even when you are equally strong. A fairer way is to divide by bodyweight to the power of 0.67. World records across weight classes grow in almost the same way.',
+        why3: 'IPF GL, DOTS and Wilks are formulas fitted to competition results. GL is built from elite IPF lifters, DOTS and Wilks are made for the powerlifting total, so for one lift treat them as a rough guide. For a person carrying extra fat the scaling flatters them.',
+        srcTitle: 'Sources',
+        app: 'Fitmer is an interval timer for HIIT, Tabata, EMOM and strength work. Rest between sets, rounds and cues in one app.'
+      },
+      ru: {
+        eyebrow: 'Калькулятор силы', title1: 'Кто сильнее —', title2: 'ты или друг?',
+        title: 'Кто сильнее — ты или друг?',
+        lead: 'Друг жмёт меньше, но и весит меньше — и говорит, что на килограмм веса он сильнее. Введи данные обоих и посмотри, что скажут пять способов подсчёта.',
+        kg: 'кг', lb: 'фунты',
+        bench: 'Жим лёжа', total: 'Сумма троеборья', men: 'Мужчины', women: 'Женщины',
+        you: 'Ты', friend: 'Друг', bw: 'Вес тела', method: 'Способ', needCol: 'Нужно', fairBy: 'По масштабу Ярича',
+        share: 'Отправить другу', copied: 'Ссылка скопирована — отправь её другу',
+        m_ratio: 'Жим ÷ вес', s_ratio: 'так считает друг',
+        m_allo: 'Масштаб Ярича', s_allo: 'жим ÷ вес^0,67',
+        m_gl: 'IPF GL', s_gl_bench: 'жим без экипировки, IPF', s_gl_total: 'сумма без экипировки, IPF',
+        m_dots: 'DOTS', s_dots: 'сделан для суммы',
+        m_wilks: 'Wilks', s_wilks: 'исходный, для суммы',
+        youBy: function (p) { return 'Ты сильнее на ' + p + ' %'; },
+        friendBy: function (p) { return 'Друг сильнее на ' + p + ' %'; },
+        tie: 'Ничья',
+        score: function (a, b, c) { return 'Все пять способов: за тебя ' + a + ', за друга ' + b + ', ничья ' + c + '.'; },
+        fairNote: function (need, u, have, lift) {
+          return 'Чтобы сравняться с другом, тебе нужно около ' + need + ' ' + u + '. ' + (lift === 'bench' ? 'Ты жмёшь ' : 'У тебя ') + have + ' ' + u + '.';
+        },
+        fill: 'Введи вес тела и результат для обоих',
+        whyTitle: 'Почему делить на вес нечестно',
+        why1: 'Сила мышцы растёт примерно с площадью её сечения, а вес тела — со всем объёмом. Объём растёт быстрее площади: коробка вдвое тяжелее, а грань у неё больше всего примерно на 60 %.',
+        why2: 'Поэтому при делении на вес лёгкий впереди, даже когда сила у вас равная. Честнее делить на вес в степени 0,67. Почти так же растут и мировые рекорды по весовым категориям.',
+        why3: 'IPF GL, DOTS и Wilks — формулы, подогнанные под результаты соревнований. GL построена по элитным атлетам IPF, DOTS и Wilks сделаны для суммы троеборья, поэтому для одного упражнения это ориентир. Если человек тяжелее за счёт жира, масштаб ему льстит.',
+        srcTitle: 'Источники',
+        app: 'Fitmer — интервальный таймер для HIIT, табаты, EMOM и силовых. Отдых между подходами, раунды и сигналы в одном приложении.'
+      }
+    };
+    var SOURCES = [
+      ['Jaric S. Muscle strength testing: use of normalisation for body size. Sports Med 2002;32(10):615–31', 'https://pubmed.ncbi.nlm.nih.gov/12141882/'],
+      ['Challis JH. The appropriate scaling of weightlifting performance. J Strength Cond Res 1999;13(4):367–71', 'https://journals.lww.com/nsca-jscr/abstract/1999/11000/the_appropriate_scaling_of_weightlifting.13.aspx'],
+      ['IPF GL Coefficients for relative scoring, 2020', 'https://powerlifting.sport/fileadmin/ipf/data/ipf-formula/IPF_GL_Coefficients-2020.pdf'],
+      ['DOTS and Wilks: OpenPowerlifting, crates/coefficients', 'https://gitlab.com/openpowerlifting/opl-data/-/tree/main/crates/coefficients/src']
+    ];
+
+    var q = new URLSearchParams(location.search);
+    var lang = q.get('lang') === 'ru' || q.get('lang') === 'en' ? q.get('lang')
+      : /^(ru|uk|be|kk)\b/i.test(navigator.language || '') ? 'ru' : 'en';
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      el.textContent = t[el.getAttribute('data-t')];
+    });
+    if (lang === 'ru') document.title = 'Кто сильнее: жим на килограмм веса, калькулятор · Fitmer';
+    var src = document.getElementById('src');
+    SOURCES.forEach(function (s) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = s[1]; a.textContent = s[0]; a.target = '_blank'; a.rel = 'noopener';
+      li.appendChild(a); src.appendChild(li);
+    });
+
+    // ── Состояние ──────────────────────────────────────────────────────────
+    var LB = 0.45359237;
+    function pair(s) {
+      var m = /^(\d+(?:\.\d+)?),(\d+(?:\.\d+)?)$/.exec(s || '');
+      return m ? [m[1], m[2]] : null;
+    }
+    var st = {
+      lift: q.get('e') === 'total' ? 'total' : 'bench',
+      sex: q.get('s') === 'f' ? 'f' : 'm',
+      unit: q.get('u') === 'lb' ? 'lb' : (q.get('u') ? 'kg' : (lang === 'en' && /^en-US\b/i.test(navigator.language || '') ? 'lb' : 'kg'))
+    };
+    var y = pair(q.get('y')), f = pair(q.get('f'));
+    var ids = { yb: y ? y[0] : '', yl: y ? y[1] : '', fb: f ? f[0] : '', fl: f ? f[1] : '' };
+    if (!y && !f) {
+      // Пример из рилса: друг 60 кг и жим 100, ты 90 кг и жим 130.
+      ids = st.unit === 'lb' ? { yb: '198', yl: '287', fb: '132', fl: '220' }
+                             : { yb: '90', yl: '130', fb: '60', fl: '100' };
+    }
+    Object.keys(ids).forEach(function (k) { document.getElementById(k).value = ids[k]; });
+
+    function num(id) {
+      var v = parseFloat(String(document.getElementById(id).value).replace(',', '.'));
+      return isFinite(v) && v > 0 ? v : null;
+    }
+    function fmt(v, dp) {
+      var s = v.toFixed(dp);
+      return lang === 'ru' ? s.replace('.', ',') : s;
+    }
+
+    function setSeg(id, v) {
+      st[id] = v;
+      document.querySelectorAll('#' + id + ' button').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false');
+      });
+    }
+    ['lift', 'sex', 'unit'].forEach(function (id) {
+      setSeg(id, st[id]);
+      document.getElementById(id).addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        var v = b.getAttribute('data-v');
+        if (id === 'unit' && v !== st.unit) {
+          // Переводим уже введённые числа в новые единицы.
+          var k = v === 'kg' ? LB : 1 / LB;
+          ['yb', 'yl', 'fb', 'fl'].forEach(function (i) {
+            var n = num(i); if (n) document.getElementById(i).value = String(Math.round(n * k * 10) / 10);
+          });
+        }
+        setSeg(id, v); render();
+      });
+    });
+    ['yb', 'yl', 'fb', 'fl'].forEach(function (id) {
+      document.getElementById(id).addEventListener('input', render);
+    });
+
+    function render() {
+      var u = st.unit;
+      document.querySelectorAll('.u').forEach(function (el) { el.textContent = u === 'kg' ? (lang === 'ru' ? 'кг' : 'kg') : (lang === 'ru' ? 'фунты' : 'lb'); });
+      document.querySelectorAll('.liftName').forEach(function (el) { el.textContent = st.lift === 'bench' ? t.bench : t.total; });
+      var k = u === 'kg' ? 1 : LB;
+      var yb = num('yb'), yl = num('yl'), fb = num('fb'), fl = num('fl');
+      var rows = document.getElementById('rows'), verdict = document.getElementById('verdict');
+      rows.innerHTML = '';
+      if (!(yb && yl && fb && fl)) { verdict.innerHTML = '<p class="note"></p>'; verdict.firstChild.textContent = t.fill; return; }
+      var Y = { bw: yb * k, l: yl * k }, F = { bw: fb * k, l: fl * k };
+      var you = 0, fr = 0, need = {}, verdicts = {};
+      METHODS.forEach(function (m) {
+        var cy = m.coef(st, Y.bw), cf = m.coef(st, F.bw);
+        var sy = Y.l * cy, sf = F.l * cf;
+        var d = (sy - sf) / Math.max(sy, sf);
+        var w = Math.abs(d) < TIE ? 0 : d > 0 ? 1 : -1;
+        verdicts[m.id] = d;
+        if (w > 0) you++; else if (w < 0) fr++;
+        var needLift = sf / cy / k;   // сколько тебе поднять для ничьей, в выбранных единицах
+        need[m.id] = needLift;
+        var sub = m.id === 'gl' ? t['s_gl_' + st.lift] : t['s_' + m.id];
+        var row = document.createElement('div');
+        row.className = 'row';
+        row.innerHTML = '<span class="name"><b></b><span></span></span><span class="v"></span><span class="v"></span><span class="v need"></span>';
+        row.children[0].children[0].textContent = t['m_' + m.id];
+        row.children[0].children[1].textContent = sub;
+        row.children[1].textContent = fmt(sy, m.dp);
+        row.children[2].textContent = fmt(sf, m.dp);
+        row.children[1].className += w > 0 ? ' win' : w < 0 ? ' lose' : ' tie';
+        row.children[2].className += w < 0 ? ' win' : w > 0 ? ' lose' : ' tie';
+        row.children[3].textContent = Math.round(needLift);
+        rows.appendChild(row);
+      });
+      // Главный вердикт — по масштабу Ярича (вес^0,67), остальные способы — счётом.
+      var a = verdicts.allo, pct = Math.round(Math.abs(a) * 100);
+      verdict.innerHTML = '<div class="eyebrow"></div><div class="big"></div><p class="note"></p>';
+      verdict.children[0].textContent = t.fairBy;
+      verdict.children[1].textContent = Math.abs(a) < TIE ? t.tie : a > 0 ? t.youBy(pct) : t.friendBy(pct);
+      if (a >= TIE) verdict.children[1].className += ' you';
+      verdict.children[2].textContent = t.fairNote(Math.round(need.allo), u === 'kg' ? (lang === 'ru' ? 'кг' : 'kg') : (lang === 'ru' ? 'фунтов' : 'lb'), fmt(yl, yl % 1 ? 1 : 0), st.lift) +
+        ' ' + t.score(you, fr, METHODS.length - you - fr);
+    }
+    render();
+
+    // ── Ссылка другу ───────────────────────────────────────────────────────
+    function link() {
+      var p = new URLSearchParams();
+      // Друг откроет ссылку и окажется «ты»: меняем пары местами.
+      p.set('y', [num('fb'), num('fl')].join(','));
+      p.set('f', [num('yb'), num('yl')].join(','));
+      p.set('e', st.lift); p.set('s', st.sex); p.set('u', st.unit);
+      p.set('ch', 'share');
+      return location.origin + location.pathname + '?' + p.toString();
+    }
+    var toast = document.getElementById('toast');
+    document.getElementById('share').addEventListener('click', function () {
+      if (!(num('yb') && num('yl') && num('fb') && num('fl'))) return;
+      var url = link();
+      count('share');
+      if (navigator.share) {
+        navigator.share({ title: t.title, url: url }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () { toast.textContent = t.copied; });
+      } else {
+        prompt('', url);
+      }
+    });
+
+    // ── GoatCounter: /calculator/<ch>/<событие>, как у /code ────────────────
+    var ch = (q.get('ch') || 'direct').toLowerCase();
+    if (!/^[a-z0-9_-]{1,40}$/.test(ch)) ch = 'other';
+    function count(ev) {
+      try {
+        var url = 'https://fitmer.goatcounter.com/count?p=' + encodeURIComponent('/calculator/' + ch + '/' + ev) +
+          '&rnd=' + Math.random().toString(36).slice(2);
+        if (window.fetch) fetch(url, { mode: 'no-cors', keepalive: true, credentials: 'omit' });
+      } catch (e) {}
+    }
+    count('open');
+
+    // Бейджи сторов: русские картинки для ru, на телефоне — только свой стор (как на /workout).
+    var ua = navigator.userAgent || '';
+    var isAndroid = /android/i.test(ua);
+    var isIOS = !isAndroid && (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+    document.getElementById('play').hidden = isIOS;
+    document.getElementById('appstore').hidden = isAndroid;
+    if (lang === 'ru') {
+      document.querySelectorAll('.badge img').forEach(function (img) {
+        img.src = img.getAttribute('src').replace('-en.', '-ru.');
+        img.alt = img.getAttribute('data-ru-alt');
+      });
+    }
+  })();
+  </script>
+</body>
+</html>

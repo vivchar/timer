@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1F242B">
+  <title>Workout in Fitmer</title>
+  <!-- Страница ссылки на тренировку (docs/specs/workout-share-links.md).
+       Данные тренировки — во фрагменте (#…), сервер их не видит, поэтому превью
+       в мессенджерах общее. Таймера здесь нет намеренно: карточка тренировки,
+       инструкция и ссылки на приложение. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="A workout for you in Fitmer">
+  <meta property="og:description" content="Open this interval workout in Fitmer: Tabata, EMOM, AMRAP, AFAP and custom intervals.">
+  <meta property="og:image" content="https://fitmer.web.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fitmer.web.app/og-image.png">
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/code/share-page.css">
+  <style>
+    .workout { gap: 8px; }
+    .workout h1 { overflow-wrap: anywhere; }
+    .summary { color: var(--ink-muted); font-size: 14px; }
+    .mode { color: var(--hue, var(--brand)); font-weight: 800;
+      letter-spacing: .5px; text-transform: uppercase; }
+    @media (max-height: 420px) { .dock { position: static; } }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="mark">FIT<span>MER</span></span>
+
+    <section class="panel workout" aria-labelledby="name">
+      <h1 id="name" data-t="genericTitle">A workout for you</h1>
+      <div class="summary" id="summary" hidden><span class="mode" id="mode"></span><span id="time"></span></div>
+    </section>
+
+    <ol class="steps">
+      <li><span class="n" aria-hidden="true">1</span><div><b data-t="s1"></b><span data-t="s1s"></span></div></li>
+      <li><span class="n" aria-hidden="true">2</span><div><b id="s2" data-t="s2"></b><span id="reopen" data-t="s2s"></span></div></li>
+      <li><span class="n" aria-hidden="true">3</span><div><b data-t="s3"></b><span data-t="s3s"></span></div></li>
+    </ol>
+
+    <div class="dock">
+      <a class="btn btn--primary" id="open" href="#" hidden data-t="open"></a>
+      <div class="stores">
+        <a class="badge" id="appstore" href="/go?ch=share"><img src="/landing/badges/app-store-en.svg" alt="Download Fitmer on the App Store" data-ru-alt="Скачать Fitmer в App Store" width="150" height="50"></a>
+        <a class="badge" id="play" href="/go?ch=share"><img src="/landing/badges/google-play-en.png" alt="Get Fitmer on Google Play" data-ru-alt="Установить Fitmer из Google Play" width="168" height="50"></a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var lang = /^(ru|en)$/.test(p.get('lang') || '') ? p.get('lang') : /^(ru|uk|be|kk)\b/i.test(navigator.language || '') ? 'ru' : 'en';
+    var T = {
+      en: {
+        title: 'Workout in Fitmer',
+        genericTitle: 'A workout for you',
+        s1: 'Install Fitmer',
+        s1s: 'Store links are below. Already have it? Skip to step 2.',
+        s2: 'Tap “Open in Fitmer”',
+        s2s: 'The green button at the bottom of the screen.',
+        s2Desktop: 'Open the link on your phone',
+        reopenOnPhone: 'Fitmer runs on iPhone and Android.',
+        s3: 'Tap Start',
+        s3s: 'You’ll find it under Workouts → Received.',
+        open: 'Open in Fitmer',
+        min: 'min', sec: 'sec'
+      },
+      ru: {
+        title: 'Тренировка в Fitmer',
+        genericTitle: 'Тренировка для тебя',
+        s1: 'Установи Fitmer',
+        s1s: 'Кнопки магазинов внизу. Уже есть? Переходи к шагу 2.',
+        s2: 'Нажми «Открыть в Fitmer»',
+        s2s: 'Зелёная кнопка внизу экрана.',
+        s2Desktop: 'Открой ссылку на телефоне',
+        reopenOnPhone: 'Fitmer работает на iPhone и Android.',
+        s3: 'Жми «Старт»',
+        s3s: 'Ищи в разделе «Тренировки» → «Присланные».',
+        open: 'Открыть в Fitmer',
+        min: 'мин', sec: 'с'
+      }
+    };
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      el.textContent = t[el.getAttribute('data-t')];
+    });
+
+    // Цвета режимов — из дизайн-системы Fitmer.
+    var MODES = {
+      tabata: { en: 'Tabata', ru: 'Табата', hue: '#4BDE7F' },
+      emom: { en: 'EMOM', ru: 'EMOM', hue: '#5AB8FF' },
+      amrap: { en: 'AMRAP', ru: 'AMRAP', hue: '#FFB547' },
+      fortime: { en: 'AFAP', ru: 'AFAP', hue: '#A98BFF' },
+      rounds: { en: 'Intervals', ru: 'Интервалы', hue: '#3FD1C2' }
+    };
+
+    // Payload: фрагмент ссылки (…/workout#<payload>) или ?d=<payload>.
+    var payload = p.get('d') || location.hash.replace(/^#/, '');
+    // Тот же предел, что в приложении (kSharePayloadMaxLength): длиннее —
+    // не наша ссылка, не распаковываем и не передаём в приложение.
+    if (payload.length > 4096) payload = '';
+
+    var ua = navigator.userAgent || '';
+    var isAndroid = /android/i.test(ua);
+    // iPadOS притворяется Mac'ом с сенсором; Android — никогда не iOS.
+    var isIOS = !isAndroid && (/iphone|ipad|ipod/i.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+
+    // «Открыть в Fitmer». Universal Link внутри того же домена iOS не
+    // перехватывает, поэтому здесь не https, а схема/intent.
+    var open = document.getElementById('open');
+    var playFallback = 'https://play.google.com/store/apps/details?id=com.vivchar.fitmer' +
+      '&referrer=' + encodeURIComponent('utm_source=share&utm_medium=link');
+    if (payload && /^[A-Za-z0-9_-]+$/.test(payload)) {
+      if (isIOS) {
+        open.href = 'fitmer://workout?d=' + payload;
+        open.hidden = false;
+      } else if (isAndroid) {
+        open.href = 'intent://workout?d=' + payload +
+          '#Intent;scheme=fitmer;package=com.vivchar.fitmer;S.browser_fallback_url=' +
+          encodeURIComponent(playFallback) + ';end';
+        open.hidden = false;
+      }
+    }
+
+    // /go выбирает магазин по платформе. Без query сохраняем канал share.
+    var ch = (p.get('ch') || 'share').toLowerCase();
+    if (!/^[a-z0-9_-]{1,40}$/.test(ch)) ch = 'other';
+    var camp = (p.get('c') || '').toLowerCase();
+    if (camp && !/^[a-z0-9_-]{1,40}$/.test(camp)) camp = 'social';
+    var storeUrl = '/go?ch=' + encodeURIComponent(ch);
+    if (camp) storeUrl += '&c=' + encodeURIComponent(camp);
+    var appstore = document.getElementById('appstore');
+    var play = document.getElementById('play');
+    appstore.href = play.href = storeUrl;
+    play.hidden = isIOS;
+    appstore.hidden = isAndroid;
+    if (lang === 'ru') {
+      document.querySelectorAll('.badge img').forEach(function (img) {
+        img.src = img.getAttribute('src').replace('-en.', '-ru.');
+        img.alt = img.getAttribute('data-ru-alt');
+      });
+    }
+
+    if (open.hidden) {
+      document.getElementById('s2').textContent = t.s2Desktop;
+      document.getElementById('reopen').textContent = t.reopenOnPhone;
+    }
+
+    if (!payload) return;
+
+    function b64urlToBytes(s) {
+      s = s.replace(/-/g, '+').replace(/_/g, '/');
+      while (s.length % 4) s += '=';
+      var bin = atob(s), out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function inflate(bytes) {
+      if (typeof DecompressionStream === 'undefined') return Promise.reject();
+      var stream = new Blob([bytes]).stream()
+        .pipeThrough(new DecompressionStream('deflate-raw'));
+      return new Response(stream).text();
+    }
+
+    function customIntervalSeconds(items) {
+      var total = 0, last;
+      items.forEach(function (item) {
+        var blocks = (item.type === 'cycle' ? item.blocks || [] : [item.block])
+          .filter(function (block) { return block && block.duration > 0; });
+        if (!blocks.length) return;
+        var rounds = item.type === 'cycle' ? Math.max(1, item.rounds || 1) : 1;
+        var tail = blocks[blocks.length - 1];
+        total += rounds * blocks.reduce(function (sum, block) { return sum + block.duration; }, 0);
+        // Как в buildCustomIntervalPlan: пропускаем отдых в конце цикла.
+        if (item.type === 'cycle' && tail.kind === 'rest') {
+          total -= tail.duration;
+          tail = blocks[blocks.length - 2] || (rounds > 1 ? tail : null);
+        }
+        if (tail) last = tail;
+      });
+      return total - (last && last.kind === 'rest' ? last.duration : 0);
+    }
+
+    function formatDuration(seconds) {
+      var minutes = Math.floor(seconds / 60), rest = seconds % 60;
+      return [minutes && minutes + '\u00a0' + t.min, rest && rest + '\u00a0' + t.sec]
+        .filter(Boolean).join(' ');
+    }
+
+    function render(env) {
+      var m = MODES[env.k];
+      var c = env.c || {};
+      if (!m) return;
+      document.documentElement.style.setProperty('--hue', m.hue);
+      document.getElementById('name').textContent = env.n || t.genericTitle;
+      document.getElementById('mode').textContent = m[lang];
+      document.getElementById('summary').hidden = false;
+      var total = null;
+      if (c.type === 'interval') {
+        var cycles = c.cycles || 1;
+        // Та же арифметика, что plannedSeconds в приложении.
+        total = (c.work + c.rest) * c.rounds * cycles +
+          (cycles - 1) * (c.restBetweenCycles || 0);
+      } else if (c.type === 'amrap' || c.type === 'fortime') {
+        total = c.capSeconds;
+      } else if (c.type === 'customInterval') {
+        total = customIntervalSeconds(c.items || []);
+      }
+      if (Number.isFinite(total) && total > 0) {
+        document.getElementById('time').textContent = ' · ' + formatDuration(total);
+      }
+    }
+
+    try {
+      inflate(b64urlToBytes(payload))
+        .then(function (json) {
+          if (json.length > 65536) return;  // как kShareJsonMaxLength
+          render(JSON.parse(json));
+        })
+        .catch(function () {});
+    } catch (e) {}
+  })();
+  </script>
+</body>
+</html>
