@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6G7C2DCPD5.app.vivchar.fitmer"],
+        "components": [
+          { "/": "/workout", "comment": "Ссылка на тренировку (docs/specs/workout-share-links.md)" },
+          { "/": "/program", "comment": "Ссылка на программу тренировок (docs/specs/training-programs.md)" },
+          { "/": "/code", "?": { "code": "?*" }, "comment": "Ссылка на код награды (CodeLinkIntake): поделиться наградой, кнопка из лички ig-codes. Только с ?code=: голая /code из шапки профиля остаётся страницей" },
+          { "/": "/code/", "?": { "code": "?*" }, "comment": "То же, со слешем: так строит AppLinks.codeUrl" }
+        ]
+      }
+    ]
+  }
+}

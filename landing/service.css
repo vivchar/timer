@@ -1,0 +1,50 @@
+/* Служебные страницы в светлом стиле (/code, /start, /workout, /program, /calculator, 404,
+   privacy, terms). Подключается ПОСЛЕ своих стилей страницы: переопределяет её тёмные токены
+   светлыми из site.css. Шаблон — канвас «Fitmer: дизайн», страница «Сайт: светлый» (SiteCode). */
+:root {
+  /* share-page.css и /start */
+  --ground: #FBFBF9; --surface: #FFFFFF; --surface-inset: #F2F2EE; --hairline: #E3E4E0;
+  --ink: #121417; --ink-strong: #121417; --ink-soft: #454B53; --ink-muted: #5A6068; --ink-faint: #686E77;
+  --brand: #4BDE7F; --on-brand: #0E2417; --brand-soft: #E4F6EA; --track: #E3E4E0;
+  --rim-panel: 0 0 0 1px #E3E4E0; --rim-control: 0 0 0 1px #D2D4CF; --rim-accent: none; --rim-inset: inset 0 0 0 1px #D2D4CF;
+  --ring-brand: inset 0 0 0 2px #0A7339;
+  --ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* /program, privacy, terms */
+  --bg: #FBFBF9; --card: #FFFFFF; --text: #121417; --muted: #5A6068; --faint: #686E77; --strong: #121417;
+  --accent: #0A7339; --green: #4BDE7F; --on-green: #0E2417;
+  color-scheme: light;
+}
+html, body { background: var(--paper) !important; color: var(--ink) !important; }
+body { font-family: var(--sans) !important; }
+main { max-width: 640px !important; padding-top: clamp(32px, 6vw, 56px) !important; }
+main > .mark, main > .brand, main > .hi > .mark { display: none !important; }
+main h1, main h2 { font-family: var(--head) !important; font-weight: 800 !important; letter-spacing: -0.03em; color: var(--ink) !important; }
+main h1 { font-size: clamp(32px, 5vw, 44px) !important; line-height: 1.04 !important; }
+/* Зелёный — заливка; текстом зелёный только тёмный. */
+a.row b, .mark b, .copied, .codelink b, .what .disc, .howto .arrow, .chip svg, .links .go,
+.eyebrow, h1 span, .who, .verdict .big.you, .row .v.win, .toast { color: var(--green-ink) !important; }
+.what .disc { background: var(--new-bg) !important; }
+main h1 span { color: var(--ink) !important; background: var(--brand); padding: 0 .1em; border-radius: .1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.steps .n { color: var(--ink) !important; }
+.btn--primary { background: var(--brand) !important; color: var(--on-brand) !important; box-shadow: none !important; text-transform: none !important; letter-spacing: 0 !important; font-family: var(--sans) !important; font-weight: 700 !important; }
+.btn--primary:hover { background: #6BE597 !important; }
+.btn--secondary { background: var(--white) !important; color: var(--ink) !important; box-shadow: 0 0 0 1px var(--line-2) !important; }
+.panel, .steps, .links, .methods, .card { border: 1px solid var(--line); box-shadow: none !important; background: var(--white) !important; }
+.dock { background: rgba(251, 251, 249, .94) !important; box-shadow: 0 -1px 0 var(--line) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.stores .badge { background: #000 !important; }
+.chip-code { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: var(--new-bg); color: var(--green-ink); }
+
+/* /start: живой таймер — единственный тёмный блок страницы, внутри токены приложения. */
+.stage { --surface: #272D36; --ink: #EEF1F4; --ink-strong: #FFFFFF; --ink-soft: #C7CED6; --ink-muted: #9AA5B3; --track: #404A57;
+  --brand: #4BDE7F; --rim-control: inset 0 1px 0 rgba(255,255,255,0.12);
+  background: #1F242B !important; color: #EEF1F4; border: 0 !important; }
+.stage.work { background: #22302A !important; }
+.stage .btn--secondary { background: #323A45 !important; color: #EEF1F4 !important; box-shadow: none !important; }
+
+/* Подвал служебной страницы: короче, чем на лендинге. */
+.foot-mini { margin-top: 64px; border-top: 1px solid var(--line); background: var(--chip); }
+.foot-mini div { max-width: var(--col); margin: 0 auto; padding: 24px var(--pad) calc(28px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; font-size: 13px; color: #5A6068; }
+.foot-mini nav { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.foot-mini a { color: var(--ink-2); text-decoration: none; }
+.foot-mini a:hover { color: var(--ink); text-decoration: underline; }
+.code { color: var(--ink) !important; }

@@ -1,0 +1,610 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "test27",
+      "code": "zEyAMIIQVtz0A4GpPh-O6gOY",
+      "name": {
+        "en": "Test Games 2027",
+        "ru": "Test Games 2027"
+      },
+      "description": {
+        "en": "Test tournament for the beta menu. One video, no cuts, the timer stays in frame the whole time.",
+        "ru": "Тестовый турнир для бета-меню. Одно видео без склеек, таймер в кадре всю тренировку."
+      },
+      "site": "https://fitmer.app/compete/",
+      "logo": "test-games.png",
+      "from": "2026-12-01",
+      "to": "2027-12-31",
+      "lang": "ru",
+      "country": "RU",
+      "tasks": [
+        {
+          "name": {
+            "en": "Workout 1",
+            "ru": "Задание 1"
+          },
+          "c": {
+            "type": "fortime",
+            "capSeconds": 720,
+            "preparation": 10
+          },
+          "moves": [
+            {
+              "name": {
+                "en": "Thrusters 43/30 kg",
+                "ru": "Трастеры 43/30 кг"
+              },
+              "reps": "21-15-9"
+            },
+            {
+              "name": {
+                "en": "Pull-ups",
+                "ru": "Подтягивания"
+              },
+              "reps": "21-15-9"
+            }
+          ],
+          "notes": {
+            "en": "Cap 12:00. Not finished: score is reps. Tie-break: time after the last thrusters.",
+            "ru": "Кэп 12:00. Не успел — счёт по повторам. Тай-брейк — время после последних трастеров."
+          }
+        },
+        {
+          "name": {
+            "en": "Workouts 2 + 3, one clock",
+            "ru": "Задания 2 + 3, общий таймер"
+          },
+          "c": {
+            "type": "customInterval",
+            "preparation": 10,
+            "items": [
+              {
+                "type": "block",
+                "block": {
+                  "kind": "work",
+                  "duration": 480,
+                  "name": "For Time"
+                }
+              },
+              {
+                "type": "block",
+                "block": {
+                  "kind": "rest",
+                  "duration": 60,
+                  "name": "Rest"
+                }
+              },
+              {
+                "type": "cycle",
+                "rounds": 5,
+                "name": "Intervals",
+                "blocks": [
+                  {
+                    "kind": "work",
+                    "duration": 90,
+                    "name": "Work"
+                  },
+                  {
+                    "kind": "rest",
+                    "duration": 30,
+                    "name": "Rest"
+                  }
+                ]
+              }
+            ]
+          },
+          "moves": [
+            {
+              "name": {
+                "en": "Row",
+                "ru": "Гребля"
+              },
+              "reps": {
+                "en": "1000 m",
+                "ru": "1000 м"
+              }
+            },
+            {
+              "name": {
+                "en": "Burpees",
+                "ru": "Бёрпи"
+              },
+              "reps": {
+                "en": "max",
+                "ru": "макс."
+              }
+            },
+            {
+              "name": {
+                "en": "Wall balls 9/6 kg",
+                "ru": "Броски мяча 9/6 кг"
+              },
+              "reps": {
+                "en": "max",
+                "ru": "макс."
+              }
+            }
+          ],
+          "notes": {
+            "en": "0:00–8:00: row 1000 m, then burpees to the end. 1 min rest. 9:00–18:30: 5 rounds of 90 s wall balls / 30 s rest. Score: burpees + wall balls.",
+            "ru": "0:00–8:00: гребля 1000 м, затем бёрпи до конца отрезка. Минута отдыха. 9:00–18:30: 5 раундов — 90 с броски мяча, 30 с отдых. Счёт: бёрпи + броски."
+          }
+        },
+        {
+          "name": {
+            "en": "Workout 4",
+            "ru": "Задание 4"
+          },
+          "c": {
+            "type": "amrap",
+            "capSeconds": 900,
+            "preparation": 10
+          },
+          "moves": [
+            {
+              "name": {
+                "en": "Box jump overs 60/50 cm",
+                "ru": "Прыжки через тумбу 60/50 см"
+              },
+              "reps": "15"
+            },
+            {
+              "name": {
+                "en": "Toes-to-bar",
+                "ru": "Ноги к перекладине"
+              },
+              "reps": "10"
+            }
+          ],
+          "from": "2027-07-17"
+        }
+      ]
+    },
+    {
+      "id": "testsoon",
+      "code": "aEQOPLBI8wMT0Feu-ChbMi34YcM",
+      "name": "Soon Test Cup",
+      "description": {
+        "en": "Not started yet: the code word stays hidden until the start.",
+        "ru": "Ещё не начался: кодовое слово скрыто до старта."
+      },
+      "logo": "test-games.png",
+      "from": "2027-06-01",
+      "to": "2027-06-30",
+      "tasks": [
+        {
+          "name": {
+            "en": "Workout 1",
+            "ru": "Задание 1"
+          },
+          "c": {
+            "type": "amrap",
+            "capSeconds": 600,
+            "preparation": 10
+          },
+          "moves": [
+            {
+              "name": {
+                "en": "Burpees",
+                "ru": "Бёрпи"
+              },
+              "reps": "10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nocode",
+      "name": "No-Code Test Cup",
+      "description": {
+        "en": "No code word, but with a workout: logo and timer in the frame, no word.",
+        "ru": "Без кодового слова, но с заданием: в кадре логотип и таймер, слова нет."
+      },
+      "logo": "test-games.png",
+      "from": "2026-12-01",
+      "to": "2027-12-31",
+      "tasks": [
+        {
+          "name": {
+            "en": "Workout 1",
+            "ru": "Задание 1"
+          },
+          "c": {
+            "type": "fortime",
+            "capSeconds": 600,
+            "preparation": 10
+          },
+          "moves": [
+            {
+              "name": {
+                "en": "Double-unders",
+                "ru": "Двойные прыжки"
+              },
+              "reps": "100"
+            },
+            {
+              "name": {
+                "en": "Push-ups",
+                "ru": "Отжимания"
+              },
+              "reps": "50"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testhidden",
+      "code": "W5DZACmkmNrkluVcDthes7ttCggEZg",
+      "name": "Hidden Test Cup",
+      "description": {
+        "en": "Not in the list: found only by the exact code word.",
+        "ru": "В списке нет: находится только по точному кодовому слову."
+      },
+      "logo": "test-games.png",
+      "plate": "dark",
+      "opacity": 0.8,
+      "listed": false
+    },
+    {
+      "id": "lastday",
+      "code": "U7iMwUWBgVuG6H5tzp89g1c9LA",
+      "name": {
+        "en": "Last Day Open",
+        "ru": "Last Day Open"
+      },
+      "description": {
+        "en": "Ends on 17 December: gone from the list the next day, still found by the code word.",
+        "ru": "Заканчивается 17 декабря: на следующий день пропадает из списка, но находится по слову."
+      },
+      "logo": "test-games.png",
+      "from": "2026-12-10",
+      "to": "2026-12-17",
+      "lang": "en",
+      "tasks": [
+        {
+          "name": {
+            "en": "Final",
+            "ru": "Финал"
+          },
+          "c": {
+            "type": "fortime",
+            "capSeconds": 600,
+            "preparation": 10
+          },
+          "moves": [
+            {
+              "name": {
+                "en": "Burpees",
+                "ru": "Бёрпи"
+              },
+              "reps": "50"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "winter27",
+      "code": "EddeVz9nHwiYPCZRkGXkAdpU",
+      "name": {
+        "en": "Winter Cup",
+        "ru": "Зимний кубок"
+      },
+      "description": {
+        "en": "Starts on 18 December: the code word appears on the start day.",
+        "ru": "Стартует 18 декабря: кодовое слово появится в день старта."
+      },
+      "logo": "test-games.png",
+      "from": "2026-12-18",
+      "to": "2027-01-10",
+      "lang": "ru",
+      "country": "RU",
+      "tasks": [
+        {
+          "name": {
+            "en": "Workout 1",
+            "ru": "Задание 1"
+          },
+          "c": {
+            "type": "amrap",
+            "capSeconds": 720,
+            "preparation": 10
+          },
+          "moves": [
+            {
+              "name": {
+                "en": "Wall balls 9/6 kg",
+                "ru": "Броски мяча 9/6 кг"
+              },
+              "reps": "20"
+            },
+            {
+              "name": {
+                "en": "Toes-to-bar",
+                "ru": "Ноги к перекладине"
+              },
+              "reps": "10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twoweeks",
+      "code": "5v6GiTjEz497JFIGSX4igxmf_gM",
+      "name": {
+        "en": "Two Weeks Open",
+        "ru": "Two Weeks Open"
+      },
+      "description": {
+        "en": "One closed, one open and one future workout.",
+        "ru": "Одно задание закрыто, одно открыто, одно ещё впереди."
+      },
+      "logo": "test-games.png",
+      "from": "2026-12-01",
+      "to": "2027-01-15",
+      "lang": "ru",
+      "country": "RU",
+      "tasks": [
+        {
+          "name": {
+            "en": "Week 1",
+            "ru": "Неделя 1"
+          },
+          "c": {
+            "type": "fortime",
+            "capSeconds": 480,
+            "preparation": 10
+          },
+          "moves": [
+            {
+              "name": {
+                "en": "Row 1000 m",
+                "ru": "Гребля 1000 м"
+              },
+              "reps": ""
+            }
+          ],
+          "to": "2026-12-10"
+        },
+        {
+          "name": {
+            "en": "Week 2",
+            "ru": "Неделя 2"
+          },
+          "c": {
+            "type": "amrap",
+            "capSeconds": 600,
+            "preparation": 10
+          },
+          "moves": [
+            {
+              "name": {
+                "en": "Thrusters 30/20 kg",
+                "ru": "Трастеры 30/20 кг"
+              },
+              "reps": "10"
+            },
+            {
+              "name": {
+                "en": "Pull-ups",
+                "ru": "Подтягивания"
+              },
+              "reps": "10"
+            }
+          ],
+          "from": "2026-12-11"
+        },
+        {
+          "name": {
+            "en": "Week 3",
+            "ru": "Неделя 3"
+          },
+          "c": {
+            "type": "fortime",
+            "capSeconds": 900,
+            "preparation": 10
+          },
+          "moves": [
+            {
+              "name": {
+                "en": "Deadlifts 100/70 kg",
+                "ru": "Становая 100/70 кг"
+              },
+              "reps": "21-15-9"
+            }
+          ],
+          "from": "2027-01-05"
+        }
+      ]
+    },
+    {
+      "id": "bkk27",
+      "code": "CJveHMU_Tqcug5kN_g5FNhw",
+      "name": "Bangkok Throwdown",
+      "description": "English only, organiser in Thailand. Dark plate under the logo, 60% opacity.",
+      "logo": "test-games.png",
+      "plate": "dark",
+      "opacity": 0.6,
+      "from": "2026-12-05",
+      "to": "2027-02-28",
+      "lang": "en",
+      "country": "TH",
+      "tasks": [
+        {
+          "name": {
+            "en": "Event 1",
+            "ru": "Event 1"
+          },
+          "c": {
+            "type": "amrap",
+            "capSeconds": 900,
+            "preparation": 10
+          },
+          "moves": [
+            {
+              "name": {
+                "en": "Kettlebell swings 24/16 kg",
+                "ru": "Махи гирей 24/16 кг"
+              },
+              "reps": "15"
+            },
+            {
+              "name": {
+                "en": "Box jumps 60/50 cm",
+                "ru": "Прыжки на тумбу 60/50 см"
+              },
+              "reps": "10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sibir",
+      "code": "FrT3TiOHo69QrUKAaw60LmD980icNkhr",
+      "name": {
+        "en": "Siberia Cup of functional all-around — online qualifier",
+        "ru": "Кубок Сибири по функциональному многоборью — онлайн-отбор"
+      },
+      "description": {
+        "en": "Long name and a Cyrillic code word.",
+        "ru": "Длинное название и кодовое слово кириллицей."
+      },
+      "from": "2026-12-01",
+      "to": "2027-01-31",
+      "lang": "ru",
+      "country": "RU",
+      "tasks": [
+        {
+          "name": {
+            "en": "Workout 1",
+            "ru": "Задание 1"
+          },
+          "c": {
+            "type": "fortime",
+            "capSeconds": 720,
+            "preparation": 10
+          },
+          "moves": [
+            {
+              "name": {
+                "en": "Burpees over the bar",
+                "ru": "Бёрпи через гриф"
+              },
+              "reps": "30"
+            },
+            {
+              "name": {
+                "en": "Clean & jerk 60/40 kg",
+                "ru": "Толчок 60/40 кг"
+              },
+              "reps": "15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "always",
+      "code": "agj5xDCFWV1A92zM5Ge5luMv",
+      "name": {
+        "en": "Always Open",
+        "ru": "Всегда открыт"
+      },
+      "description": {
+        "en": "No dates and no workouts: from Home, Record opens the camera with a stopwatch; from the camera, the athlete's timer stays.",
+        "ru": "Без дат и без заданий: с главной «Записать» открывает камеру с секундомером, из камеры остаётся таймер атлета."
+      },
+      "logo": "test-games.png"
+    },
+    {
+      "id": "spring27",
+      "name": {
+        "en": "Spring Games",
+        "ru": "Весенние игры"
+      },
+      "description": {
+        "en": "Future, no code word and no logo.",
+        "ru": "В будущем, без кодового слова и без логотипа."
+      },
+      "from": "2027-03-01",
+      "to": "2027-03-31",
+      "tasks": [
+        {
+          "name": {
+            "en": "Workout 1",
+            "ru": "Задание 1"
+          },
+          "c": {
+            "type": "amrap",
+            "capSeconds": 600,
+            "preparation": 10
+          },
+          "moves": [
+            {
+              "name": {
+                "en": "Air squats",
+                "ru": "Приседания"
+              },
+              "reps": "30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "past26",
+      "code": "BLX_LZTcW7XI5ePeu4tVYZK8s3U",
+      "name": {
+        "en": "Autumn Throwdown 2026",
+        "ru": "Осенний турнир 2026"
+      },
+      "description": {
+        "en": "Finished: not in the list, found by the code word AUTUMN26.",
+        "ru": "Закончился: в списке нет, находится по слову AUTUMN26."
+      },
+      "logo": "test-games.png",
+      "from": "2026-10-01",
+      "to": "2026-11-30"
+    },
+    {
+      "id": "springsecret",
+      "code": "oZtru3C9o84DtJ71Bh9fw30OAHiZod77",
+      "name": {
+        "en": "Secret Spring",
+        "ru": "Секретная весна"
+      },
+      "description": {
+        "en": "Hidden and in the future: not found by anything until 1 April.",
+        "ru": "Скрытый и в будущем: до 1 апреля не находится ничем."
+      },
+      "logo": "test-games.png",
+      "from": "2027-04-01",
+      "to": "2027-04-30",
+      "listed": false
+    },
+    {
+      "id": "logoonly",
+      "name": "Logo Only Cup",
+      "description": {
+        "en": "Logo only: no code word, no workouts.",
+        "ru": "Только логотип: без кодового слова и заданий."
+      },
+      "logo": "test-games.png"
+    },
+    {
+      "id": "namereq",
+      "name": "Name Required Cup",
+      "description": {
+        "en": "The tournament requires a name on video: without it REC does not start.",
+        "ru": "Турнир требует имя в кадре: без него REC не начинает запись."
+      },
+      "logo": "test-games.png",
+      "nameRequired": true
+    }
+  ]
+}

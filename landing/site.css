@@ -1,0 +1,157 @@
+/* Светлая система сайта fitmer.app: общая для лендинга, /compete и служебных страниц.
+   Макет — канвас «Fitmer: дизайн», страница «Сайт: светлый» (SiteSystem). Своя система,
+   не тема приложения: бумага, чернила, зелёный бренда точечно. Правила:
+   один тёмный блок на страницу, зелёный маркер выделяет одно слово на страницу,
+   крупные цифры чернилами. */
+@font-face { font-family: Archivo; src: url(/landing/fonts/Archivo.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Oswald; src: url(/landing/fonts/Oswald.woff2) format("woff2"); font-weight: 200 700; font-display: swap; }
+
+:root {
+  --paper: #FBFBF9; --white: #FFFFFF; --chip: #F2F2EE;
+  --ink: #121417; --ink-2: #454B53; --ink-3: #686E77;
+  --line: #E3E4E0; --line-2: #D2D4CF;
+  --green-ink: #0A7339; --brand: #4BDE7F; --on-brand: #0E2417; --bar: #2BB862;
+  --rest: #34C3FF; --ready: #FFB020; --heart: #D93A2B;
+  --soon-bg: #FFF3D6; --soon-ink: #8A5A00; --new-bg: #E4F6EA;
+  --dark: #121417; --dark-line: #2A2F36; --dark-soft: #C7CED6; --dark-mute: #9AA5B3;
+  --head: Archivo, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --num: Oswald, "Arial Narrow", sans-serif;
+  --col: 1240px; --pad: 20px; --gap: clamp(72px, 9vw, 120px);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--sans); }
+img { display: block; max-width: 100%; }
+a { color: var(--green-ink); }
+a:hover { color: var(--ink); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+h1, h2, h3 { font-family: var(--head); font-weight: 800; margin: 0; }
+[id] { scroll-margin-top: 84px; }
+p { margin: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.col { max-width: var(--col); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+.sec { padding-top: var(--gap); }
+.mark-hl { background: var(--brand); padding: 0 .12em; border-radius: .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.02; letter-spacing: -0.03em; }
+.lead { font-size: clamp(17px, 1.5vw, 19px); line-height: 1.6; color: var(--ink-2); }
+.dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--bar); }
+.more { font-size: 16px; font-weight: 600; }
+.badge-soon { display: inline-block; font: 700 12px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: var(--soon-bg); color: var(--soon-ink); }
+.badge-new { display: inline-block; font: 700 12px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: var(--new-bg); color: var(--green-ink); }
+
+/* ---------- кнопки ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border-radius: 999px; font: 600 16px/1.2 var(--sans); text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+.btn-ink { background: var(--ink); color: #FFFFFF; }
+.btn-ink:hover { background: #2A2F36; color: #FFFFFF; }
+.btn-green { background: var(--brand); color: var(--on-brand); }
+.btn-green:hover { background: #6BE597; color: var(--on-brand); }
+.btn-line { background: transparent; color: var(--ink); border-color: var(--line-2); }
+.btn-line:hover { border-color: var(--ink); color: var(--ink); }
+.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.stores .badge img { height: 52px; width: auto; }
+.stores .badge { display: block; border-radius: 10px; }
+
+/* ---------- шапка ---------- */
+.top { position: sticky; top: 0; z-index: 20; background: rgba(251, 251, 249, .92); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+.top-in { max-width: var(--col); margin: 0 auto; padding: 0 var(--pad); height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.wordmark { font: 900 20px/1 var(--head); letter-spacing: .05em; color: var(--ink); text-decoration: none; flex: none; }
+.wordmark span { color: var(--bar); }
+.wordmark:hover { color: var(--ink); }
+.nav { display: flex; align-items: center; gap: 30px; font-size: 15px; font-weight: 500; }
+.nav a { color: #5A6068; text-decoration: none; padding: 10px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--brand); }
+.top-end { display: flex; align-items: center; gap: 12px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--on-brand); background: var(--brand); border-radius: 999px; padding: 11px 18px; text-decoration: none; white-space: nowrap; }
+.pill:hover { color: var(--on-brand); background: #6BE597; }
+.pill svg { width: 12px; height: 12px; }
+
+/* Меню языков: <details>, список выпадает под кнопкой. */
+.lang { position: relative; }
+.lang summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; padding: 10px 6px; font-size: 14px; font-weight: 500; color: var(--ink-2); border-radius: 8px; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:hover { color: var(--ink); }
+.lang .chev { transition: transform .15s; }
+.lang[open] .chev { transform: rotate(180deg); }
+.lang ul { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; list-style: none; margin: 0; padding: 8px; width: 420px; max-width: calc(100vw - 32px); display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 48px rgba(18, 20, 23, .12); }
+.lang ul a { display: block; padding: 9px 12px; border-radius: 10px; font-size: 14px; color: var(--ink); text-decoration: none; }
+.lang ul a:hover { background: var(--chip); }
+.lang ul a[aria-current="page"] { background: var(--new-bg); color: var(--green-ink); font-weight: 600; }
+[dir="rtl"] .lang ul { right: auto; left: 0; }
+
+/* Мобильное меню: кнопка ☰ и панель на всю ширину под шапкой. */
+.menu { display: none; }
+.menu summary { list-style: none; cursor: pointer; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--ink); }
+.menu summary::-webkit-details-marker { display: none; }
+.menu .i-close { display: none; }
+.menu[open] .i-open { display: none; }
+.menu[open] .i-close { display: block; }
+.menu-panel { position: fixed; left: 0; right: 0; top: 68px; bottom: 0; z-index: 19; overflow-y: auto; background: var(--paper); padding: 12px var(--pad) 40px; display: flex; flex-direction: column; gap: 28px; }
+.menu-panel nav { display: flex; flex-direction: column; }
+.menu-panel nav a { font: 800 26px/1.2 var(--head); letter-spacing: -.02em; color: var(--ink); text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+.menu-panel nav a[aria-current="page"]::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); }
+.menu-panel .stores .badge img { height: 46px; }
+.menu-langs b { display: block; font-size: 13px; font-weight: 600; color: var(--ink-3); margin-bottom: 8px; }
+.menu-langs ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 12px; }
+.menu-langs a { display: block; padding: 8px 0; font-size: 15px; color: var(--ink-2); text-decoration: none; }
+.menu-langs a[aria-current="page"] { color: var(--green-ink); font-weight: 600; }
+/* backdrop-filter делает шапку контейнером для position: fixed — с открытым меню его снимаем,
+   иначе панель уезжает вместе с шапкой. Прокрутку запираем на html: на body ломается sticky. */
+html.menu-on { overflow: hidden; }
+.top:has(.menu[open]), html.menu-on .top { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--paper); }
+html.menu-on .top.dark { background: var(--dark); }
+.top.dark .menu-panel { background: var(--paper); }
+
+/* Тёмная шапка — над тёмным hero (/compete). */
+.top.dark { background: rgba(18, 20, 23, .94); border-bottom-color: var(--dark-line); }
+.top.dark .wordmark, .top.dark .nav a[aria-current="page"], .top.dark .nav a:hover { color: #FFFFFF; }
+.top.dark .wordmark span { color: var(--brand); }
+.top.dark .nav a { color: var(--dark-soft); }
+.top.dark .lang summary { color: var(--dark-soft); }
+.top.dark .menu summary { color: #FFFFFF; border-color: var(--dark-line); }
+
+@media (max-width: 960px) {
+  .nav, .top-end .lang { display: none; }
+  .menu { display: block; }
+}
+@media (max-width: 380px) {
+  .pill { padding: 10px 14px; font-size: 14px; }
+}
+
+/* ---------- подвал ---------- */
+.foot { background: var(--chip); border-top: 1px solid var(--line); margin-top: var(--gap); }
+.foot-in { max-width: var(--col); margin: 0 auto; padding: 56px var(--pad) 40px; display: flex; flex-direction: column; gap: 48px; }
+.foot-cols { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 32px; }
+.foot-brand { display: flex; flex-direction: column; gap: 12px; }
+.foot-brand .wordmark { font-size: 18px; letter-spacing: .06em; }
+.foot-brand .wordmark span { color: var(--green-ink); }
+.foot-brand p { font-size: 14px; line-height: 22px; color: var(--ink-2); max-width: 240px; }
+.foot nav { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.foot nav b { font-weight: 600; }
+.foot a { color: var(--ink-2); text-decoration: none; }
+.foot a:hover { color: var(--ink); text-decoration: underline; }
+.foot-low { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: #5A6068; }
+.foot-low div { display: flex; flex-wrap: wrap; gap: 20px; }
+.foot-low i { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .06em; padding: 2px 5px; border-radius: 5px; background: var(--white); color: var(--ink-3); }
+@media (max-width: 900px) {
+  .foot-cols { grid-template-columns: 1fr 1fr; }
+  .foot-brand { grid-column: 1 / -1; }
+}
+
+/* Телефон: липкая кнопка стора под платформу. */
+.mbar { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 15; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border-radius: 999px; background: var(--ink); color: #FFFFFF; font: 600 16px/1 var(--sans); text-decoration: none; box-shadow: 0 10px 30px rgba(18, 20, 23, .25); }
+.mbar:hover { color: #FFFFFF; }
+.mbar svg { width: 20px; height: 20px; }
+.mbar[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Арабская вязь рвётся от отрицательного трекинга; японский и корейский переносим по фразам. */
+[lang="ar"] h1, [lang="ar"] h2, [lang="ar"] h3, [lang="ar"] .h2 { letter-spacing: 0 !important; line-height: 1.2 !important; }
+[lang="ja"] h1, [lang="ja"] h2, [lang="ko"] h1, [lang="ko"] h2 { word-break: auto-phrase; letter-spacing: -0.01em; line-height: 1.15; }
