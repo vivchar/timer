@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <script>/* fitmer.web.app → fitmer.app, tools/web-site/redirect.js */
+(function () {
+  var l = location;
+  if ((l.hostname !== 'fitmer.web.app' && l.hostname !== 'fitmer.tom.ru') || /^\/(online|\.well-known)(\/|$)/.test(l.pathname)) return;
+  var late = false, ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(function () { late = true; if (ctl) ctl.abort(); }, 1500);
+  fetch('https://fitmer.app/landing/ok.txt', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) {
+      if (!late && t.trim() === 'ok') l.replace('https://fitmer.app' + l.pathname + l.search + l.hash);
+    })
+    .catch(function () {});
+})();
+</script>
+  <script>window.FITMER_GA={"id": "G-P822WN6RB4", "text": "익명 사이트 통계를 위해 쿠키를 사용합니다(Google Analytics).", "yes": "허용", "no": "거부", "privacy": "개인정보"};</script>
+  <script src="/landing/ga.js?v=89066dfc6a" async></script>
+  <!-- Шаблон страницы Fitmer Cup: правила и таблица (docs/ideas.md, «Fitmer Cup»).
+       Собирается tools/web-site/build_landing.py: /cup (en) и /ru/cup/, второй кубок — /cup-2;
+       текст страницы — tools/web-site/cup/<lang>.html и cup-2/<lang>.html,
+       шапка и подвал — общие светлого сайта (/landing/site.css).
+       Кубок в приложении — запись в site/events/events.json; таблицу правим руками по заявкам. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fitmer Cup #2 — 타바타 스쿼트</title>
+  <meta name="description" content="Fitmer 앱의 무료 온라인 대회: 타바타 스쿼트, 2027년 1월 20~26일. 규칙과 상품.">
+  <link rel="canonical" href="https://fitmer.app/ko/cup-2/">
+  <link rel="alternate" hreflang="en" href="https://fitmer.app/cup-2">
+  <link rel="alternate" hreflang="ru" href="https://fitmer.app/ru/cup-2/">
+  <link rel="alternate" hreflang="uk" href="https://fitmer.app/uk/cup-2/">
+  <link rel="alternate" hreflang="de" href="https://fitmer.app/de/cup-2/">
+  <link rel="alternate" hreflang="es" href="https://fitmer.app/es/cup-2/">
+  <link rel="alternate" hreflang="fr" href="https://fitmer.app/fr/cup-2/">
+  <link rel="alternate" hreflang="pt" href="https://fitmer.app/pt/cup-2/">
+  <link rel="alternate" hreflang="it" href="https://fitmer.app/it/cup-2/">
+  <link rel="alternate" hreflang="nl" href="https://fitmer.app/nl/cup-2/">
+  <link rel="alternate" hreflang="da" href="https://fitmer.app/da/cup-2/">
+  <link rel="alternate" hreflang="nb" href="https://fitmer.app/nb/cup-2/">
+  <link rel="alternate" hreflang="cs" href="https://fitmer.app/cs/cup-2/">
+  <link rel="alternate" hreflang="hr" href="https://fitmer.app/hr/cup-2/">
+  <link rel="alternate" hreflang="hu" href="https://fitmer.app/hu/cup-2/">
+  <link rel="alternate" hreflang="tr" href="https://fitmer.app/tr/cup-2/">
+  <link rel="alternate" hreflang="id" href="https://fitmer.app/id/cup-2/">
+  <link rel="alternate" hreflang="ja" href="https://fitmer.app/ja/cup-2/">
+  <link rel="alternate" hreflang="ko" href="https://fitmer.app/ko/cup-2/">
+  <link rel="alternate" hreflang="th" href="https://fitmer.app/th/cup-2/">
+  <link rel="alternate" hreflang="ar" href="https://fitmer.app/ar/cup-2/">
+  <link rel="alternate" hreflang="x-default" href="https://fitmer.app/cup-2">
+  <meta property="og:url" content="https://fitmer.app/ko/cup-2/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="theme-color" content="#FBFBF9">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="Fitmer Cup #2 — 타바타 스쿼트">
+  <meta property="og:description" content="Fitmer 앱의 무료 온라인 대회: 타바타 스쿼트, 2027년 1월 20~26일. 규칙과 상품.">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preload" href="/landing/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/landing/site.css?v=a21a06d943">
+  <style>
+    .cup { max-width: 760px; padding-top: 32px; padding-bottom: 80px; }
+    .cup .hero { display: grid; grid-template-columns: 1fr auto; column-gap: 32px; align-items: end;
+      background: var(--dark); color: var(--white); border-radius: 28px; padding: 40px 44px 36px; }
+    .cup .kicker { margin: 0 0 14px; font: 600 12px var(--head); letter-spacing: .16em; text-transform: uppercase; color: var(--dark-mute); }
+    .cup .hero h1 { margin: 0; font: 800 clamp(34px, 5.6vw, 50px)/1 var(--head); letter-spacing: -.02em; color: var(--white); white-space: nowrap; }
+    .cup .hero h1 span { color: var(--brand); }
+    .cup .hero .sub { margin: 10px 0 0; font: 500 18px var(--sans); color: var(--dark-soft); }
+    .cup .clock { text-align: right; }
+    .cup .clock b { display: block; font: 500 clamp(72px, 13vw, 128px)/.8 var(--num); color: var(--brand); letter-spacing: -.01em; }
+    .cup .clock span { display: block; margin-top: 12px; font: 600 12px var(--head); letter-spacing: .16em; text-transform: uppercase; color: var(--dark-mute); }
+    .cup .facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 48px; row-gap: 14px;
+      margin: 32px 0 0; padding: 22px 0 0; border-top: 1px solid var(--dark-line); }
+    .cup .facts div { margin: 0; }
+    .cup .facts dt { font: 600 11px var(--head); letter-spacing: .16em; text-transform: uppercase; color: var(--dark-mute); }
+    .cup .facts dd { margin: 4px 0 0; font: 600 16px var(--head); color: var(--white); }
+    @media (max-width: 640px) {
+      .cup .hero { grid-template-columns: 1fr; padding: 28px 24px 26px; }
+      .cup .clock { order: -1; text-align: left; margin-bottom: 22px; display: flex; align-items: baseline; gap: 12px; }
+      .cup .clock b { font-size: 64px; }
+      .cup .clock span { margin: 0; }
+      .cup .facts { grid-template-columns: 1fr 1fr; column-gap: 24px; margin-top: 24px; }
+    }
+    .cup h2 { font-size: 22px; margin: 40px 0 12px; color: var(--ink); }
+    .cup p, .cup li { color: var(--ink-2); line-height: 1.55; }
+    .cup p { margin: 0 0 12px; }
+    .cup b { color: var(--ink); }
+    .cup ol, .cup ul { margin: 0 0 12px; padding-inline-start: 22px; }
+    .cup li { margin: 0 0 8px; }
+    .cup a { color: var(--green-ink); }
+    .cup .card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; margin: 0 0 12px; }
+    .cup .card h3 { margin: 0 0 6px; font-size: 16px; color: var(--ink); }
+    .cup .card p { margin: 0; }
+    .cup .note { color: var(--ink-3); font-size: 15px; }
+    .cup .send { display: grid; gap: 16px; max-width: 520px; padding: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 22px; }
+    .cup .send label, .cup .send legend { display: grid; gap: 6px; font: 600 15px var(--head); color: var(--ink); }
+    .cup .send small { font: 400 13px var(--sans); color: var(--ink-3); margin-top: -4px; }
+    .cup .send input:not([type=radio]):not([type=checkbox]) { font: 400 16px var(--sans); padding: 12px 14px; border: 1px solid var(--line-2);
+      border-radius: 12px; background: var(--paper); color: var(--ink); }
+    .cup .send input:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+    .cup .send .bad { border-color: var(--heart) !important; }
+    .cup .send fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+    .cup .send legend { width: 100%; margin-bottom: 6px; }
+    .cup .send .opt, .cup .send .check { display: flex; align-items: center; gap: 10px; font: 400 15px var(--sans); color: var(--ink-2); }
+    .cup .send .opt input, .cup .send .check input { width: 18px; height: 18px; accent-color: var(--bar); flex: none; }
+    .cup .send .bad-box, .cup .send .bad-box legend { color: var(--heart); }
+    .cup .send .hp { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; padding: 0 !important; border: 0 !important; opacity: 0; pointer-events: none; }
+    .cup .send button { justify-self: start; }
+    .cup .send button[disabled] { opacity: .5; }
+    .cup .send .status { margin: 0; font-size: 15px; color: var(--ink-2); }
+    .cup .send .status.ok { color: var(--green-ink); font-weight: 600; }
+    .cup .send .status.err { color: var(--heart); }
+  </style>
+  <script>window.FITMER_LANGS = {"cur": "ko", "pages": {"en": {"u": "/cup-2", "t": "English version →"}, "ru": {"u": "/ru/cup-2/", "t": "Есть русская версия →"}, "uk": {"u": "/uk/cup-2/", "t": "Читати українською →"}, "de": {"u": "/de/cup-2/", "t": "Auf Deutsch lesen →"}, "es": {"u": "/es/cup-2/", "t": "Versión en español →"}, "fr": {"u": "/fr/cup-2/", "t": "Lire en français →"}, "pt": {"u": "/pt/cup-2/", "t": "Versão em português →"}, "it": {"u": "/it/cup-2/", "t": "Leggi in italiano →"}, "nl": {"u": "/nl/cup-2/", "t": "Lees in het Nederlands →"}, "da": {"u": "/da/cup-2/", "t": "Læs på dansk →"}, "nb": {"u": "/nb/cup-2/", "t": "Les på norsk →"}, "cs": {"u": "/cs/cup-2/", "t": "Číst česky →"}, "hr": {"u": "/hr/cup-2/", "t": "Čitaj na hrvatskom →"}, "hu": {"u": "/hu/cup-2/", "t": "Olvasd magyarul →"}, "tr": {"u": "/tr/cup-2/", "t": "Türkçe oku →"}, "id": {"u": "/id/cup-2/", "t": "Baca dalam bahasa Indonesia →"}, "ja": {"u": "/ja/cup-2/", "t": "日本語版はこちら →"}, "ko": {"u": "/ko/cup-2/", "t": "한국어로 보기 →"}, "th": {"u": "/th/cup-2/", "t": "อ่านเป็นภาษาไทย →"}, "ar": {"u": "/ar/cup-2/", "t": "اقرأ بالعربية →"}}};</script>
+  <script src="/landing/lang.js?v=b0239fada1" defer></script>
+</head>
+<body data-lang="ko" data-ch="cup2-ko">
+<header class="top"><div class="top-in"><a class="wordmark" href="/ko/" aria-label="Fitmer">FIT<span>MER</span></a><nav class="nav" aria-label="메인"><a href="/ko/">앱</a><a href="/ko/#workouts">운동</a><a href="/ko/tournaments/" aria-current="page">대회</a><a href="/ko/compete/">대회용</a></nav><div class="top-end"><details class="lang" id="lang"><summary aria-label="언어: 한국어"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="ll">한국어</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li><a href="/cup-2" hreflang="en" lang="en">English</a></li><li><a href="/ru/cup-2/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/cup-2/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/de/cup-2/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/cup-2/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/cup-2/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt/cup-2/" hreflang="pt" lang="pt">Português</a></li><li><a href="/it/cup-2/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/cup-2/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/da/cup-2/" hreflang="da" lang="da">Dansk</a></li><li><a href="/nb/cup-2/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/cs/cup-2/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/hr/cup-2/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hu/cup-2/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/tr/cup-2/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cup-2/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/ja/cup-2/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cup-2/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/th/cup-2/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ar/cup-2/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li></ul></details><a class="pill" href="/online/" data-gc="online-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>온라인으로 써 보기</a><details class="menu" id="menu"><summary aria-label="메뉴"><svg class="i-open" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2H17M1 7H17M1 12H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-close" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><div class="menu-panel"><nav aria-label="메인"><a href="/ko/">앱</a><a href="/ko/#workouts">운동</a><a href="/ko/tournaments/" aria-current="page">대회</a><a href="/ko/compete/">대회용</a><a href="/online/">온라인으로 써 보기</a></nav><div class="menu-langs"><b>언어</b><ul><li><a href="/cup-2" hreflang="en" lang="en">English</a></li><li><a href="/ru/cup-2/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/cup-2/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/de/cup-2/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/cup-2/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/cup-2/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt/cup-2/" hreflang="pt" lang="pt">Português</a></li><li><a href="/it/cup-2/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/cup-2/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/da/cup-2/" hreflang="da" lang="da">Dansk</a></li><li><a href="/nb/cup-2/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/cs/cup-2/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/hr/cup-2/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hu/cup-2/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/tr/cup-2/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/cup-2/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/ja/cup-2/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/cup-2/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/th/cup-2/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ar/cup-2/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li></ul></div></div></details></div></div></header>
+
+<main class="col cup">
+<section class="hero">
+      <div>
+        <p class="kicker">온라인 대회</p>
+        <h1>Fitmer Cup <span>#2</span></h1>
+        <p class="sub">타바타 스쿼트</p>
+      </div>
+      <div class="clock" aria-hidden="true"><b>4:00</b><span>스쿼트</span></div>
+      <dl class="facts">
+        <div><dt>일정</dt><dd>2027년 1월 20~26일</dd></div>
+        <div><dt>부문</dt><dd>남자부, 여자부</dd></div>
+        <div><dt>상품</dt><dd>Fitmer Pro</dd></div>
+      </dl>
+    </section>
+
+    <h2>참가 방법</h2>
+    <ol>
+      <li><b>Fitmer를 설치</b>하고(버전 2.34 이상) 홈 화면에서 <b>대회</b>를 여세요. <b>Fitmer Cup #2</b>을 고르면 타이머, 운동, 대회 로고가 자동으로 설정돼요.</li>
+      <li><b>도전을 촬영</b>하세요. 대회 모드로 찍어야 해요. 이름을 물어보면 입력하세요. 타이머와 함께 화면에 계속 표시돼요.</li>
+      <li><b>Instagram에 올리세요</b>. <b>#fitmercup</b>을 붙인 릴스나 스토리로 올리고 Fitmer를 태그하세요: <b>@fitmer.app</b> 또는 <b>@fitmerapp</b>, 찾은 쪽으로요. 릴스는 배속이나 편집해도 괜찮아요. <b>태그는 필수예요.</b></li>
+      <li><b>전체 영상을 업로드</b>하세요. 배속도 자르기도 하지 않은 한 테이크 전체를 원하는 곳에 올리면 돼요: YouTube(일부 공개), Google Drive, Dropbox, VK Video. 링크는 접근 요청 없이 열려야 해요.</li>
+      <li><b>기록을 제출</b>하세요. <a href="#send">아래 양식</a>에 이름, 부문, 기록, 영상 링크, Instagram 아이디를 적으면 돼요.</li>
+    </ol>
+
+    <h2 id="send">기록 제출</h2>
+    <form class="send" id="cup-form" novalidate data-sending="보내는 중…" data-sent="완료! 기록을 받았어요. 리더보드에 표시될 거예요." data-error="보내지 못했어요. 다시 시도하거나 @fitmer.app으로 DM 주세요." data-invalid="빨간색으로 표시된 항목을 확인하세요.">
+      <label>이름 또는 닉네임<small>화면에 나온 그대로</small><input name="name" maxlength="40" required autocomplete="nickname"></label>
+      <fieldset><legend>부문</legend>
+        <label class="opt"><input type="radio" name="division" value="men" required> 남자부</label>
+        <label class="opt"><input type="radio" name="division" value="women"> 여자부</label>
+      </fieldset>
+      <label>기록<small>8라운드 전체 합계</small><input name="reps" type="number" inputmode="numeric" min="1" max="300" required></label>
+      <label>전체 영상 링크<small>YouTube, Google Drive, Dropbox, VK Video</small><input name="video" type="url" maxlength="300" placeholder="https://" required></label>
+      <label>Instagram 아이디<small>영상을 올리고 저희를 태그한 계정</small><input name="instagram" maxlength="40" placeholder="@" required></label>
+      <label class="check"><input type="checkbox" name="rules" required> 규칙을 읽었고 규칙대로 촬영했어요</label>
+      <label class="check"><input type="checkbox" name="repost"> Fitmer가 제 영상을 리포스트해도 좋아요</label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-ink" type="submit">제출</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <h2>운동</h2>
+    <div class="card"><h3>20/10 8라운드 — 스쿼트 최대 횟수</h3>
+      <p>스쿼트 20초, 휴식 10초를 8라운드, 총 4분 동안 해요. 모든 라운드에서 인정된 스쿼트의 합계가 기록이에요.</p></div>
+    <div class="card"><h3>인정되는 스쿼트</h3>
+      <p>아래에서는 엉덩이가 무릎 윗부분보다 낮게 내려가야 해요. 위에서는 엉덩이와 무릎을 완전히 펴고 똑바로 서세요. 중량은 없고, 팔은 편한 대로 두세요.</p></div>
+    <p>깊이가 부족하거나 완전히 일어서지 않은 스쿼트는 인정되지 않아요. 휴식 중에 한 스쿼트도 인정되지 않아요. 휴식 신호 전에 일어선 것만 세요.</p>
+
+    <h2>부문</h2>
+    <p>남자부, 여자부.</p>
+
+    <h2>영상 요건</h2>
+    <ul>
+      <li>Fitmer 대회 모드로 촬영하고, 화면에 Fitmer Cup #2 로고와 이름이 보여야 해요.</li>
+      <li>끊김 없는 한 테이크, 컷이나 편집 없이. 타이머는 8라운드 내내 멈춤이나 건너뜀 없이 흘러가야 해요.</li>
+      <li>처음부터 끝까지 전신이 화면에 나와야 해요. 약 45° 측면 각도가 가장 좋아요.</li>
+      <li>대회 기간 동안 몇 번이든 도전할 수 있어요. 인정되는 기록은 하나, 저희에게 보낸 기록이에요.</li>
+    </ul>
+
+    <h2>심사와 결과</h2>
+    <p>모든 기록은 리더보드에 <b>미확인</b>으로 표시돼요. 각 부문 상위 5명과 추첨 당첨자의 영상은 링크로 확인하고, 이들의 기록은 심판의 카운트가 최종이에요. Instagram 태그가 없거나, 전체 영상 링크가 없거나, 링크가 열리지 않는 기록은 인정되지 않아요. 결과가 확정될 때까지 영상을 보관하세요.</p>
+    <p>잠정 결과는 1월 28일까지 발표해요. 그 후 <b>48시간</b> 동안 DM으로 이의를 제기할 수 있고, 그 뒤에는 결과가 확정돼요.</p>
+
+    <h2>상품</h2>
+    <ul>
+      <li>각 부문 <b>1위</b> — Fitmer Pro 1년.</li>
+      <li><b>2위, 3위</b> — Fitmer Pro 3개월.</li>
+      <li><b>추첨</b>: 유효한 기록을 낸 참가자 중 무작위 3명 — Fitmer Pro 1개월.</li>
+    </ul>
+    <p>당첨자에게는 DM으로 연락해 앱의 ID를 여쭤볼게요. ID는 <b>설정</b> 맨 아래 줄에 있고, 탭하면 복사돼요. Pro는 코드 없이 그 ID에 추가되니 앱을 열기만 하면 돼요. 그 전까지 앱을 다시 설치하지 마세요. iPhone에서는 재설치하면 ID가 바뀔 수 있어요. 상품은 현금으로 바꾸거나 교환할 수 없어요.</p>
+    <p>추첨은 모든 유효한 기록 중에서 무작위로 당첨자를 뽑아요. 방법과 결과는 최종 리더보드와 함께 공개해요.</p>
+
+    <h2>리더보드</h2>
+    <p class="note">첫 기록이 들어오면 여기에 리더보드가 표시돼요.</p>
+
+    <h2>참가 조건</h2>
+    <ul>
+      <li>만 16세 이상 선수라면 누구나 참가할 수 있어요.</li>
+      <li>Apple, Google, Meta(Instagram)는 이 대회의 후원사가 아니며 어떤 방식으로도 관여하지 않아요.</li>
+      <li>리더보드에는 이름 또는 닉네임과 기록만 표시돼요.</li>
+      <li>영상은 허락을 받은 경우에만 리포스트해요.</li>
+      <li>운동은 본인 책임하에 진행하세요.</li>
+    </ul>
+    <p>문의: <a href="https://instagram.com/fitmer.app">@fitmer.app</a>으로 DM을 보내거나 <a href="mailto:vivchar.vitaliy+fitmer@gmail.com">vivchar.vitaliy+fitmer@gmail.com</a>으로 메일 주세요.</p>
+
+</main>
+
+<footer class="foot"><div class="foot-in"><div class="foot-cols"><div class="foot-brand"><a class="wordmark" href="/ko/" aria-label="Fitmer">FIT<span>MER</span></a><p>iPhone, Android, 워치, TV용 인터벌 타이머.</p></div><nav aria-label="앱"><b>앱</b><a href="/ko/#features">기능</a><a href="/ko/#modes">타이머 모드</a><a href="/online/">온라인으로 써 보기</a><a href="https://chromewebstore.google.com/detail/fhnleojfcenkcmdkphnabdkgcialhnil" rel="noopener">Chrome 확장 프로그램</a></nav><nav aria-label="운동"><b>운동</b><a href="/ko/#workouts">전설의 WOD</a><a href="/calculator">근력 계산기</a><a href="/code">코드 입력</a></nav><nav aria-label="비즈니스용"><b>비즈니스용</b><a href="/ko/compete/">온라인 대회</a><a href="mailto:vivchar.vitaliy+fitmer@gmail.com?subject=Fitmer%20for%20gyms">체육관과 코치</a></nav><nav aria-label="도움말"><b>도움말</b><a href="mailto:vivchar.vitaliy+fitmer@gmail.com">문의하기</a><a href="/privacy.html">개인정보 처리방침</a><a href="/terms.html">이용약관</a></nav></div><div class="foot-low"><span>© 2026 Fitmer</span><div><a href="https://www.instagram.com/fitmer.app/" rel="noopener">Instagram</a><a href="https://www.youtube.com/@fitmerapp" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@fitmerapp" rel="noopener">TikTok</a><a href="https://www.instagram.com/fitmerapp/" rel="noopener">Instagram <i>RU</i></a><a href="https://t.me/fitmer_app" rel="noopener">Telegram <i>RU</i></a></div></div></div></footer>
+<script>
+/* Заявка Fitmer Cup → Firestore (REST, без входа; правила — firestore.rules).
+   ?emu — локальный эмулятор Firestore (firebase emulators:start --only firestore). */
+(function () {
+  // Счётчик GoatCounter без cookie, как на лендинге: /cup-<язык>/view|sent|error[/<канал из ?ch=>], второй кубок — /cup2-<язык>/…
+  var ch = '';
+  try { ch = (new URLSearchParams(location.search).get('ch') || '').toLowerCase(); } catch (e) {}
+  if (!/^[a-z0-9_-]{1,32}$/.test(ch)) ch = '';
+  function hit(ev) {
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    var path = '/cup2-ko/' + ev + (ch ? '/' + ch : '');
+    try { fetch('https://fitmer.goatcounter.com/count?p=' + encodeURIComponent(path) + '&rnd=' + Math.random().toString(36).slice(2),
+      { mode: 'no-cors', keepalive: true, credentials: 'omit' }).catch(function () {}); } catch (e) {}
+  }
+  hit('view');
+  var form = document.getElementById('cup-form');
+  if (!form) return;
+  var CUP = 'fitmer-cup-2', PROJECT = 'fitmer-app', KEY = 'AIzaSyAK-cESCnWFM74UcYmiIg1AxMk8wQDl5AA';
+  var host = new URLSearchParams(location.search).has('emu') ? 'http://127.0.0.1:8085' : 'https://firestore.googleapis.com';
+  var db = 'projects/' + PROJECT + '/databases/(default)/documents';
+  var status = form.querySelector('.status'), btn = form.querySelector('button');
+  function say(text, cls) { status.textContent = text; status.className = 'status' + (cls ? ' ' + cls : ''); }
+  function id() {
+    var a = new Uint8Array(12); crypto.getRandomValues(a);
+    return Array.from(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  function insta(v) { return v.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, ''); }
+  form.addEventListener('input', function (e) { e.target.classList.remove('bad'); var box = e.target.closest('.bad-box'); if (box) box.classList.remove('bad-box'); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements, bad = false;
+    ['name', 'reps', 'video', 'instagram'].forEach(function (n) {
+      var el = f[n], ok = el.checkValidity() && el.value.trim() !== '';
+      if (n === 'video') ok = ok && /^https:\/\/\S+$/.test(el.value.trim());
+      if (n === 'instagram') ok = ok && insta(el.value) !== '';
+      el.classList.toggle('bad', !ok); bad = bad || !ok;
+    });
+    var div = form.querySelector('fieldset'), rules = f.rules.closest('label');
+    div.classList.toggle('bad-box', !f.division.value); rules.classList.toggle('bad-box', !f.rules.checked);
+    if (!f.division.value || !f.rules.checked) bad = true;
+    if (bad) { say(form.dataset.invalid, 'err'); return; }
+    if (f.website.value) { say(form.dataset.sent, 'ok'); form.reset(); return; }
+    var fields = {
+      cup: { stringValue: CUP },
+      name: { stringValue: f.name.value.trim().slice(0, 40) },
+      division: { stringValue: f.division.value },
+      reps: { integerValue: String(parseInt(f.reps.value, 10)) },
+      video: { stringValue: f.video.value.trim() },
+      instagram: { stringValue: insta(f.instagram.value).slice(0, 40) },
+      repost: { booleanValue: f.repost.checked },
+      lang: { stringValue: (document.documentElement.lang || 'en').slice(0, 5) }
+    };
+    var body = { writes: [{ update: { name: db + '/cup_entries/' + id(), fields: fields },
+      currentDocument: { exists: false },
+      updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }] }] };
+    btn.disabled = true; say(form.dataset.sending);
+    fetch(host + '/v1/' + db + ':commit?key=' + KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); })
+      .then(function () { say(form.dataset.sent, 'ok'); form.reset(); hit('sent'); })
+      .catch(function () { say(form.dataset.error, 'err'); hit('error'); })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="nb" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <script>/* fitmer.web.app → fitmer.app, tools/web-site/redirect.js */
+(function () {
+  var l = location;
+  if ((l.hostname !== 'fitmer.web.app' && l.hostname !== 'fitmer.tom.ru') || /^\/(online|\.well-known)(\/|$)/.test(l.pathname)) return;
+  var late = false, ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(function () { late = true; if (ctl) ctl.abort(); }, 1500);
+  fetch('https://fitmer.app/landing/ok.txt', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) {
+      if (!late && t.trim() === 'ok') l.replace('https://fitmer.app' + l.pathname + l.search + l.hash);
+    })
+    .catch(function () {});
+})();
+</script>
+  <script>window.FITMER_GA={"id": "G-P822WN6RB4", "text": "Vi bruker informasjonskapsler til anonym statistikk for nettstedet (Google Analytics).", "yes": "Tillat", "no": "Avslå", "privacy": "Personvern"};</script>
+  <script src="/landing/ga.js?v=89066dfc6a" async></script>
+  <!-- Шаблон страницы /compete для организаторов онлайн-турниров (docs/marketing/competition-pitch.md).
+       Собирается tools/web-site/build_landing.py: /compete (en) и /<lang>/compete/; строки c_* —
+       tools/web-site/i18n/<lang>.json. Стиль — светлая система сайта (/landing/site.css) и
+       /landing/compete.css; макет — канвас «Fitmer: дизайн», страница «Сайт: светлый» (SiteCompete).
+       Экраны — из кода приложения: test/competition/site_shots.dart → site/compete/img/<lang>/*.webp.
+       Не писать, что приложение бесплатное (правило владельца): только код для участников,
+       который раздаём сами. Проверка записи по ID ещё не сделана — блок с пометкой «Скоро». -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bevisvideo med timer for CrossFit-konkurranser på nett · Fitmer</title>
+  <meta name="description" content="Et alternativ til WodProof: utøverne filmer WOD-en i Fitmer, og timer, navn, kodeord og opptakstid brennes inn i bildet. For nettkonkurranser og CrossFit Open.">
+  <meta name="keywords" content="bevisvideo, video med timer, timer i video, wodproof, wod proof, wodproof alternativ, crossfit konkurranse på nett, online crossfit konkurranse, online stevne, online kvalifisering, online throwdown, videodømming, crossfit open video, wod timer, fitmer">
+  <link rel="canonical" href="https://fitmer.app/nb/compete/">
+  <link rel="alternate" hreflang="en" href="https://fitmer.app/compete">
+  <link rel="alternate" hreflang="ru" href="https://fitmer.app/ru/compete/">
+  <link rel="alternate" hreflang="uk" href="https://fitmer.app/uk/compete/">
+  <link rel="alternate" hreflang="de" href="https://fitmer.app/de/compete/">
+  <link rel="alternate" hreflang="es" href="https://fitmer.app/es/compete/">
+  <link rel="alternate" hreflang="fr" href="https://fitmer.app/fr/compete/">
+  <link rel="alternate" hreflang="pt" href="https://fitmer.app/pt/compete/">
+  <link rel="alternate" hreflang="it" href="https://fitmer.app/it/compete/">
+  <link rel="alternate" hreflang="nl" href="https://fitmer.app/nl/compete/">
+  <link rel="alternate" hreflang="da" href="https://fitmer.app/da/compete/">
+  <link rel="alternate" hreflang="nb" href="https://fitmer.app/nb/compete/">
+  <link rel="alternate" hreflang="cs" href="https://fitmer.app/cs/compete/">
+  <link rel="alternate" hreflang="hr" href="https://fitmer.app/hr/compete/">
+  <link rel="alternate" hreflang="hu" href="https://fitmer.app/hu/compete/">
+  <link rel="alternate" hreflang="tr" href="https://fitmer.app/tr/compete/">
+  <link rel="alternate" hreflang="id" href="https://fitmer.app/id/compete/">
+  <link rel="alternate" hreflang="ja" href="https://fitmer.app/ja/compete/">
+  <link rel="alternate" hreflang="ko" href="https://fitmer.app/ko/compete/">
+  <link rel="alternate" hreflang="th" href="https://fitmer.app/th/compete/">
+  <link rel="alternate" hreflang="ar" href="https://fitmer.app/ar/compete/">
+  <link rel="alternate" hreflang="x-default" href="https://fitmer.app/compete">
+  <meta property="og:url" content="https://fitmer.app/nb/compete/">
+  <meta property="og:locale" content="nb_NO">
+  <meta name="theme-color" content="#FBFBF9">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="Fitmer — bevisvideo med timer for konkurranser på nett">
+  <meta property="og:description" content="Timer, utøverens navn, kodeord og opptakstid brennes inn i bildet under opptaket. Et alternativ til WodProof for kvalifiseringer på nett.">
+  <meta property="og:image" content="https://fitmer.app/og/compete.png">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preload" href="/landing/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/landing/site.css?v=a21a06d943">
+  <link rel="stylesheet" href="/landing/compete.css?v=b1ca687e30">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Fitmer", "applicationCategory": "HealthApplication", "operatingSystem": "iOS, Android", "url": "https://fitmer.app/nb/compete/", "description": "Intervalltimer som tar opp bevisvideo: timer, utøverens navn, kodeord og opptakstid brennes inn i bildet under opptaket. For CrossFit-konkurranser på nett.", "inLanguage": "nb"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hva skiller Fitmer fra WodProof?", "acceptedAnswer": {"@type": "Answer", "text": "Jobben er den samme: å filme økta med en timer i bildet for dommerne. Fitmer brenner i tillegg inn utøverens navn, konkurransens kodeord, modusen og runden, pluss et stempel nederst med opptaks-ID og opptakstid i UTC. Tiden kommer fra nettet, ikke fra klokka på telefonen."}}, {"@type": "Question", "name": "Hvordan filmer jeg en bevisvideo til en konkurranse på nett?", "acceptedAnswer": {"@type": "Answer", "text": "Slå på konkurransemodus i Fitmer, sett telefonen på siden så hele kroppen og utstyret er i bildet, og trykk på REC. Presenter deg, vis vektene, og trykk så på «Start timer». Etter nedtellingen starter økta, og videoen lagres i galleriet på telefonen."}}, {"@type": "Question", "name": "Kan tiden eller timeren i en slik video forfalskes?", "acceptedAnswer": {"@type": "Answer", "text": "Timeren går i bildet fra 0:00 uten pauser eller nullstilling, så et klipp vises som et hopp i tallene. Opptakstiden i stempelet kommer fra tidsservere og påvirkes ikke om klokka på telefonen stilles om."}}, {"@type": "Question", "name": "Hvilke WOD-formater støttes?", "acceptedAnswer": {"@type": "Answer", "text": "AMRAP, For Time, EMOM, Tabata og intervaller. Klokka i bildet viser alltid total tid fra 0:00, og modus og runde står over tallene."}}, {"@type": "Question", "name": "Hvilke telefoner fungerer det på?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone og Android, stående og liggende. Fitmer har vært på App Store og Google Play siden 2020."}}]}]}</script>
+  <script>window.FITMER_LANGS = {"cur": "nb", "pages": {"en": {"u": "/compete", "t": "English version →"}, "ru": {"u": "/ru/compete/", "t": "Есть русская версия →"}, "uk": {"u": "/uk/compete/", "t": "Читати українською →"}, "de": {"u": "/de/compete/", "t": "Auf Deutsch lesen →"}, "es": {"u": "/es/compete/", "t": "Versión en español →"}, "fr": {"u": "/fr/compete/", "t": "Lire en français →"}, "pt": {"u": "/pt/compete/", "t": "Versão em português →"}, "it": {"u": "/it/compete/", "t": "Leggi in italiano →"}, "nl": {"u": "/nl/compete/", "t": "Lees in het Nederlands →"}, "da": {"u": "/da/compete/", "t": "Læs på dansk →"}, "nb": {"u": "/nb/compete/", "t": "Les på norsk →"}, "cs": {"u": "/cs/compete/", "t": "Číst česky →"}, "hr": {"u": "/hr/compete/", "t": "Čitaj na hrvatskom →"}, "hu": {"u": "/hu/compete/", "t": "Olvasd magyarul →"}, "tr": {"u": "/tr/compete/", "t": "Türkçe oku →"}, "id": {"u": "/id/compete/", "t": "Baca dalam bahasa Indonesia →"}, "ja": {"u": "/ja/compete/", "t": "日本語版はこちら →"}, "ko": {"u": "/ko/compete/", "t": "한국어로 보기 →"}, "th": {"u": "/th/compete/", "t": "อ่านเป็นภาษาไทย →"}, "ar": {"u": "/ar/compete/", "t": "اقرأ بالعربية →"}}};</script>
+  <script src="/landing/lang.js?v=b0239fada1" defer></script>
+</head>
+<body data-lang="nb" data-ch="compete-nb">
+<header class="top"><div class="top-in"><a class="wordmark" href="/nb/" aria-label="Fitmer">FIT<span>MER</span></a><nav class="nav" aria-label="Hovedmeny"><a href="/nb/">App</a><a href="/nb/#workouts">Økter</a><a href="/nb/tournaments/">Turneringer</a><a href="/nb/compete/" aria-current="page">For arrangementer</a></nav><div class="top-end"><details class="lang" id="lang"><summary aria-label="Språk: Norsk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="ll">Norsk</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li><a href="/compete" hreflang="en" lang="en">English</a></li><li><a href="/ru/compete/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/compete/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/de/compete/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/compete/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/compete/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt/compete/" hreflang="pt" lang="pt">Português</a></li><li><a href="/it/compete/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/compete/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/da/compete/" hreflang="da" lang="da">Dansk</a></li><li><a href="/nb/compete/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/cs/compete/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/hr/compete/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hu/compete/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/tr/compete/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/compete/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/ja/compete/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/compete/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/th/compete/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ar/compete/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li></ul></details><a class="pill" href="/online/" data-gc="online-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Prøv på nett</a><details class="menu" id="menu"><summary aria-label="Meny"><svg class="i-open" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2H17M1 7H17M1 12H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-close" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><div class="menu-panel"><nav aria-label="Hovedmeny"><a href="/nb/">App</a><a href="/nb/#workouts">Økter</a><a href="/nb/tournaments/">Turneringer</a><a href="/nb/compete/" aria-current="page">For arrangementer</a><a href="/online/">Prøv på nett</a></nav><div class="menu-langs"><b>Språk</b><ul><li><a href="/compete" hreflang="en" lang="en">English</a></li><li><a href="/ru/compete/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/compete/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/de/compete/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/compete/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/compete/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt/compete/" hreflang="pt" lang="pt">Português</a></li><li><a href="/it/compete/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/compete/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/da/compete/" hreflang="da" lang="da">Dansk</a></li><li><a href="/nb/compete/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/cs/compete/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/hr/compete/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hu/compete/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/tr/compete/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/compete/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/ja/compete/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/compete/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/th/compete/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ar/compete/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li></ul></div></div></details></div></div></header>
+
+<main>
+<section class="c-hero">
+  <div class="col c-hero-in">
+    <div class="c-hero-copy">
+      <p class="c-kicker">For arrangører av konkurranser på nett</p>
+      <h1>Bevisvideoer som dommerne <span class="mark-hl">stoler på.</span></h1>
+      <p class="c-lead">Utøverne filmer økta i Fitmer. Timer, navn, kodeord og opptakstid brennes inn i bildet under opptaket. Dommerne trenger bare å telle repetisjoner.</p>
+      <div class="c-btns">
+        <a class="btn btn-green" href="#contact">Snakk med oss om konkurransen</a>
+        <a class="c-link" href="#judges">Slik fungerer det <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="c-hero-frame"><img src="/compete/img/frame.webp" width="340" height="604" alt="Videobilde: navn, AMRAP, runde 5, timer 03:27, nederst puls, opptaks-ID og UTC-tid"></div>
+  </div>
+</section>
+
+<section class="c-strip" aria-label="Seksjoner">
+  <ul class="col">
+    <li><span class="dot"></span>På App Store og Google Play siden 2020</li>
+    <li><span class="dot"></span>iPhone og Android</li>
+    <li><span class="dot"></span>Stående og liggende</li>
+    <li><span class="dot"></span>7 timermoduser</li>
+  </ul>
+</section>
+
+<section class="sec col" id="judges">
+  <div class="c-head">
+    <h2 class="h2">Dette ser dommerne</h2>
+    <p>Ingenting kan legges til eller endres etter opptaket: et klipp vises som et hopp i tallene. Knappene i appen er ikke med i videoen.</p>
+  </div>
+  <ol class="c-nums">
+    <li><span class="n">01</span><p>Én klokke for hele økta, som teller opp fra 0:00 uten pauser eller nullstilling, slik CrossFit-standardene krever</p></li>
+    <li><span class="n">02</span><p>Utøverens navn, modus og runde over tallene</p></li>
+    <li><span class="n">03</span><p>Et stempel nederst: opptaks-ID og opptakstid i UTC. Pluss puls hvis en sensor er koblet til</p></li>
+    <li><span class="n">04</span><p>Et FITMER-merke i hjørnet</p></li>
+  </ol>
+  <div class="c-card c-row">
+    <div class="c-row-txt">
+      <h3>Tiden kommer fra nettet, ikke fra telefonen</h3>
+      <p>Tiden i stempelet kommer fra tidsservere. Stiller man om klokka på telefonen, endrer ikke det datoen i videoen: utøveren får en advarsel, og stempelet får riktig tid.</p>
+    </div>
+    <div class="c-shot"><img src="/compete/img/nb/clock.webp" width="260" height="563" alt="Kortet «Før opptak»: klokka på telefonen går 3 dager feil, stempelet bruker nøyaktig nettverkstid" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec col" id="verify">
+  <div class="c-card c-verify">
+    <div class="c-verify-txt">
+      <span class="badge-soon">Snart</span>
+      <h2>Sjekk et opptak med ID</h2>
+      <p>Skriv inn ID-en nederst i bildet. Du ser når det ble filmet, hvor lenge det varte og hvilket kodeord det brukte.</p>
+    </div>
+    <form class="c-verify-form" onsubmit="return false" aria-disabled="true">
+      <label for="rec-id">Opptaks-ID</label>
+      <div><input id="rec-id" type="text" inputmode="numeric" placeholder="7715380226" disabled><button type="button" class="btn btn-ink" disabled>Sjekk</button></div>
+    </form>
+  </div>
+</section>
+
+<section class="sec col" id="how">
+  <h2 class="h2">Slik filmer utøverne</h2>
+  <ol class="c-steps">
+    <li class="c-card">
+      <div class="c-shot"><img src="/compete/img/nb/ready.webp" width="260" height="563" alt="Kamera før opptak: kortet «Før opptak» med tre trinn, navn, kodeord og advarsler" loading="lazy"></div>
+      <span class="n">1</span><h3>Tips før opptak</h3><p>Tre trinn og advarsler om det som oftest koster poeng.</p>
+      <ul class="c-ticks"><li>Sett telefonen på siden: hele kroppen og utstyret i bildet</li><li>Konkurransens kodeord står i bildet ved siden av navnet</li><li>Vidvinkel .5x forvrenger bildet, og dommerne godtar det kanskje ikke</li><li>Ikke gå ut av appen, og slå på «Ikke forstyrr»</li></ul>
+    </li>
+    <li class="c-card">
+      <div class="c-shot"><img src="/compete/img/nb/intro.webp" width="260" height="563" alt="Intro: stor oppfordring om å presentere seg og vise vektene, knappen «Start timer», opptak pågår" loading="lazy"></div>
+      <span class="n">2</span><h3>Intro: si navnet ditt og vis vektene</h3><p>Opptaket går, timeren venter. Utøveren presenterer seg, viser vektene og oppsettet og sier kodeordet. Så et trykk på «Start timer».</p>
+    </li>
+    <li class="c-card">
+      <div class="c-shot"><img src="/compete/img/nb/countdown.webp" width="260" height="563" alt="Nedtelling: start om 7, GET READY i bildet" loading="lazy"></div>
+      <span class="n">3</span><h3>Nedtelling og start</h3><p>Et stort tall og en stemme, tid for å gå bort til stanga. Imens står det GET READY i bildet.</p>
+    </li>
+    <li class="c-card">
+      <div class="c-shot"><img src="/compete/img/nb/running.webp" width="260" height="563" alt="Økt pågår: timer 03:27, runde 5, rundeknapper og REC" loading="lazy"></div>
+      <span class="n">4</span><h3>Økta</h3><p>Utøverne markerer runder med knappene på hver side av REC. Opptaket stopper bare ved et langt trykk på REC, så et feiltrykk avslutter det ikke. Videoen lagres i galleriet på telefonen.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="sec col" id="modes">
+  <h2 class="h2">Alle øktformater</h2>
+  <div class="c-pair">
+    <div class="c-card">
+      <h3>Alle timermoduser</h3>
+      <p>Klokka i bildet er alltid den samme: total tid som teller opp fra 0:00. Modusen og hvor utøveren er, står i merkelappen over tallene, alltid på engelsk.</p>
+      <ul class="c-labels" aria-label="Modusmerkelapper i bildet">
+        <li><b dir="ltr">AMRAP · ROUND 5 · CAP 12:00</b><span dir="auto">Runder og tidsgrense</span></li>
+        <li><b dir="ltr">FOR TIME · ROUND 3 · CAP 15:00</b><span dir="auto">Tidsgrense, hvis satt</span></li>
+        <li><b dir="ltr">EMOM · MINUTE 4/10 · 0:33</b><span dir="auto">Minuttets nummer og gjenstående tid</span></li>
+        <li><b dir="ltr">TABATA · WORK 3/8 · 0:13</b><span dir="auto">Arbeid: fase, intervall, gjenstående tid</span></li>
+        <li><b dir="ltr" class="rest">TABATA · REST 3/8 · 0:08</b><span dir="auto">Hvile vises i blått</span></li>
+      </ul>
+    </div>
+    <div class="c-card">
+      <h3>Også liggende</h3>
+      <p>Hele 16:9-bildet, med knappene på siden. CrossFit-standardene sier ingenting om retning, så utøverne filmer slik det passer dem.</p>
+      <div class="c-land"><img src="/compete/img/nb/land-running.webp" width="1688" height="780" alt="Liggende opptak: utøver i planke, timer 03:27 i hjørnet, knapper til høyre" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec col" id="list">
+  <div class="c-card c-list">
+    <h3>Turneringen deres i appen</h3>
+    <p>Utøverne åpner Turneringer på startskjermen, velger arrangementet deres, og timer, økt, logo og kodeord settes opp for dem. Send oss dette for å komme med i listen:</p>
+    <ul class="c-ticks"><li>navn, datoer og en lenke til reglene</li><li>øktene: format, tidsgrense, øvelser og standarder</li><li>en logo: PNG med gjennomsiktig bakgrunn</li><li>et kodeord, hvis dere bruker det: det vises i appen først på startdagen</li></ul>
+    <p class="c-list-more"><a class="btn btn-ink" href="#contact">Snakk med oss om konkurransen</a> <a class="c-link" href="/nb/tournaments/">Gjeldende liste over turneringer <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="sec col c-pair">
+  <div class="c-card">
+    <p class="c-eye">Uten mellomledd</p>
+    <h3>La oss snakke direkte</h3>
+    <p>Fortell oss om konkurransen deres: format, datoer og antall utøvere.</p>
+    <p>Konkurransemodus er allerede åpen for alle i appen, uten kode. Hver video har et FITMER-merke i hjørnet, så dommerne ser at den er filmet i Fitmer.</p>
+  </div>
+  <div class="c-card">
+    <p class="c-eye">Om oss</p>
+    <h3>Fitmer siden 2020</h3>
+    <p>En intervalltimer for trening. Videoopptaket laget vi etter ønske fra CrossFit-trenere og utøvere.</p>
+    <div class="c-facts">
+      <div><b>2020</b><span>i butikkene</span></div>
+      <div><b>7</b><span>moduser</span></div>
+      <div><b>20</b><span>språk</span></div>
+      <div><b>2</b><span>skjermretninger</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec col c-faq" id="faq">
+  <h2 class="h2">Vanlige spørsmål</h2>
+  <div class="c-qas">
+    <details open><summary>Hva skiller Fitmer fra WodProof?</summary><p>Jobben er den samme: å filme økta med en timer i bildet for dommerne. Fitmer brenner i tillegg inn utøverens navn, konkurransens kodeord, modusen og runden, pluss et stempel nederst med opptaks-ID og opptakstid i UTC. Tiden kommer fra nettet, ikke fra klokka på telefonen.</p></details>
+    <details><summary>Hvordan filmer jeg en bevisvideo til en konkurranse på nett?</summary><p>Slå på konkurransemodus i Fitmer, sett telefonen på siden så hele kroppen og utstyret er i bildet, og trykk på REC. Presenter deg, vis vektene, og trykk så på «Start timer». Etter nedtellingen starter økta, og videoen lagres i galleriet på telefonen.</p></details>
+    <details><summary>Kan tiden eller timeren i en slik video forfalskes?</summary><p>Timeren går i bildet fra 0:00 uten pauser eller nullstilling, så et klipp vises som et hopp i tallene. Opptakstiden i stempelet kommer fra tidsservere og påvirkes ikke om klokka på telefonen stilles om.</p></details>
+    <details><summary>Hvilke WOD-formater støttes?</summary><p>AMRAP, For Time, EMOM, Tabata og intervaller. Klokka i bildet viser alltid total tid fra 0:00, og modus og runde står over tallene.</p></details>
+    <details><summary>Hvilke telefoner fungerer det på?</summary><p>iPhone og Android, stående og liggende. Fitmer har vært på App Store og Google Play siden 2020.</p></details>
+  </div>
+</section>
+
+<section class="sec col" id="contact">
+  <div class="c-cta">
+    <div>
+      <h2>Ta Fitmer med i reglene for konkurransen</h2>
+      <p>Ved siden av WodProof og WeTime, så utøverne kan velge. Konkurransemodus er allerede åpen for alle i appen, uten kode. Hver video har et FITMER-merke i hjørnet, så dommerne ser at den er filmet i Fitmer.</p>
+    </div>
+    <div class="c-btns">
+      <a class="btn btn-ink" href="https://ig.me/m/fitmer.app" rel="noopener">Skriv til oss på Instagram</a>
+      <a class="btn btn-line" href="mailto:vivchar.vitaliy+fitmer@gmail.com?subject=Fitmer%20for%20events">Send e-post</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="foot-in"><div class="foot-cols"><div class="foot-brand"><a class="wordmark" href="/nb/" aria-label="Fitmer">FIT<span>MER</span></a><p>Intervalltimer for iPhone, Android, klokker og TV.</p></div><nav aria-label="App"><b>App</b><a href="/nb/#features">Funksjoner</a><a href="/nb/#modes">Timermoduser</a><a href="/online/">Prøv på nett</a><a href="https://chromewebstore.google.com/detail/fhnleojfcenkcmdkphnabdkgcialhnil" rel="noopener">Chrome-utvidelse</a></nav><nav aria-label="Økter"><b>Økter</b><a href="/nb/#workouts">Legendariske økter</a><a href="/calculator">Styrkekalkulator</a><a href="/code">Skriv inn en kode</a></nav><nav aria-label="For bedrifter"><b>For bedrifter</b><a href="/nb/compete/">Nettbaserte arrangementer</a><a href="mailto:vivchar.vitaliy+fitmer@gmail.com?subject=Fitmer%20for%20gyms">Treningssentre og trenere</a></nav><nav aria-label="Hjelp"><b>Hjelp</b><a href="mailto:vivchar.vitaliy+fitmer@gmail.com">Kontakt oss</a><a href="/privacy.html">Personvern</a><a href="/terms.html">Vilkår</a></nav></div><div class="foot-low"><span>© 2026 Fitmer</span><div><a href="https://www.instagram.com/fitmer.app/" rel="noopener">Instagram</a><a href="https://www.youtube.com/@fitmerapp" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@fitmerapp" rel="noopener">TikTok</a><a href="https://www.instagram.com/fitmerapp/" rel="noopener">Instagram <i>RU</i></a><a href="https://t.me/fitmer_app" rel="noopener">Telegram <i>RU</i></a></div></div></div></footer>
+</body>
+</html>

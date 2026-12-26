@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="th" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <script>/* fitmer.web.app → fitmer.app, tools/web-site/redirect.js */
+(function () {
+  var l = location;
+  if ((l.hostname !== 'fitmer.web.app' && l.hostname !== 'fitmer.tom.ru') || /^\/(online|\.well-known)(\/|$)/.test(l.pathname)) return;
+  var late = false, ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(function () { late = true; if (ctl) ctl.abort(); }, 1500);
+  fetch('https://fitmer.app/landing/ok.txt', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) {
+      if (!late && t.trim() === 'ok') l.replace('https://fitmer.app' + l.pathname + l.search + l.hash);
+    })
+    .catch(function () {});
+})();
+</script>
+  <script>window.FITMER_GA={"id": "G-P822WN6RB4", "text": "เราใช้คุกกี้เพื่อเก็บสถิติเว็บไซต์แบบไม่ระบุตัวตน (Google Analytics)", "yes": "อนุญาต", "no": "ปฏิเสธ", "privacy": "ความเป็นส่วนตัว"};</script>
+  <script src="/landing/ga.js?v=89066dfc6a" async></script>
+  <!-- Список турниров: /tournaments (en) и /<lang>/tournaments/, собирает
+       tools/web-site/build_landing.py из site/events/events.json (те же записи, что видит
+       приложение в «Турнирах»). Статус и даты ставит скрипт внизу по data-from/to. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>การแข่งขัน Fitmer: แข่งออนไลน์พร้อมตัวจับเวลาในเฟรม</title>
+  <meta name="description" content="การแข่งขันออนไลน์ในแอป Fitmer: เลือกรายการในเมนูการแข่งขัน แล้วตัวจับเวลา โปรแกรมฝึก และโลโก้จะตั้งค่าให้เอง รายการที่กำลังแข่งและที่จะมาถึง">
+  <link rel="canonical" href="https://fitmer.app/th/tournaments/">
+  <link rel="alternate" hreflang="en" href="https://fitmer.app/tournaments">
+  <link rel="alternate" hreflang="ru" href="https://fitmer.app/ru/tournaments/">
+  <link rel="alternate" hreflang="uk" href="https://fitmer.app/uk/tournaments/">
+  <link rel="alternate" hreflang="de" href="https://fitmer.app/de/tournaments/">
+  <link rel="alternate" hreflang="es" href="https://fitmer.app/es/tournaments/">
+  <link rel="alternate" hreflang="fr" href="https://fitmer.app/fr/tournaments/">
+  <link rel="alternate" hreflang="pt" href="https://fitmer.app/pt/tournaments/">
+  <link rel="alternate" hreflang="it" href="https://fitmer.app/it/tournaments/">
+  <link rel="alternate" hreflang="nl" href="https://fitmer.app/nl/tournaments/">
+  <link rel="alternate" hreflang="da" href="https://fitmer.app/da/tournaments/">
+  <link rel="alternate" hreflang="nb" href="https://fitmer.app/nb/tournaments/">
+  <link rel="alternate" hreflang="cs" href="https://fitmer.app/cs/tournaments/">
+  <link rel="alternate" hreflang="hr" href="https://fitmer.app/hr/tournaments/">
+  <link rel="alternate" hreflang="hu" href="https://fitmer.app/hu/tournaments/">
+  <link rel="alternate" hreflang="tr" href="https://fitmer.app/tr/tournaments/">
+  <link rel="alternate" hreflang="id" href="https://fitmer.app/id/tournaments/">
+  <link rel="alternate" hreflang="ja" href="https://fitmer.app/ja/tournaments/">
+  <link rel="alternate" hreflang="ko" href="https://fitmer.app/ko/tournaments/">
+  <link rel="alternate" hreflang="th" href="https://fitmer.app/th/tournaments/">
+  <link rel="alternate" hreflang="ar" href="https://fitmer.app/ar/tournaments/">
+  <link rel="alternate" hreflang="x-default" href="https://fitmer.app/tournaments">
+  <meta property="og:url" content="https://fitmer.app/th/tournaments/">
+  <meta property="og:locale" content="th_TH">
+  <meta name="theme-color" content="#FBFBF9">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="การแข่งขัน Fitmer: แข่งออนไลน์พร้อมตัวจับเวลาในเฟรม">
+  <meta property="og:description" content="การแข่งขันออนไลน์ในแอป Fitmer: เลือกรายการในเมนูการแข่งขัน แล้วตัวจับเวลา โปรแกรมฝึก และโลโก้จะตั้งค่าให้เอง รายการที่กำลังแข่งและที่จะมาถึง">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preload" href="/landing/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/landing/site.css?v=a21a06d943">
+  <style>
+    .tl { max-width: 760px; padding-top: 40px; padding-bottom: 80px; }
+    .tl .kicker { margin: 0 0 12px; font: 600 12px var(--head); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+    .tl h1 { margin: 0; font: 800 clamp(34px, 5.6vw, 52px)/1.02 var(--head); letter-spacing: -.02em; }
+    .tl .lead { margin: 16px 0 36px; font-size: 18px; line-height: 28px; color: var(--ink-2); max-width: 620px; }
+    .t-list { display: grid; gap: 16px; }
+    .t-card { display: grid; grid-template-columns: 120px 1fr; gap: 22px; padding: 22px; background: var(--white); border: 1px solid var(--line); border-radius: 24px; }
+    .t-card.past { opacity: .6; }
+    .t-logo { display: grid; place-items: center; width: 120px; height: 120px; border-radius: 20px; background: var(--dark); overflow: hidden; }
+    .t-logo img { width: 84%; height: auto; }
+    .t-logo-empty { color: var(--dark-mute); }
+    .t-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 8px; font-size: 14px; color: var(--ink-3); }
+    .t-status { padding: 3px 10px; border-radius: 999px; font: 600 12px var(--head); letter-spacing: .06em; text-transform: uppercase; background: var(--chip); color: var(--ink-2); }
+    .t-status:empty { display: none; }
+    .t-card.now .t-status { background: var(--brand); color: var(--ink); }
+    .t-card h2 { margin: 0 0 8px; font: 700 24px/1.15 var(--head); letter-spacing: -.01em; }
+    .t-card p { margin: 0; font-size: 15px; line-height: 23px; color: var(--ink-2); }
+    .t-tasks { margin: 12px 0 0; padding: 0; list-style: none; font-size: 15px; }
+    .t-tasks span { margin-inline-start: 6px; font: 600 12px var(--head); letter-spacing: .08em; color: var(--ink-3); }
+    .t-rules { display: inline-block; margin-top: 14px; font-weight: 600; color: var(--ink); }
+    .t-add { margin-top: 40px; padding: 28px; border-radius: 24px; background: var(--dark); color: var(--white); }
+    .t-add h2 { margin: 0 0 8px; font: 700 24px var(--head); color: var(--white); }
+    .t-add p { margin: 0 0 18px; color: var(--dark-soft); }
+    .t-add .btn { background: var(--brand); color: var(--ink); }
+    @media (max-width: 560px) {
+      .t-card { grid-template-columns: 1fr; gap: 16px; }
+      .t-logo { width: 88px; height: 88px; border-radius: 16px; }
+    }
+  </style>
+  <script>window.FITMER_LANGS = {"cur": "th", "pages": {"en": {"u": "/tournaments", "t": "English version →"}, "ru": {"u": "/ru/tournaments/", "t": "Есть русская версия →"}, "uk": {"u": "/uk/tournaments/", "t": "Читати українською →"}, "de": {"u": "/de/tournaments/", "t": "Auf Deutsch lesen →"}, "es": {"u": "/es/tournaments/", "t": "Versión en español →"}, "fr": {"u": "/fr/tournaments/", "t": "Lire en français →"}, "pt": {"u": "/pt/tournaments/", "t": "Versão em português →"}, "it": {"u": "/it/tournaments/", "t": "Leggi in italiano →"}, "nl": {"u": "/nl/tournaments/", "t": "Lees in het Nederlands →"}, "da": {"u": "/da/tournaments/", "t": "Læs på dansk →"}, "nb": {"u": "/nb/tournaments/", "t": "Les på norsk →"}, "cs": {"u": "/cs/tournaments/", "t": "Číst česky →"}, "hr": {"u": "/hr/tournaments/", "t": "Čitaj na hrvatskom →"}, "hu": {"u": "/hu/tournaments/", "t": "Olvasd magyarul →"}, "tr": {"u": "/tr/tournaments/", "t": "Türkçe oku →"}, "id": {"u": "/id/tournaments/", "t": "Baca dalam bahasa Indonesia →"}, "ja": {"u": "/ja/tournaments/", "t": "日本語版はこちら →"}, "ko": {"u": "/ko/tournaments/", "t": "한국어로 보기 →"}, "th": {"u": "/th/tournaments/", "t": "อ่านเป็นภาษาไทย →"}, "ar": {"u": "/ar/tournaments/", "t": "اقرأ بالعربية →"}}};</script>
+  <script src="/landing/lang.js?v=b0239fada1" defer></script>
+</head>
+<body data-lang="th" data-ch="tournaments-th">
+<header class="top"><div class="top-in"><a class="wordmark" href="/th/" aria-label="Fitmer">FIT<span>MER</span></a><nav class="nav" aria-label="เมนู"><a href="/th/">แอป</a><a href="/th/#workouts">เวิร์กเอาต์</a><a href="/th/tournaments/" aria-current="page">การแข่งขัน</a><a href="/th/compete/">สำหรับงานแข่ง</a></nav><div class="top-end"><details class="lang" id="lang"><summary aria-label="ภาษา: ไทย"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="ll">ไทย</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li><a href="/tournaments" hreflang="en" lang="en">English</a></li><li><a href="/ru/tournaments/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/tournaments/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/de/tournaments/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/tournaments/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/tournaments/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt/tournaments/" hreflang="pt" lang="pt">Português</a></li><li><a href="/it/tournaments/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/tournaments/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/da/tournaments/" hreflang="da" lang="da">Dansk</a></li><li><a href="/nb/tournaments/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/cs/tournaments/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/hr/tournaments/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hu/tournaments/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/tr/tournaments/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/tournaments/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/ja/tournaments/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/tournaments/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/th/tournaments/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ar/tournaments/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li></ul></details><a class="pill" href="/online/" data-gc="online-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>ลองออนไลน์</a><details class="menu" id="menu"><summary aria-label="เมนู"><svg class="i-open" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2H17M1 7H17M1 12H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-close" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><div class="menu-panel"><nav aria-label="เมนู"><a href="/th/">แอป</a><a href="/th/#workouts">เวิร์กเอาต์</a><a href="/th/tournaments/" aria-current="page">การแข่งขัน</a><a href="/th/compete/">สำหรับงานแข่ง</a><a href="/online/">ลองออนไลน์</a></nav><div class="menu-langs"><b>ภาษา</b><ul><li><a href="/tournaments" hreflang="en" lang="en">English</a></li><li><a href="/ru/tournaments/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/tournaments/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/de/tournaments/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/tournaments/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/tournaments/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt/tournaments/" hreflang="pt" lang="pt">Português</a></li><li><a href="/it/tournaments/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/tournaments/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/da/tournaments/" hreflang="da" lang="da">Dansk</a></li><li><a href="/nb/tournaments/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/cs/tournaments/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/hr/tournaments/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hu/tournaments/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/tr/tournaments/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/tournaments/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/ja/tournaments/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/tournaments/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/th/tournaments/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ar/tournaments/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li></ul></div></div></details></div></div></header>
+<main class="col tl">
+  <p class="kicker">การแข่งขันออนไลน์</p>
+  <h1>การแข่งขันใน Fitmer</h1>
+  <p class="lead">ร่วมแข่งได้จากแอปเลย: เปิด “การแข่งขัน” ที่หน้าหลักแล้วเลือกรายการ ตัวจับเวลา โปรแกรมฝึก และโลโก้รายการจะตั้งค่าให้เอง</p>
+  <div class="t-list" data-now="กำลังแข่ง" data-soon="เร็ว ๆ นี้" data-past="จบแล้ว">
+<article class="t-card" data-from="2026-12-22" data-to="2026-12-29"><div class="t-logo"><img src="/events/fitmer-cup-1.png" alt="" loading="lazy"></div><div class="t-body"><p class="t-meta"><span class="t-status"></span><time class="t-dates">2026-12-22 – 2026-12-29</time></p><h2>Fitmer Cup #1</h2><p>การแข่งขันออนไลน์: เบอร์ปีให้ได้มากที่สุดใน 7 นาที ถ่ายคลิปในโหมดแข่งขันแล้วส่งผลงานผ่านฟอร์มบนเว็บไซต์การแข่งขัน รางวัล: Fitmer Pro อ่านกติกาทั้งหมดได้ที่เว็บไซต์การแข่งขัน</p><ul class="t-tasks"><li><b>เบอร์ปี 7 นาที</b></li></ul><a class="t-rules" href="/th/cup/">กติกาและรางวัล <span aria-hidden="true">→</span></a></div></article>
+<article class="t-card" data-from="2027-01-20" data-to="2027-01-26"><div class="t-logo"><img src="/events/fitmer-cup-2.png" alt="" loading="lazy"></div><div class="t-body"><p class="t-meta"><span class="t-status"></span><time class="t-dates">2027-01-20 – 2027-01-26</time></p><h2>Fitmer Cup #2</h2><p>การแข่งขันออนไลน์: สควอททาบาตะ 8 รอบ ออกแรง 20 วินาที พัก 10 วินาที ถ่ายคลิปในโหมดแข่งขันแล้วส่งผลงานผ่านฟอร์มบนเว็บไซต์การแข่งขัน รางวัล: Fitmer Pro อ่านกติกาทั้งหมดได้ที่เว็บไซต์การแข่งขัน</p><ul class="t-tasks"><li><b>สควอททาบาตะ</b> <span>8 × 20/10</span></li></ul><a class="t-rules" href="/th/cup-2/">กติกาและรางวัล <span aria-hidden="true">→</span></a></div></article>
+<article class="t-card" data-from="2027-02-17" data-to="2027-02-23"><div class="t-logo t-logo-empty" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><div class="t-body"><p class="t-meta"><span class="t-status"></span><time class="t-dates">2027-02-17 – 2027-02-23</time></p><h2>Fitmer Cup #3</h2><p>การแข่งขันออนไลน์ในเดือนกุมภาพันธ์ จะประกาศเวิร์กเอาต์เมื่อใกล้วันเริ่ม</p><ul class="t-tasks"><li><b>จะประกาศเวิร์กเอาต์เร็ว ๆ นี้</b></li></ul></div></article>
+<article class="t-card" data-from="2027-03-17" data-to="2027-03-23"><div class="t-logo t-logo-empty" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><div class="t-body"><p class="t-meta"><span class="t-status"></span><time class="t-dates">2027-03-17 – 2027-03-23</time></p><h2>Fitmer Cup #4</h2><p>การแข่งขันออนไลน์ในเดือนมีนาคม จะประกาศเวิร์กเอาต์เมื่อใกล้วันเริ่ม</p><ul class="t-tasks"><li><b>จะประกาศเวิร์กเอาต์เร็ว ๆ นี้</b></li></ul></div></article>
+  </div>
+  <section class="t-add">
+    <h2>กำลังจัดการแข่งขันอยู่ใช่ไหม?</h2>
+    <p>เพิ่มรายการของคุณลงในแอป: นักกีฬาจะได้ตัวจับเวลา โปรแกรมฝึก และโลโก้ของคุณในแตะเดียว</p>
+    <a class="btn" href="/th/compete/#list">สำหรับผู้จัด</a>
+  </section>
+</main>
+<footer class="foot"><div class="foot-in"><div class="foot-cols"><div class="foot-brand"><a class="wordmark" href="/th/" aria-label="Fitmer">FIT<span>MER</span></a><p>ตัวจับเวลาอินเทอร์วัลสำหรับ iPhone, Android, นาฬิกา และทีวี</p></div><nav aria-label="แอป"><b>แอป</b><a href="/th/#features">ฟีเจอร์</a><a href="/th/#modes">โหมดจับเวลา</a><a href="/online/">ลองออนไลน์</a><a href="https://chromewebstore.google.com/detail/fhnleojfcenkcmdkphnabdkgcialhnil" rel="noopener">ส่วนขยาย Chrome</a></nav><nav aria-label="เวิร์กเอาต์"><b>เวิร์กเอาต์</b><a href="/th/#workouts">เวิร์กเอาต์ระดับตำนาน</a><a href="/calculator">เครื่องคิดเลขความแข็งแรง</a><a href="/code">ใส่โค้ด</a></nav><nav aria-label="สำหรับธุรกิจ"><b>สำหรับธุรกิจ</b><a href="/th/compete/">งานแข่งออนไลน์</a><a href="mailto:vivchar.vitaliy+fitmer@gmail.com?subject=Fitmer%20for%20gyms">ยิมและโค้ช</a></nav><nav aria-label="ช่วยเหลือ"><b>ช่วยเหลือ</b><a href="mailto:vivchar.vitaliy+fitmer@gmail.com">ติดต่อเรา</a><a href="/privacy.html">ความเป็นส่วนตัว</a><a href="/terms.html">ข้อกำหนด</a></nav></div><div class="foot-low"><span>© 2026 Fitmer</span><div><a href="https://www.instagram.com/fitmer.app/" rel="noopener">Instagram</a><a href="https://www.youtube.com/@fitmerapp" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@fitmerapp" rel="noopener">TikTok</a><a href="https://www.instagram.com/fitmerapp/" rel="noopener">Instagram <i>RU</i></a><a href="https://t.me/fitmer_app" rel="noopener">Telegram <i>RU</i></a></div></div></div></footer>
+<script>
+/* Статус и даты по data-from/to (включительно, по местной дате): идёт → сверху, завершённые — вниз. */
+(function () {
+  var list = document.querySelector('.t-list');
+  if (!list) return;
+  var lang = document.documentElement.lang || 'en';
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  function day(s) { var p = (s || '').split('-'); return p.length === 3 ? new Date(+p[0], p[1] - 1, +p[2]) : null; }
+  var fmt = null;
+  try { fmt = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
+  var cards = Array.prototype.slice.call(list.querySelectorAll('.t-card'));
+  cards.forEach(function (c) {
+    var a = day(c.dataset.from), b = day(c.dataset.to), st = 'soon';
+    if (a && b) st = today < a ? 'soon' : today > b ? 'past' : 'now';
+    c.classList.add(st);
+    c.querySelector('.t-status').textContent = list.dataset[st] || '';
+    var t = c.querySelector('.t-dates');
+    if (fmt && a && b) { try { t.textContent = fmt.formatRange ? fmt.formatRange(a, b) : fmt.format(a) + ' – ' + fmt.format(b); } catch (e) {} }
+  });
+  var rank = { now: 0, soon: 1, past: 2 };
+  cards.sort(function (x, y) {
+    var rx = rank[['now', 'soon', 'past'].find(function (k) { return x.classList.contains(k); })];
+    var ry = rank[['now', 'soon', 'past'].find(function (k) { return y.classList.contains(k); })];
+    return rx - ry || (rx === 2 ? (y.dataset.from > x.dataset.from ? 1 : -1) : (x.dataset.from > y.dataset.from ? 1 : -1));
+  }).forEach(function (c) { list.appendChild(c); });
+})();
+</script>
+</body>
+</html>

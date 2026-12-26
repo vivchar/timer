@@ -1,0 +1,6 @@
+# Fitmer — fitmer.app (тот же сайт и на fitmer.web.app; canonical — fitmer.app)
+# Разрешаем индексацию всего; Flutter-ассеты безвредны для краулера.
+User-agent: *
+Allow: /
+
+Sitemap: https://fitmer.app/sitemap.xml

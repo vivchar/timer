@@ -1,0 +1,46 @@
+/* Токены дизайн-системы Fitmer, тема Classic · Dark (lib/ui, артефакт DS). */
+@font-face { font-family: Archivo; src: url(/fonts/Archivo-Variable.ttf) format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Oswald; src: url(/fonts/Oswald-Variable.ttf) format("truetype"); font-weight: 200 700; font-display: swap; }
+:root {
+  --ground: #1F242B; --surface: #272D36; --surface-inset: #1F242B; --hairline: rgba(255,255,255,0.06);
+  --ink: #EEF1F4; --ink-strong: #FFFFFF; --ink-muted: #9AA5B3; --ink-faint: #6C7785;
+  --brand: #4BDE7F; --on-brand: #0E2417; --brand-soft: #173A26;
+  --rim-panel: inset 0 1px 0 rgba(255,255,255,0.10); --rim-control: inset 0 1px 0 rgba(255,255,255,0.12);
+  --rim-accent: inset 0 1px 0 rgba(255,255,255,0.35); --rim-inset: inset 0 1px 0 rgba(0,0,0,0.35);
+  --ui: Archivo, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --num: Oswald, "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.45 var(--ui); }
+main { min-height: 100vh; min-height: 100dvh; max-width: 440px; margin: 0 auto;
+  padding: calc(20px + env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left));
+  display: flex; flex-direction: column; gap: 18px; }
+.mark { font-weight: 900; font-size: 22px; letter-spacing: .5px; color: var(--ink-strong); line-height: 1; }
+.mark span { color: var(--brand); }
+h1 { margin: 0; font-size: 28px; line-height: 1.08; font-weight: 900; color: var(--ink-strong); text-wrap: balance; }
+.panel { display: flex; flex-direction: column; gap: 12px; border-radius: 26px; background: var(--surface); box-shadow: var(--rim-panel); padding: 16px; }
+
+.steps { border-radius: 26px; background: var(--surface); box-shadow: var(--rim-panel); padding: 4px 0; margin: 0; list-style: none; }
+.steps li { display: flex; gap: 14px; padding: 16px; align-items: flex-start; }
+.steps li + li { border-top: 1px solid var(--hairline); }
+.steps .n { display: block; font: 600 28px/1 var(--num); color: var(--brand); width: 18px; flex: none; font-variant-numeric: tabular-nums; }
+.steps b { display: block; font-size: 16px; }
+.steps span { display: block; font-size: 14px; color: var(--ink-muted); }
+
+.btn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 58px; padding: 0 22px;
+  border: 0; border-radius: 999px; font: 800 16px var(--ui); text-decoration: none; cursor: pointer; white-space: nowrap; }
+.btn--primary { height: 62px; font-size: 17px; font-weight: 900; letter-spacing: .5px; text-transform: uppercase;
+  background: var(--brand); color: var(--on-brand); box-shadow: var(--rim-accent); width: 100%; }
+.btn--secondary { background: var(--surface); color: var(--ink); box-shadow: var(--rim-control); }
+.btn--sm { height: 46px; font-size: 15px; padding: 0 18px; }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.dock { position: sticky; bottom: 0; margin: auto calc(-1 * max(18px, env(safe-area-inset-left))) 0;
+  padding: 12px max(18px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  display: flex; flex-direction: column; gap: 8px; background: var(--ground); box-shadow: var(--rim-panel); }
+.stores { display: flex; gap: 10px; }
+.stores .badge { flex: 1 1 0; min-width: 0; height: 58px; display: flex; align-items: center; justify-content: center;
+  border-radius: 999px; background: #000; box-shadow: var(--rim-control); overflow: hidden; }
+.stores .badge[hidden] { display: none; }
+/* у бейджа своя серая рамка — обрезаем её, чёрный фон бейджа сливается с кнопкой */
+.stores .badge img { display: block; height: 46px; width: auto; clip-path: inset(3px round 7px); }
+[hidden] { display: none !important; }

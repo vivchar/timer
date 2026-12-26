@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <script>/* fitmer.web.app → fitmer.app, tools/web-site/redirect.js */
+(function () {
+  var l = location;
+  if ((l.hostname !== 'fitmer.web.app' && l.hostname !== 'fitmer.tom.ru') || /^\/(online|\.well-known)(\/|$)/.test(l.pathname)) return;
+  var late = false, ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(function () { late = true; if (ctl) ctl.abort(); }, 1500);
+  fetch('https://fitmer.app/landing/ok.txt', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) {
+      if (!late && t.trim() === 'ok') l.replace('https://fitmer.app' + l.pathname + l.search + l.hash);
+    })
+    .catch(function () {});
+})();
+</script>
+  <script>window.FITMER_GA={"id": "G-P822WN6RB4", "text": "Kami memakai cookie untuk statistik situs anonim (Google Analytics).", "yes": "Izinkan", "no": "Tolak", "privacy": "Privasi"};</script>
+  <script src="/landing/ga.js?v=89066dfc6a" async></script>
+  <!-- Шаблон страницы /compete для организаторов онлайн-турниров (docs/marketing/competition-pitch.md).
+       Собирается tools/web-site/build_landing.py: /compete (en) и /<lang>/compete/; строки c_* —
+       tools/web-site/i18n/<lang>.json. Стиль — светлая система сайта (/landing/site.css) и
+       /landing/compete.css; макет — канвас «Fitmer: дизайн», страница «Сайт: светлый» (SiteCompete).
+       Экраны — из кода приложения: test/competition/site_shots.dart → site/compete/img/<lang>/*.webp.
+       Не писать, что приложение бесплатное (правило владельца): только код для участников,
+       который раздаём сами. Проверка записи по ID ещё не сделана — блок с пометкой «Скоро». -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Video bukti dengan timer untuk kompetisi CrossFit online · Fitmer</title>
+  <meta name="description" content="Alternatif WodProof: atlet merekam WOD di Fitmer, dengan timer, nama, kata kode, dan waktu rekaman tertanam di video. Untuk kompetisi online dan CrossFit Open.">
+  <meta name="keywords" content="video bukti crossfit, video dengan timer, timer di video, wodproof, wod proof, alternatif wodproof, kompetisi crossfit online, lomba crossfit online, kualifikasi online crossfit, penjurian video, crossfit open video, timer wod, fitmer">
+  <link rel="canonical" href="https://fitmer.app/id/compete/">
+  <link rel="alternate" hreflang="en" href="https://fitmer.app/compete">
+  <link rel="alternate" hreflang="ru" href="https://fitmer.app/ru/compete/">
+  <link rel="alternate" hreflang="uk" href="https://fitmer.app/uk/compete/">
+  <link rel="alternate" hreflang="de" href="https://fitmer.app/de/compete/">
+  <link rel="alternate" hreflang="es" href="https://fitmer.app/es/compete/">
+  <link rel="alternate" hreflang="fr" href="https://fitmer.app/fr/compete/">
+  <link rel="alternate" hreflang="pt" href="https://fitmer.app/pt/compete/">
+  <link rel="alternate" hreflang="it" href="https://fitmer.app/it/compete/">
+  <link rel="alternate" hreflang="nl" href="https://fitmer.app/nl/compete/">
+  <link rel="alternate" hreflang="da" href="https://fitmer.app/da/compete/">
+  <link rel="alternate" hreflang="nb" href="https://fitmer.app/nb/compete/">
+  <link rel="alternate" hreflang="cs" href="https://fitmer.app/cs/compete/">
+  <link rel="alternate" hreflang="hr" href="https://fitmer.app/hr/compete/">
+  <link rel="alternate" hreflang="hu" href="https://fitmer.app/hu/compete/">
+  <link rel="alternate" hreflang="tr" href="https://fitmer.app/tr/compete/">
+  <link rel="alternate" hreflang="id" href="https://fitmer.app/id/compete/">
+  <link rel="alternate" hreflang="ja" href="https://fitmer.app/ja/compete/">
+  <link rel="alternate" hreflang="ko" href="https://fitmer.app/ko/compete/">
+  <link rel="alternate" hreflang="th" href="https://fitmer.app/th/compete/">
+  <link rel="alternate" hreflang="ar" href="https://fitmer.app/ar/compete/">
+  <link rel="alternate" hreflang="x-default" href="https://fitmer.app/compete">
+  <meta property="og:url" content="https://fitmer.app/id/compete/">
+  <meta property="og:locale" content="id_ID">
+  <meta name="theme-color" content="#FBFBF9">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="Fitmer — video bukti dengan timer untuk event online">
+  <meta property="og:description" content="Timer, nama atlet, kata kode, dan waktu rekaman tertanam di video saat merekam. Alternatif WodProof untuk kualifikasi online.">
+  <meta property="og:image" content="https://fitmer.app/og/compete.png">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preload" href="/landing/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/landing/site.css?v=a21a06d943">
+  <link rel="stylesheet" href="/landing/compete.css?v=b1ca687e30">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Fitmer", "applicationCategory": "HealthApplication", "operatingSystem": "iOS, Android", "url": "https://fitmer.app/id/compete/", "description": "Timer interval yang merekam video bukti: timer, nama atlet, kata kode, dan waktu rekaman tertanam di video saat merekam. Untuk kompetisi CrossFit online.", "inLanguage": "id"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apa bedanya Fitmer dengan WodProof?", "acceptedAnswer": {"@type": "Answer", "text": "Tugasnya sama: merekam latihan dengan timer di video untuk juri. Fitmer juga menanamkan nama atlet, kata kode event, mode, dan ronde, ditambah cap di bawah berisi ID rekaman dan waktu rekaman dalam UTC. Waktunya diambil dari jaringan, bukan dari jam ponsel."}}, {"@type": "Question", "name": "Bagaimana cara merekam video bukti untuk kompetisi online?", "acceptedAnswer": {"@type": "Answer", "text": "Aktifkan mode kompetisi di Fitmer, letakkan ponsel di samping agar seluruh tubuh dan alat masuk ke bingkai, ketuk REC, perkenalkan diri dan tunjukkan beban, lalu ketuk “Mulai timer”. Setelah hitung mundur, latihan dimulai dan video tersimpan di galeri ponsel."}}, {"@type": "Question", "name": "Bisakah waktu atau timer di video seperti ini dipalsukan?", "acceptedAnswer": {"@type": "Answer", "text": "Timer berjalan di video dari 0:00 tanpa jeda atau reset, jadi potongan terlihat sebagai lompatan angka. Waktu rekaman di cap diambil dari server waktu, dan mengubah jam ponsel tidak memengaruhinya."}}, {"@type": "Question", "name": "Format WOD apa saja yang didukung?", "acceptedAnswer": {"@type": "Answer", "text": "AMRAP, For Time, EMOM, Tabata, dan interval. Jam di video selalu menampilkan total waktu yang menghitung naik dari 0:00, sedangkan mode dan ronde tertulis di atas angka."}}, {"@type": "Question", "name": "Bisa dipakai di ponsel apa saja?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone dan Android, dalam posisi potret maupun lanskap. Fitmer sudah ada di App Store dan Google Play sejak 2020."}}]}]}</script>
+  <script>window.FITMER_LANGS = {"cur": "id", "pages": {"en": {"u": "/compete", "t": "English version →"}, "ru": {"u": "/ru/compete/", "t": "Есть русская версия →"}, "uk": {"u": "/uk/compete/", "t": "Читати українською →"}, "de": {"u": "/de/compete/", "t": "Auf Deutsch lesen →"}, "es": {"u": "/es/compete/", "t": "Versión en español →"}, "fr": {"u": "/fr/compete/", "t": "Lire en français →"}, "pt": {"u": "/pt/compete/", "t": "Versão em português →"}, "it": {"u": "/it/compete/", "t": "Leggi in italiano →"}, "nl": {"u": "/nl/compete/", "t": "Lees in het Nederlands →"}, "da": {"u": "/da/compete/", "t": "Læs på dansk →"}, "nb": {"u": "/nb/compete/", "t": "Les på norsk →"}, "cs": {"u": "/cs/compete/", "t": "Číst česky →"}, "hr": {"u": "/hr/compete/", "t": "Čitaj na hrvatskom →"}, "hu": {"u": "/hu/compete/", "t": "Olvasd magyarul →"}, "tr": {"u": "/tr/compete/", "t": "Türkçe oku →"}, "id": {"u": "/id/compete/", "t": "Baca dalam bahasa Indonesia →"}, "ja": {"u": "/ja/compete/", "t": "日本語版はこちら →"}, "ko": {"u": "/ko/compete/", "t": "한국어로 보기 →"}, "th": {"u": "/th/compete/", "t": "อ่านเป็นภาษาไทย →"}, "ar": {"u": "/ar/compete/", "t": "اقرأ بالعربية →"}}};</script>
+  <script src="/landing/lang.js?v=b0239fada1" defer></script>
+</head>
+<body data-lang="id" data-ch="compete-id">
+<header class="top"><div class="top-in"><a class="wordmark" href="/id/" aria-label="Fitmer">FIT<span>MER</span></a><nav class="nav" aria-label="Utama"><a href="/id/">Aplikasi</a><a href="/id/#workouts">Latihan</a><a href="/id/tournaments/">Turnamen</a><a href="/id/compete/" aria-current="page">Untuk event</a></nav><div class="top-end"><details class="lang" id="lang"><summary aria-label="Bahasa: Bahasa Indonesia"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="ll">Bahasa Indonesia</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li><a href="/compete" hreflang="en" lang="en">English</a></li><li><a href="/ru/compete/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/compete/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/de/compete/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/compete/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/compete/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt/compete/" hreflang="pt" lang="pt">Português</a></li><li><a href="/it/compete/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/compete/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/da/compete/" hreflang="da" lang="da">Dansk</a></li><li><a href="/nb/compete/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/cs/compete/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/hr/compete/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hu/compete/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/tr/compete/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/compete/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/ja/compete/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/compete/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/th/compete/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ar/compete/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li></ul></details><a class="pill" href="/online/" data-gc="online-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Coba online</a><details class="menu" id="menu"><summary aria-label="Menu"><svg class="i-open" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2H17M1 7H17M1 12H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-close" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><div class="menu-panel"><nav aria-label="Utama"><a href="/id/">Aplikasi</a><a href="/id/#workouts">Latihan</a><a href="/id/tournaments/">Turnamen</a><a href="/id/compete/" aria-current="page">Untuk event</a><a href="/online/">Coba online</a></nav><div class="menu-langs"><b>Bahasa</b><ul><li><a href="/compete" hreflang="en" lang="en">English</a></li><li><a href="/ru/compete/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/compete/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/de/compete/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/compete/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/compete/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt/compete/" hreflang="pt" lang="pt">Português</a></li><li><a href="/it/compete/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/compete/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/da/compete/" hreflang="da" lang="da">Dansk</a></li><li><a href="/nb/compete/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/cs/compete/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/hr/compete/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hu/compete/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/tr/compete/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/compete/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/ja/compete/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/compete/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/th/compete/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ar/compete/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li></ul></div></div></details></div></div></header>
+
+<main>
+<section class="c-hero">
+  <div class="col c-hero-in">
+    <div class="c-hero-copy">
+      <p class="c-kicker">Untuk penyelenggara event online</p>
+      <h1>Video bukti yang dipercaya <span class="mark-hl">juri Anda.</span></h1>
+      <p class="c-lead">Atlet merekam latihan di Fitmer. Timer, nama mereka, kata kode, dan waktu rekaman tertanam di video saat merekam. Juri tinggal menghitung repetisi.</p>
+      <div class="c-btns">
+        <a class="btn btn-green" href="#contact">Diskusikan event Anda</a>
+        <a class="c-link" href="#judges">Cara kerjanya <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="c-hero-frame"><img src="/compete/img/frame.webp" width="340" height="604" alt="Bingkai video: nama, AMRAP, ronde 5, timer 03:27, dengan detak jantung, ID rekaman, dan waktu UTC di bawah"></div>
+  </div>
+</section>
+
+<section class="c-strip" aria-label="Bagian">
+  <ul class="col">
+    <li><span class="dot"></span>Di App Store dan Google Play sejak 2020</li>
+    <li><span class="dot"></span>iPhone dan Android</li>
+    <li><span class="dot"></span>Potret dan lanskap</li>
+    <li><span class="dot"></span>7 mode timer</li>
+  </ul>
+</section>
+
+<section class="sec col" id="judges">
+  <div class="c-head">
+    <h2 class="h2">Yang dilihat juri</h2>
+    <p>Tidak ada yang bisa ditambah atau diubah setelah merekam: potongan terlihat sebagai lompatan angka. Tombol aplikasi tidak ikut terekam.</p>
+  </div>
+  <ol class="c-nums">
+    <li><span class="n">01</span><p>Satu jam untuk seluruh latihan, menghitung naik dari 0:00 tanpa jeda atau reset, sesuai standar CrossFit</p></li>
+    <li><span class="n">02</span><p>Nama atlet, mode, dan ronde di atas angka</p></li>
+    <li><span class="n">03</span><p>Cap di bagian bawah: ID rekaman dan waktu rekaman dalam UTC. Juga detak jantung, jika sensor terhubung</p></li>
+    <li><span class="n">04</span><p>Tanda FITMER di sudut</p></li>
+  </ol>
+  <div class="c-card c-row">
+    <div class="c-row-txt">
+      <h3>Waktu dari jaringan, bukan dari ponsel</h3>
+      <p>Waktu pada cap diambil dari server waktu. Mengubah jam ponsel tidak mengubah tanggal di video: atlet melihat peringatan, dan cap tetap memakai waktu yang benar.</p>
+    </div>
+    <div class="c-shot"><img src="/compete/img/id/clock.webp" width="260" height="563" alt="Kartu “Sebelum merekam”: jam ponsel selisih 3 hari, cap akan memakai waktu jaringan yang tepat" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec col" id="verify">
+  <div class="c-card c-verify">
+    <div class="c-verify-txt">
+      <span class="badge-soon">Segera</span>
+      <h2>Cek rekaman lewat ID</h2>
+      <p>Ketik ID di bagian bawah bingkai. Anda akan melihat kapan direkam, berapa lama, dan kata kode apa yang dipakai.</p>
+    </div>
+    <form class="c-verify-form" onsubmit="return false" aria-disabled="true">
+      <label for="rec-id">ID rekaman</label>
+      <div><input id="rec-id" type="text" inputmode="numeric" placeholder="7715380226" disabled><button type="button" class="btn btn-ink" disabled>Cek</button></div>
+    </form>
+  </div>
+</section>
+
+<section class="sec col" id="how">
+  <h2 class="h2">Cara atlet merekam</h2>
+  <ol class="c-steps">
+    <li class="c-card">
+      <div class="c-shot"><img src="/compete/img/id/ready.webp" width="260" height="563" alt="Kamera sebelum merekam: kartu “Sebelum merekam” dengan tiga langkah, nama, kata kode, dan peringatan" loading="lazy"></div>
+      <span class="n">1</span><h3>Tips sebelum merekam</h3><p>Tiga langkah dan peringatan tentang hal yang paling sering membuat poin hilang.</p>
+      <ul class="c-ticks"><li>Letakkan ponsel di samping: seluruh tubuh dan alat masuk ke bingkai</li><li>Kata kode event muncul di video di samping nama</li><li>Sudut lebar .5x mendistorsi gambar, juri bisa tidak menerimanya</li><li>Jangan keluar dari aplikasi, dan aktifkan “Jangan Ganggu”</li></ul>
+    </li>
+    <li class="c-card">
+      <div class="c-shot"><img src="/compete/img/id/intro.webp" width="260" height="563" alt="Perkenalan: petunjuk besar untuk memperkenalkan diri dan menunjukkan beban, tombol “Mulai timer”, perekaman berjalan" loading="lazy"></div>
+      <span class="n">2</span><h3>Perkenalan: sebutkan nama dan tunjukkan beban</h3><p>Perekaman sudah berjalan, timer menunggu. Atlet memperkenalkan diri, menunjukkan beban dan susunan alat, lalu menyebutkan kata kode. Setelah itu ketuk “Mulai timer”.</p>
+    </li>
+    <li class="c-card">
+      <div class="c-shot"><img src="/compete/img/id/countdown.webp" width="260" height="563" alt="Hitung mundur: mulai dalam 7, GET READY di video" loading="lazy"></div>
+      <span class="n">3</span><h3>Hitung mundur dan mulai</h3><p>Angka besar dan suara, ada waktu untuk ke barbel. Sementara itu di video tampil GET READY.</p>
+    </li>
+    <li class="c-card">
+      <div class="c-shot"><img src="/compete/img/id/running.webp" width="260" height="563" alt="Latihan berjalan: timer 03:27, ronde 5, tombol ronde, dan REC" loading="lazy"></div>
+      <span class="n">4</span><h3>Latihan</h3><p>Atlet menandai ronde dengan tombol di kedua sisi REC. Perekaman hanya berhenti dengan menahan REC, jadi ketukan tak sengaja tidak menghentikannya. Video tersimpan di galeri ponsel.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="sec col" id="modes">
+  <h2 class="h2">Format latihan apa pun</h2>
+  <div class="c-pair">
+    <div class="c-card">
+      <h3>Semua mode timer</h3>
+      <p>Jam di video selalu sama: total waktu yang menghitung naik dari 0:00. Mode dan posisi atlet tertulis di label di atas angka, selalu dalam bahasa Inggris.</p>
+      <ul class="c-labels" aria-label="Label mode di video">
+        <li><b dir="ltr">AMRAP · ROUND 5 · CAP 12:00</b><span dir="auto">Ronde dan batas waktu</span></li>
+        <li><b dir="ltr">FOR TIME · ROUND 3 · CAP 15:00</b><span dir="auto">Batas waktu, jika diatur</span></li>
+        <li><b dir="ltr">EMOM · MINUTE 4/10 · 0:33</b><span dir="auto">Nomor menit dan sisa waktu</span></li>
+        <li><b dir="ltr">TABATA · WORK 3/8 · 0:13</b><span dir="auto">Kerja: fase, interval, sisa waktu</span></li>
+        <li><b dir="ltr" class="rest">TABATA · REST 3/8 · 0:08</b><span dir="auto">Istirahat ditampilkan biru</span></li>
+      </ul>
+    </div>
+    <div class="c-card">
+      <h3>Lanskap juga bisa</h3>
+      <p>Bingkai penuh 16:9, tombol di samping. Standar CrossFit tidak menentukan orientasi, jadi atlet bisa merekam dengan cara yang paling nyaman.</p>
+      <div class="c-land"><img src="/compete/img/id/land-running.webp" width="1688" height="780" alt="Perekaman lanskap: atlet dalam posisi plank, timer 03:27 di sudut, tombol di kanan" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec col" id="list">
+  <div class="c-card c-list">
+    <h3>Turnamen Anda di aplikasi</h3>
+    <p>Atlet membuka Turnamen di layar utama, memilih event Anda, lalu timer, latihan, logo, dan kata kode langsung tersetel. Agar masuk daftar, kirimkan kepada kami:</p>
+    <ul class="c-ticks"><li>nama, tanggal, dan tautan ke aturan</li><li>latihan: format, batas waktu, gerakan, dan standar</li><li>logo: PNG dengan latar transparan</li><li>kata kode, jika ada: muncul di aplikasi hanya pada hari mulai</li></ul>
+    <p class="c-list-more"><a class="btn btn-ink" href="#contact">Diskusikan event Anda</a> <a class="c-link" href="/id/tournaments/">Daftar turnamen saat ini <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="sec col c-pair">
+  <div class="c-card">
+    <p class="c-eye">Tanpa perantara</p>
+    <h3>Mari bicara langsung</h3>
+    <p>Ceritakan tentang event Anda: format, tanggal, dan jumlah atlet.</p>
+    <p>Mode kompetisi sudah terbuka untuk semua di aplikasi, tanpa kode. Setiap video punya tanda FITMER di pojok, jadi juri tahu video itu direkam di Fitmer.</p>
+  </div>
+  <div class="c-card">
+    <p class="c-eye">Tentang kami</p>
+    <h3>Fitmer sejak 2020</h3>
+    <p>Timer interval untuk latihan. Kami membuat fitur rekam video atas permintaan pelatih dan atlet CrossFit.</p>
+    <div class="c-facts">
+      <div><b>2020</b><span>di toko aplikasi</span></div>
+      <div><b>7</b><span>mode</span></div>
+      <div><b>20</b><span>bahasa</span></div>
+      <div><b>2</b><span>orientasi</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec col c-faq" id="faq">
+  <h2 class="h2">Tanya jawab</h2>
+  <div class="c-qas">
+    <details open><summary>Apa bedanya Fitmer dengan WodProof?</summary><p>Tugasnya sama: merekam latihan dengan timer di video untuk juri. Fitmer juga menanamkan nama atlet, kata kode event, mode, dan ronde, ditambah cap di bawah berisi ID rekaman dan waktu rekaman dalam UTC. Waktunya diambil dari jaringan, bukan dari jam ponsel.</p></details>
+    <details><summary>Bagaimana cara merekam video bukti untuk kompetisi online?</summary><p>Aktifkan mode kompetisi di Fitmer, letakkan ponsel di samping agar seluruh tubuh dan alat masuk ke bingkai, ketuk REC, perkenalkan diri dan tunjukkan beban, lalu ketuk “Mulai timer”. Setelah hitung mundur, latihan dimulai dan video tersimpan di galeri ponsel.</p></details>
+    <details><summary>Bisakah waktu atau timer di video seperti ini dipalsukan?</summary><p>Timer berjalan di video dari 0:00 tanpa jeda atau reset, jadi potongan terlihat sebagai lompatan angka. Waktu rekaman di cap diambil dari server waktu, dan mengubah jam ponsel tidak memengaruhinya.</p></details>
+    <details><summary>Format WOD apa saja yang didukung?</summary><p>AMRAP, For Time, EMOM, Tabata, dan interval. Jam di video selalu menampilkan total waktu yang menghitung naik dari 0:00, sedangkan mode dan ronde tertulis di atas angka.</p></details>
+    <details><summary>Bisa dipakai di ponsel apa saja?</summary><p>iPhone dan Android, dalam posisi potret maupun lanskap. Fitmer sudah ada di App Store dan Google Play sejak 2020.</p></details>
+  </div>
+</section>
+
+<section class="sec col" id="contact">
+  <div class="c-cta">
+    <div>
+      <h2>Masukkan Fitmer ke aturan event Anda</h2>
+      <p>Berdampingan dengan WodProof dan WeTime, supaya atlet bisa memilih. Mode kompetisi sudah terbuka untuk semua di aplikasi, tanpa kode. Setiap video punya tanda FITMER di pojok, jadi juri tahu video itu direkam di Fitmer.</p>
+    </div>
+    <div class="c-btns">
+      <a class="btn btn-ink" href="https://ig.me/m/fitmer.app" rel="noopener">Kirim pesan di Instagram</a>
+      <a class="btn btn-line" href="mailto:vivchar.vitaliy+fitmer@gmail.com?subject=Fitmer%20for%20events">Kirim email</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="foot-in"><div class="foot-cols"><div class="foot-brand"><a class="wordmark" href="/id/" aria-label="Fitmer">FIT<span>MER</span></a><p>Timer interval untuk iPhone, Android, jam tangan, dan TV.</p></div><nav aria-label="Aplikasi"><b>Aplikasi</b><a href="/id/#features">Fitur</a><a href="/id/#modes">Mode timer</a><a href="/online/">Coba online</a><a href="https://chromewebstore.google.com/detail/fhnleojfcenkcmdkphnabdkgcialhnil" rel="noopener">Ekstensi Chrome</a></nav><nav aria-label="Latihan"><b>Latihan</b><a href="/id/#workouts">Latihan legendaris</a><a href="/calculator">Kalkulator kekuatan</a><a href="/code">Masukkan kode</a></nav><nav aria-label="Untuk bisnis"><b>Untuk bisnis</b><a href="/id/compete/">Event online</a><a href="mailto:vivchar.vitaliy+fitmer@gmail.com?subject=Fitmer%20for%20gyms">Gym dan pelatih</a></nav><nav aria-label="Bantuan"><b>Bantuan</b><a href="mailto:vivchar.vitaliy+fitmer@gmail.com">Hubungi kami</a><a href="/privacy.html">Privasi</a><a href="/terms.html">Ketentuan</a></nav></div><div class="foot-low"><span>© 2026 Fitmer</span><div><a href="https://www.instagram.com/fitmer.app/" rel="noopener">Instagram</a><a href="https://www.youtube.com/@fitmerapp" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@fitmerapp" rel="noopener">TikTok</a><a href="https://www.instagram.com/fitmerapp/" rel="noopener">Instagram <i>RU</i></a><a href="https://t.me/fitmer_app" rel="noopener">Telegram <i>RU</i></a></div></div></div></footer>
+</body>
+</html>

@@ -1,0 +1,430 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "sb7wulfiyu",
+      "code": "nyvp9H3C5_Q90BSPR72OlvGjPSu5",
+      "name": {
+        "en": "Fitmer Cup #1",
+        "ru": "Fitmer Cup #1"
+      },
+      "description": {
+        "en": "Online tournament: max burpees in 7 minutes. Film your attempt in competition mode and submit your score with the form on the tournament site. Prize: Fitmer Pro. You can read all the rules on the tournament site.",
+        "ru": "Онлайн-турнир: максимум бёрпи за 7 минут. Сними попытку в режиме соревнований и отправь результат через форму на сайте турнира. Приз — Fitmer Pro. Все правила можно прочитать на сайте турнира.",
+        "uk": "Онлайн-турнір: максимум бурпі за 7 хвилин. Зніми спробу в режимі змагань і надішли результат через форму на сайті турніру. Приз — Fitmer Pro. Усі правила — на сайті турніру.",
+        "de": "Online-Turnier: maximal viele Burpees in 7 Minuten. Film deinen Versuch im Wettkampfmodus und reiche dein Ergebnis über das Formular auf der Turnier-Website ein. Preis: Fitmer Pro. Alle Regeln findest du auf der Turnier-Website.",
+        "es": "Torneo online: máximo de burpees en 7 minutos. Graba tu intento en el modo competición y envía tu resultado con el formulario de la web del torneo. Premio: Fitmer Pro. Todas las reglas están en la web del torneo.",
+        "fr": "Tournoi en ligne : un maximum de burpees en 7 minutes. Filme ta tentative en mode compétition et envoie ton score avec le formulaire du site du tournoi. Lot : Fitmer Pro. Tout le règlement est sur le site du tournoi.",
+        "pt": "Torneio online: máximo de burpees em 7 minutos. Grave sua tentativa no modo competição e envie seu resultado pelo formulário no site do torneio. Prêmio: Fitmer Pro. Todas as regras estão no site do torneio.",
+        "it": "Torneo online: più burpee possibili in 7 minuti. Filma il tuo tentativo in modalità gara e invia il punteggio con il modulo sul sito del torneo. Premio: Fitmer Pro. Trovi tutto il regolamento sul sito del torneo.",
+        "nl": "Online toernooi: zoveel mogelijk burpees in 7 minuten. Film je poging in de wedstrijdmodus en stuur je score in via het formulier op de toernooisite. Prijs: Fitmer Pro. Alle regels lees je op de toernooisite.",
+        "da": "Onlineturnering: flest mulige burpees på 7 minutter. Film dit forsøg i konkurrencetilstand, og indsend din score med formularen på turneringens hjemmeside. Præmie: Fitmer Pro. Alle regler kan du læse på turneringens hjemmeside.",
+        "nb": "Nettturnering: flest mulig burpees på 7 minutter. Film forsøket ditt i konkurransemodus og send inn resultatet med skjemaet på turneringens nettside. Premie: Fitmer Pro. Alle reglene finner du på turneringens nettside.",
+        "cs": "Online turnaj: co nejvíc angličáků za 7 minut. Natoč svůj pokus v soutěžním režimu a pošli výsledek přes formulář na webu turnaje. Cena: Fitmer Pro. Všechna pravidla najdeš na webu turnaje.",
+        "hr": "Online turnir: što više burpeeja u 7 minuta. Snimi svoj pokušaj u natjecateljskom načinu i pošalji rezultat putem obrasca na stranici turnira. Nagrada: Fitmer Pro. Sva pravila pročitaj na stranici turnira.",
+        "hu": "Online verseny: minél több burpee 7 perc alatt. Vedd fel a próbálkozásodat versenymódban, és küldd be az eredményed a verseny oldalán lévő űrlapon. Díj: Fitmer Pro. Az összes szabályt a verseny oldalán olvashatod.",
+        "tr": "Online turnuva: 7 dakikada maksimum burpee. Denemeni yarışma modunda çek ve skorunu turnuva sitesindeki formla gönder. Ödül: Fitmer Pro. Tüm kurallar turnuva sitesinde.",
+        "id": "Turnamen online: burpee sebanyak mungkin dalam 7 menit. Rekam percobaanmu di mode kompetisi dan kirim skormu lewat formulir di situs turnamen. Hadiah: Fitmer Pro. Semua aturan ada di situs turnamen.",
+        "ja": "オンライン大会：7分間でバーピーを最大回数。大会モードで挑戦を撮影し、大会サイトのフォームから記録を送信してください。賞品：Fitmer Pro。ルールはすべて大会サイトで確認できます。",
+        "ko": "온라인 대회: 7분 동안 버피 최대 횟수. 대회 모드로 도전을 촬영하고 대회 사이트의 양식으로 기록을 제출하세요. 상품: Fitmer Pro. 모든 규칙은 대회 사이트에서 볼 수 있어요.",
+        "th": "การแข่งขันออนไลน์: เบอร์ปีให้ได้มากที่สุดใน 7 นาที ถ่ายคลิปในโหมดแข่งขันแล้วส่งผลงานผ่านฟอร์มบนเว็บไซต์การแข่งขัน รางวัล: Fitmer Pro อ่านกติกาทั้งหมดได้ที่เว็บไซต์การแข่งขัน",
+        "ar": "بطولة عبر الإنترنت: أكبر عدد من البيربي في 7 دقائق. صوّر محاولتك في وضع المنافسة وأرسل نتيجتك عبر النموذج في موقع البطولة. الجائزة: Fitmer Pro. يمكنك قراءة جميع القواعد في موقع البطولة."
+      },
+      "site": "https://fitmer.app/cup/",
+      "logo": "fitmer-cup-1.png",
+      "plate": "dark",
+      "from": "2026-12-22",
+      "to": "2026-12-29",
+      "nameRequired": true,
+      "tasks": [
+        {
+          "name": {
+            "en": "7 minutes of burpees",
+            "ru": "7 минут бёрпи",
+            "uk": "7 хвилин бурпі",
+            "de": "7 Minuten Burpees",
+            "es": "7 minutos de burpees",
+            "fr": "7 minutes de burpees",
+            "pt": "7 minutos de burpees",
+            "it": "7 minuti di burpee",
+            "nl": "7 minuten burpees",
+            "da": "7 minutters burpees",
+            "nb": "7 minutter med burpees",
+            "cs": "7 minut angličáků",
+            "hr": "7 minuta burpeeja",
+            "hu": "7 perc burpee",
+            "tr": "7 dakika burpee",
+            "id": "7 menit burpee",
+            "ja": "バーピー7分間",
+            "ko": "버피 7분",
+            "th": "เบอร์ปี 7 นาที",
+            "ar": "7 دقائق من البيربي"
+          },
+          "from": "2026-12-22",
+          "to": "2026-12-29",
+          "c": {
+            "type": "customInterval",
+            "preparation": 10,
+            "items": [
+              {
+                "type": "block",
+                "block": {
+                  "kind": "work",
+                  "duration": 420,
+                  "name": "Burpees"
+                }
+              }
+            ]
+          },
+          "statusLine": true,
+          "moves": [
+            {
+              "name": {
+                "en": "Burpees",
+                "ru": "Бёрпи",
+                "uk": "Бурпі",
+                "de": "Burpees",
+                "es": "Burpees",
+                "fr": "Burpees",
+                "pt": "Burpees",
+                "it": "Burpee",
+                "nl": "Burpees",
+                "da": "Burpees",
+                "nb": "Burpees",
+                "cs": "Angličáky",
+                "hr": "Burpeeji",
+                "hu": "Burpee",
+                "tr": "Burpee",
+                "id": "Burpee",
+                "ja": "バーピー",
+                "ko": "버피",
+                "th": "เบอร์ปี",
+                "ar": "بيربي"
+              },
+              "reps": {
+                "en": "max",
+                "ru": "макс.",
+                "uk": "макс.",
+                "de": "max.",
+                "es": "máx.",
+                "fr": "max",
+                "pt": "máx.",
+                "it": "max",
+                "nl": "max",
+                "da": "max",
+                "nb": "maks",
+                "cs": "max",
+                "hr": "maks.",
+                "hu": "max",
+                "tr": "maks.",
+                "id": "maks",
+                "ja": "最大",
+                "ko": "최대",
+                "th": "มากสุด",
+                "ar": "أقصى عدد"
+              }
+            }
+          ],
+          "notes": {
+            "en": "7:00, score is burpees. Chest touches the floor, then stand up tall and clap overhead; jumping is optional. One take, no cuts, whole body and timer in frame.",
+            "ru": "7:00, счёт — число бёрпи. Грудь касается пола, вверху выпрямиться и хлопнуть над головой, прыгать не обязательно. Один дубль без склеек, всё тело и таймер в кадре.",
+            "uk": "7:00, результат — кількість бурпі. Груди торкаються підлоги, потім випрямся на повний зріст і плесни над головою; стрибок не обов’язковий. Один дубль без склейок, у кадрі все тіло й таймер.",
+            "de": "7:00, gewertet werden Burpees. Brust berührt den Boden, dann ganz aufrichten und über dem Kopf klatschen; Springen ist optional. Eine Aufnahme ohne Schnitt, ganzer Körper und Timer im Bild.",
+            "es": "7:00, el resultado son los burpees. El pecho toca el suelo, luego ponte totalmente de pie y da una palmada por encima de la cabeza; el salto es opcional. Una sola toma sin cortes, con el cuerpo entero y el temporizador en el encuadre.",
+            "fr": "7:00, le score est le nombre de burpees. La poitrine touche le sol, puis redresse-toi complètement et tape dans tes mains au-dessus de la tête ; le saut est facultatif. Une seule prise sans coupe, corps entier et minuteur à l’image.",
+            "pt": "7:00, o resultado é o número de burpees. O peito toca o chão, depois fique totalmente de pé e bata palmas acima da cabeça; o salto é opcional. Uma única tomada sem cortes, com o corpo inteiro e o timer no quadro.",
+            "it": "7:00, il punteggio sono i burpee. Il petto tocca il pavimento, poi alzati completamente e batti le mani sopra la testa; il salto è facoltativo. Una sola ripresa senza tagli, corpo intero e timer nell’inquadratura.",
+            "nl": "7:00, je score is het aantal burpees. Borst raakt de vloer, dan helemaal rechtop en klappen boven je hoofd; springen hoeft niet. Eén take, niet knippen, heel je lichaam en de timer in beeld.",
+            "da": "7:00, scoren er antal burpees. Brystet rører gulvet, rejs dig så helt op og klap over hovedet; hop er valgfrit. Én optagelse uden klip, hele kroppen og timeren i billedet.",
+            "nb": "7:00, resultatet er antall burpees. Brystet berører gulvet, reis deg så helt opp og klapp over hodet; hopp er valgfritt. Ett opptak uten kutt, hele kroppen og timeren i bildet.",
+            "cs": "7:00, výsledek je počet angličáků. Hrudník se dotkne země, pak se úplně narovnej a tleskni nad hlavou; výskok není povinný. Jeden záběr bez střihů, celá postava i časovač v záběru.",
+            "hr": "7:00, rezultat je broj burpeeja. Prsa dodiruju pod, zatim se potpuno uspravi i pljesni iznad glave; skok nije obavezan. Jedna snimka bez rezova, cijelo tijelo i timer u kadru.",
+            "hu": "7:00, az eredmény a burpee-k száma. A mellkas a talajhoz ér, aztán egyenesedj ki teljesen, és tapsolj a fejed fölött; az ugrás nem kötelező. Egy felvétel vágás nélkül, a teljes test és az időzítő a képen.",
+            "tr": "7:00, skor burpee sayısı. Göğüs yere değer, sonra tam dik dur ve başının üstünde el çırp; zıplamak şart değil. Tek çekim, kesme yok, tüm vücut ve zamanlayıcı kadrede.",
+            "id": "7:00, skor adalah jumlah burpee. Dada menyentuh lantai, lalu berdiri tegak dan tepuk tangan di atas kepala; lompat tidak wajib. Satu rekaman, tanpa potongan, seluruh tubuh dan timer di frame.",
+            "ja": "7:00、記録はバーピーの回数。胸を床につけてから、まっすぐ立ち上がり頭上で手をたたきます。ジャンプは任意です。1テイク・カットなしで、全身とタイマーを画面に入れてください。",
+            "ko": "7:00, 기록은 버피 횟수예요. 가슴이 바닥에 닿은 뒤 똑바로 일어서서 머리 위로 박수를 치세요. 점프는 선택이에요. 한 테이크, 컷 없이, 전신과 타이머가 화면에 보여야 해요.",
+            "th": "7:00 ผลงานคือจำนวนเบอร์ปี หน้าอกแตะพื้น แล้วยืนตัวตรงและตบมือเหนือศีรษะ ไม่ต้องกระโดดก็ได้ ถ่ายเทคเดียว ไม่ตัด เห็นทั้งตัวและตัวจับเวลาในเฟรม",
+            "ar": "7:00، والنتيجة هي عدد مرات البيربي. يلمس الصدر الأرض، ثم قف منتصبًا وصفّق فوق رأسك؛ القفز اختياري. لقطة واحدة دون قص، والجسم كله والمؤقت في الإطار."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cup-2-9rvdma",
+      "code": "iwpTe0NC3wbfoV9LorLml8AUH1Lm",
+      "name": {
+        "en": "Fitmer Cup #2",
+        "ru": "Fitmer Cup #2"
+      },
+      "description": {
+        "en": "Online tournament: Tabata squats, 8 rounds of 20 seconds of work and 10 seconds of rest. Film your attempt in competition mode and submit your score with the form on the tournament site. Prize: Fitmer Pro. You can read all the rules on the tournament site.",
+        "ru": "Онлайн-турнир: табата-приседания, 8 раундов по 20 секунд работы и 10 секунд отдыха. Сними попытку в режиме соревнований и отправь результат через форму на сайте турнира. Приз — Fitmer Pro. Все правила можно прочитать на сайте турнира.",
+        "uk": "Онлайн-турнір: табата-присідання, 8 раундів по 20 секунд роботи й 10 секунд відпочинку. Зніми спробу в режимі змагань і надішли результат через форму на сайті турніру. Приз — Fitmer Pro. Усі правила — на сайті турніру.",
+        "de": "Online-Turnier: Tabata-Kniebeugen, 8 Runden mit 20 Sekunden Arbeit und 10 Sekunden Pause. Film deinen Versuch im Wettkampfmodus und reiche dein Ergebnis über das Formular auf der Turnier-Website ein. Preis: Fitmer Pro. Alle Regeln findest du auf der Turnier-Website.",
+        "es": "Torneo online: sentadillas Tabata, 8 rondas de 20 segundos de trabajo y 10 segundos de descanso. Graba tu intento en el modo competición y envía tu resultado con el formulario de la web del torneo. Premio: Fitmer Pro. Todas las reglas están en la web del torneo.",
+        "fr": "Tournoi en ligne : squats Tabata, 8 rounds de 20 secondes d’effort et 10 secondes de repos. Filme ta tentative en mode compétition et envoie ton score avec le formulaire du site du tournoi. Lot : Fitmer Pro. Tout le règlement est sur le site du tournoi.",
+        "pt": "Torneio online: agachamentos Tabata, 8 rounds de 20 segundos de trabalho e 10 segundos de descanso. Grave sua tentativa no modo competição e envie seu resultado pelo formulário no site do torneio. Prêmio: Fitmer Pro. Todas as regras estão no site do torneio.",
+        "it": "Torneo online: squat Tabata, 8 round da 20 secondi di lavoro e 10 secondi di recupero. Filma il tuo tentativo in modalità gara e invia il punteggio con il modulo sul sito del torneo. Premio: Fitmer Pro. Trovi tutto il regolamento sul sito del torneo.",
+        "nl": "Online toernooi: Tabata-squats, 8 rondes van 20 seconden werk en 10 seconden rust. Film je poging in de wedstrijdmodus en stuur je score in via het formulier op de toernooisite. Prijs: Fitmer Pro. Alle regels lees je op de toernooisite.",
+        "da": "Onlineturnering: Tabata-squats, 8 runder med 20 sekunders arbejde og 10 sekunders pause. Film dit forsøg i konkurrencetilstand, og indsend din score med formularen på turneringens hjemmeside. Præmie: Fitmer Pro. Alle regler kan du læse på turneringens hjemmeside.",
+        "nb": "Nettturnering: Tabata-knebøy, 8 runder med 20 sekunder arbeid og 10 sekunder pause. Film forsøket ditt i konkurransemodus og send inn resultatet med skjemaet på turneringens nettside. Premie: Fitmer Pro. Alle reglene finner du på turneringens nettside.",
+        "cs": "Online turnaj: tabata dřepy, 8 kol po 20 sekundách práce a 10 sekundách odpočinku. Natoč svůj pokus v soutěžním režimu a pošli výsledek přes formulář na webu turnaje. Cena: Fitmer Pro. Všechna pravidla najdeš na webu turnaje.",
+        "hr": "Online turnir: tabata čučnjevi, 8 rundi po 20 sekundi rada i 10 sekundi odmora. Snimi svoj pokušaj u natjecateljskom načinu i pošalji rezultat putem obrasca na stranici turnira. Nagrada: Fitmer Pro. Sva pravila pročitaj na stranici turnira.",
+        "hu": "Online verseny: tabata guggolás, 8 kör, 20 másodperc munka és 10 másodperc pihenő. Vedd fel a próbálkozásodat versenymódban, és küldd be az eredményed a verseny oldalán lévő űrlapon. Díj: Fitmer Pro. Az összes szabályt a verseny oldalán olvashatod.",
+        "tr": "Online turnuva: Tabata squat, 20 saniye çalışma ve 10 saniye dinlenmeyle 8 tur. Denemeni yarışma modunda çek ve skorunu turnuva sitesindeki formla gönder. Ödül: Fitmer Pro. Tüm kurallar turnuva sitesinde.",
+        "id": "Turnamen online: squat Tabata, 8 ronde dengan 20 detik kerja dan 10 detik istirahat. Rekam percobaanmu di mode kompetisi dan kirim skormu lewat formulir di situs turnamen. Hadiah: Fitmer Pro. Semua aturan ada di situs turnamen.",
+        "ja": "オンライン大会：タバタ・スクワット、運動20秒と休憩10秒を8ラウンド。大会モードで挑戦を撮影し、大会サイトのフォームから記録を送信してください。賞品：Fitmer Pro。ルールはすべて大会サイトで確認できます。",
+        "ko": "온라인 대회: 타바타 스쿼트, 운동 20초와 휴식 10초로 8라운드. 대회 모드로 도전을 촬영하고 대회 사이트의 양식으로 기록을 제출하세요. 상품: Fitmer Pro. 모든 규칙은 대회 사이트에서 볼 수 있어요.",
+        "th": "การแข่งขันออนไลน์: สควอททาบาตะ 8 รอบ ออกแรง 20 วินาที พัก 10 วินาที ถ่ายคลิปในโหมดแข่งขันแล้วส่งผลงานผ่านฟอร์มบนเว็บไซต์การแข่งขัน รางวัล: Fitmer Pro อ่านกติกาทั้งหมดได้ที่เว็บไซต์การแข่งขัน",
+        "ar": "بطولة عبر الإنترنت: سكوات تاباتا، 8 جولات من 20 ثانية تمرين و10 ثوانٍ راحة. صوّر محاولتك في وضع المنافسة وأرسل نتيجتك عبر النموذج في موقع البطولة. الجائزة: Fitmer Pro. يمكنك قراءة جميع القواعد في موقع البطولة."
+      },
+      "site": "https://fitmer.app/cup-2/",
+      "logo": "fitmer-cup-2.png",
+      "plate": "dark",
+      "from": "2027-01-20",
+      "to": "2027-01-26",
+      "nameRequired": true,
+      "tasks": [
+        {
+          "name": {
+            "en": "Tabata squats",
+            "ru": "Табата-приседания",
+            "uk": "Табата-присідання",
+            "de": "Tabata-Kniebeugen",
+            "es": "Sentadillas Tabata",
+            "fr": "Squats Tabata",
+            "pt": "Agachamentos Tabata",
+            "it": "Squat Tabata",
+            "nl": "Tabata-squats",
+            "da": "Tabata-squats",
+            "nb": "Tabata-knebøy",
+            "cs": "Tabata dřepy",
+            "hr": "Tabata čučnjevi",
+            "hu": "Tabata guggolás",
+            "tr": "Tabata squat",
+            "id": "Squat Tabata",
+            "ja": "タバタ・スクワット",
+            "ko": "타바타 스쿼트",
+            "th": "สควอททาบาตะ",
+            "ar": "سكوات تاباتا"
+          },
+          "from": "2027-01-20",
+          "to": "2027-01-26",
+          "c": {
+            "type": "interval",
+            "work": 20,
+            "rest": 10,
+            "rounds": 8,
+            "cycles": 1,
+            "restBetweenCycles": 0,
+            "preparation": 10
+          },
+          "statusLine": true,
+          "moves": [
+            {
+              "name": {
+                "en": "Air squats",
+                "ru": "Приседания",
+                "uk": "Присідання",
+                "de": "Kniebeugen",
+                "es": "Sentadillas",
+                "fr": "Squats",
+                "pt": "Agachamentos",
+                "it": "Air squat",
+                "nl": "Air squats",
+                "da": "Air squats",
+                "nb": "Knebøy",
+                "cs": "Dřepy",
+                "hr": "Čučnjevi",
+                "hu": "Guggolás",
+                "tr": "Squat",
+                "id": "Squat",
+                "ja": "エアスクワット",
+                "ko": "에어 스쿼트",
+                "th": "สควอท",
+                "ar": "سكوات بوزن الجسم"
+              },
+              "reps": {
+                "en": "max",
+                "ru": "макс.",
+                "uk": "макс.",
+                "de": "max.",
+                "es": "máx.",
+                "fr": "max",
+                "pt": "máx.",
+                "it": "max",
+                "nl": "max",
+                "da": "max",
+                "nb": "maks",
+                "cs": "max",
+                "hr": "maks.",
+                "hu": "max",
+                "tr": "maks.",
+                "id": "maks",
+                "ja": "最大",
+                "ko": "최대",
+                "th": "มากสุด",
+                "ar": "أقصى عدد"
+              }
+            }
+          ],
+          "notes": {
+            "en": "8 rounds: 20 s of squats, 10 s of rest; score is all squats added up. Hips below the knees at the bottom, stand up fully at the top. Squats during the rest don't count. One take, no cuts, whole body and timer in frame.",
+            "ru": "8 раундов: 20 с приседаний, 10 с отдыха; счёт — сумма всех приседаний. Внизу таз ниже колен, вверху выпрямиться полностью. Приседания во время отдыха не считаются. Один дубль без склеек, всё тело и таймер в кадре.",
+            "uk": "8 раундів: 20 с присідань, 10 с відпочинку; результат — сума всіх присідань. Унизу таз нижче колін, угорі випрямся повністю. Присідання під час відпочинку не рахуються. Один дубль без склейок, у кадрі все тіло й таймер.",
+            "de": "8 Runden: 20 s Kniebeugen, 10 s Pause; gewertet wird die Summe aller Kniebeugen. Unten Hüfte tiefer als die Knie, oben ganz aufrichten. Kniebeugen in der Pause zählen nicht. Eine Aufnahme ohne Schnitt, ganzer Körper und Timer im Bild.",
+            "es": "8 rondas: 20 s de sentadillas, 10 s de descanso; el resultado es la suma de todas las sentadillas. Abajo, la cadera por debajo de las rodillas; arriba, totalmente de pie. Las del descanso no cuentan. Una sola toma sin cortes, con el cuerpo entero y el temporizador en el encuadre.",
+            "fr": "8 rounds : 20 s de squats, 10 s de repos ; le score est le total des squats. En bas, hanches plus bas que les genoux ; en haut, redresse-toi complètement. Les squats pendant le repos ne comptent pas. Une seule prise sans coupe, corps entier et minuteur à l’image.",
+            "pt": "8 rounds: 20 s de agachamentos, 10 s de descanso; o resultado é a soma de todos os agachamentos. Embaixo, quadril abaixo dos joelhos; em cima, totalmente de pé. Os feitos no descanso não contam. Uma única tomada sem cortes, com o corpo inteiro e o timer no quadro.",
+            "it": "8 round: 20 s di squat, 10 s di recupero; il punteggio è la somma di tutti gli squat. In basso anche sotto le ginocchia, in alto alzati completamente. Gli squat durante il recupero non valgono. Una sola ripresa senza tagli, corpo intero e timer nell’inquadratura.",
+            "nl": "8 rondes: 20 s squats, 10 s rust; je score is het totaal van alle squats. Onderaan heupen lager dan je knieën, bovenaan helemaal rechtop. Squats tijdens de rust tellen niet. Eén take, niet knippen, heel je lichaam en de timer in beeld.",
+            "da": "8 runder: 20 s squats, 10 s pause; scoren er summen af alle squats. I bunden er hoften lavere end knæene, i toppen rejser du dig helt op. Squats i pausen tæller ikke. Én optagelse uden klip, hele kroppen og timeren i billedet.",
+            "nb": "8 runder: 20 s knebøy, 10 s pause; resultatet er summen av alle knebøy. Nederst er hoften lavere enn knærne, øverst reiser du deg helt opp. Knebøy i pausen teller ikke. Ett opptak uten kutt, hele kroppen og timeren i bildet.",
+            "cs": "8 kol: 20 s dřepů, 10 s odpočinku; výsledek je součet všech dřepů. Dole boky níž než kolena, nahoře se úplně narovnej. Dřepy během odpočinku se nepočítají. Jeden záběr bez střihů, celá postava i časovač v záběru.",
+            "hr": "8 rundi: 20 s čučnjeva, 10 s odmora; rezultat je zbroj svih čučnjeva. Dolje kukovi ispod koljena, gore se potpuno uspravi. Čučnjevi tijekom odmora ne računaju se. Jedna snimka bez rezova, cijelo tijelo i timer u kadru.",
+            "hu": "8 kör: 20 mp guggolás, 10 mp pihenő; az eredmény az összes guggolás összege. Lent a csípő a térd alatt, fent egyenesedj ki teljesen. A pihenő alatti guggolás nem számít. Egy felvétel vágás nélkül, a teljes test és az időzítő a képen.",
+            "tr": "8 tur: 20 sn squat, 10 sn dinlenme; skor tüm squatların toplamı. Aşağıda kalça dizlerin altında, yukarıda tam dik dur. Dinlenme sırasındaki squatlar sayılmaz. Tek çekim, kesme yok, tüm vücut ve zamanlayıcı kadrede.",
+            "id": "8 ronde: 20 dtk squat, 10 dtk istirahat; skor adalah jumlah semua squat. Di bawah, pinggul lebih rendah dari lutut; di atas, berdiri tegak. Squat saat istirahat tidak dihitung. Satu rekaman, tanpa potongan, seluruh tubuh dan timer di frame.",
+            "ja": "8ラウンド：スクワット20秒、休憩10秒。記録は全スクワットの合計です。下では股関節をひざより低く、上では完全に立ち上がります。休憩中のスクワットはカウントされません。1テイク・カットなしで、全身とタイマーを画面に入れてください。",
+            "ko": "8라운드: 스쿼트 20초, 휴식 10초. 기록은 모든 스쿼트의 합계예요. 아래에서는 엉덩이가 무릎보다 낮게, 위에서는 완전히 일어서세요. 휴식 중 스쿼트는 인정되지 않아요. 한 테이크, 컷 없이, 전신과 타이머가 화면에 보여야 해요.",
+            "th": "8 รอบ: สควอท 20 วินาที พัก 10 วินาที ผลงานคือผลรวมสควอททั้งหมด ด้านล่างสะโพกต่ำกว่าเข่า ด้านบนยืนให้สุด สควอทระหว่างพักไม่นับ ถ่ายเทคเดียว ไม่ตัด เห็นทั้งตัวและตัวจับเวลาในเฟรม",
+            "ar": "8 جولات: 20 ثانية سكوات و10 ثوانٍ راحة؛ والنتيجة هي مجموع مرات السكوات. في الأسفل الورك دون مستوى الركبتين، وفي الأعلى قف منتصبًا تمامًا. السكوات أثناء الراحة لا يُحتسب. لقطة واحدة دون قص، والجسم كله والمؤقت في الإطار."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cup-3-jdq7uv",
+      "name": {
+        "en": "Fitmer Cup #3",
+        "ru": "Fitmer Cup #3"
+      },
+      "description": {
+        "en": "Online tournament in February. The workout will be announced closer to the start.",
+        "ru": "Онлайн-турнир в феврале. Задание объявим ближе к старту.",
+        "uk": "Онлайн-турнір у лютому. Завдання оголосимо ближче до старту.",
+        "de": "Online-Turnier im Februar. Das Workout geben wir kurz vor dem Start bekannt.",
+        "es": "Torneo online en febrero. Anunciaremos el entrenamiento cerca del inicio.",
+        "fr": "Tournoi en ligne en février. La séance sera annoncée peu avant le départ.",
+        "pt": "Torneio online em fevereiro. O treino será anunciado perto do início.",
+        "it": "Torneo online a febbraio. Annunceremo l’allenamento più vicino all’inizio.",
+        "nl": "Online toernooi in februari. De workout maken we dichter bij de start bekend.",
+        "da": "Onlineturnering i februar. Workouten offentliggøres tættere på starten.",
+        "nb": "Nettturnering i februar. Økta blir kunngjort nærmere starten.",
+        "cs": "Online turnaj v únoru. Trénink oznámíme blíž ke startu.",
+        "hr": "Online turnir u veljači. Trening objavljujemo bliže početku.",
+        "hu": "Online verseny februárban. Az edzést a rajthoz közelebb jelentjük be.",
+        "tr": "Şubat ayında online turnuva. Antrenman başlangıca yakın açıklanacak.",
+        "id": "Turnamen online pada bulan Februari. Latihan akan diumumkan menjelang dimulai.",
+        "ja": "2月開催のオンライン大会。ワークアウトは開始が近づいたら発表します。",
+        "ko": "2월에 열리는 온라인 대회예요. 운동은 시작이 가까워지면 공개할게요.",
+        "th": "การแข่งขันออนไลน์ในเดือนกุมภาพันธ์ จะประกาศเวิร์กเอาต์เมื่อใกล้วันเริ่ม",
+        "ar": "بطولة عبر الإنترنت في فبراير. سنعلن التمرين قرب موعد البدء."
+      },
+      "site": "https://fitmer.app/tournaments/",
+      "from": "2027-02-17",
+      "to": "2027-02-23",
+      "tasks": [
+        {
+          "name": {
+            "en": "Workout to be announced",
+            "ru": "Задание объявим позже",
+            "uk": "Завдання оголосимо пізніше",
+            "de": "Workout wird noch bekannt gegeben",
+            "es": "Entrenamiento por anunciar",
+            "fr": "Séance annoncée bientôt",
+            "pt": "Treino a ser anunciado",
+            "it": "Allenamento in arrivo",
+            "nl": "Workout wordt nog bekendgemaakt",
+            "da": "Workout offentliggøres senere",
+            "nb": "Økta kunngjøres senere",
+            "cs": "Trénink oznámíme později",
+            "hr": "Trening ćemo objaviti kasnije",
+            "hu": "Az edzést később jelentjük be",
+            "tr": "Antrenman yakında açıklanacak",
+            "id": "Latihan akan diumumkan",
+            "ja": "ワークアウトは後日発表",
+            "ko": "운동은 곧 공개돼요",
+            "th": "จะประกาศเวิร์กเอาต์เร็ว ๆ นี้",
+            "ar": "سنعلن التمرين لاحقًا"
+          },
+          "from": "2027-02-17",
+          "to": "2027-02-23",
+          "c": {
+            "type": "amrap",
+            "capSeconds": 420,
+            "preparation": 10
+          },
+          "statusLine": true
+        }
+      ]
+    },
+    {
+      "id": "cup-4-0ou0bl",
+      "name": {
+        "en": "Fitmer Cup #4",
+        "ru": "Fitmer Cup #4"
+      },
+      "description": {
+        "en": "Online tournament in March. The workout will be announced closer to the start.",
+        "ru": "Онлайн-турнир в марте. Задание объявим ближе к старту.",
+        "uk": "Онлайн-турнір у березні. Завдання оголосимо ближче до старту.",
+        "de": "Online-Turnier im März. Das Workout geben wir kurz vor dem Start bekannt.",
+        "es": "Torneo online en marzo. Anunciaremos el entrenamiento cerca del inicio.",
+        "fr": "Tournoi en ligne en mars. La séance sera annoncée peu avant le départ.",
+        "pt": "Torneio online em março. O treino será anunciado perto do início.",
+        "it": "Torneo online a marzo. Annunceremo l’allenamento più vicino all’inizio.",
+        "nl": "Online toernooi in maart. De workout maken we dichter bij de start bekend.",
+        "da": "Onlineturnering i marts. Workouten offentliggøres tættere på starten.",
+        "nb": "Nettturnering i mars. Økta blir kunngjort nærmere starten.",
+        "cs": "Online turnaj v březnu. Trénink oznámíme blíž ke startu.",
+        "hr": "Online turnir u ožujku. Trening objavljujemo bliže početku.",
+        "hu": "Online verseny márciusban. Az edzést a rajthoz közelebb jelentjük be.",
+        "tr": "Mart ayında online turnuva. Antrenman başlangıca yakın açıklanacak.",
+        "id": "Turnamen online pada bulan Maret. Latihan akan diumumkan menjelang dimulai.",
+        "ja": "3月開催のオンライン大会。ワークアウトは開始が近づいたら発表します。",
+        "ko": "3월에 열리는 온라인 대회예요. 운동은 시작이 가까워지면 공개할게요.",
+        "th": "การแข่งขันออนไลน์ในเดือนมีนาคม จะประกาศเวิร์กเอาต์เมื่อใกล้วันเริ่ม",
+        "ar": "بطولة عبر الإنترنت في مارس. سنعلن التمرين قرب موعد البدء."
+      },
+      "site": "https://fitmer.app/tournaments/",
+      "from": "2027-03-17",
+      "to": "2027-03-23",
+      "tasks": [
+        {
+          "name": {
+            "en": "Workout to be announced",
+            "ru": "Задание объявим позже",
+            "uk": "Завдання оголосимо пізніше",
+            "de": "Workout wird noch bekannt gegeben",
+            "es": "Entrenamiento por anunciar",
+            "fr": "Séance annoncée bientôt",
+            "pt": "Treino a ser anunciado",
+            "it": "Allenamento in arrivo",
+            "nl": "Workout wordt nog bekendgemaakt",
+            "da": "Workout offentliggøres senere",
+            "nb": "Økta kunngjøres senere",
+            "cs": "Trénink oznámíme později",
+            "hr": "Trening ćemo objaviti kasnije",
+            "hu": "Az edzést később jelentjük be",
+            "tr": "Antrenman yakında açıklanacak",
+            "id": "Latihan akan diumumkan",
+            "ja": "ワークアウトは後日発表",
+            "ko": "운동은 곧 공개돼요",
+            "th": "จะประกาศเวิร์กเอาต์เร็ว ๆ นี้",
+            "ar": "سنعلن التمرين لاحقًا"
+          },
+          "from": "2027-03-17",
+          "to": "2027-03-23",
+          "c": {
+            "type": "amrap",
+            "capSeconds": 420,
+            "preparation": 10
+          },
+          "statusLine": true
+        }
+      ]
+    }
+  ]
+}

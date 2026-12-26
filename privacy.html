@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>/* fitmer.web.app → fitmer.app, tools/web-site/redirect.js */
+(function () {
+  var l = location;
+  if ((l.hostname !== 'fitmer.web.app' && l.hostname !== 'fitmer.tom.ru') || /^\/(online|\.well-known)(\/|$)/.test(l.pathname)) return;
+  var late = false, ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(function () { late = true; if (ctl) ctl.abort(); }, 1500);
+  fetch('https://fitmer.app/landing/ok.txt', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) {
+      if (!late && t.trim() === 'ok') l.replace('https://fitmer.app' + l.pathname + l.search + l.hash);
+    })
+    .catch(function () {});
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>FITMER — Privacy Policy</title>
+  <style>
+    /* FITMER DS tokens (tokens/colors.css, dark) */
+    :root {
+      --bg: #1F242B;        /* ink800 */
+      --card: #272D36;      /* surfaceCard / ink700 */
+      --text: #EEF1F4;      /* textDefault */
+      --muted: #9AA5B3;     /* textMuted */
+      --faint: #6C7785;     /* textFaint */
+      --strong: #FFFFFF;    /* textStrong */
+      --accent: #4BDE7F;    /* brandGreen */
+      --line: rgba(255,255,255,0.12); /* borderDefault */
+    }
+    /* UI-шрифт бренда (Archivo, вариативный) */
+    @font-face {
+      font-family: 'Archivo';
+      src: url('fonts/Archivo-Variable.ttf') format('truetype');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 22px 80px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+    h1 {
+      color: var(--strong);
+      font-size: 30px;
+      font-weight: 800;
+      margin: 8px 0 4px;
+    }
+    .updated { color: var(--faint); font-size: 14px; margin-bottom: 36px; }
+    h2 {
+      color: var(--strong);
+      font-size: 18px;
+      font-weight: 800;
+      margin: 32px 0 8px;
+    }
+    p { color: var(--muted); margin: 0 0 12px; }
+    a { color: var(--accent); }
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--faint);
+      font-size: 13px;
+    }
+    footer a { color: var(--muted); }
+  </style>
+  <link rel="stylesheet" href="/landing/site.css">
+  <link rel="stylesheet" href="/landing/service.css">
+  <script src="/landing/service.js" defer></script>
+</head>
+<body>
+<!-- Шапка сайта (site/landing/site.css, подписи — site/landing/service.js). -->
+<header class="top"><div class="top-in"><a class="wordmark" data-sh="" href="/" aria-label="Fitmer">FIT<span>MER</span></a><nav class="nav" aria-label="Main"><a data-sh="" data-s="app">App</a><a data-sh="#workouts" data-s="workouts">Workouts</a><a data-sh="compete" data-s="events">For events</a></nav><div class="top-end"><a class="pill" href="/online/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span data-s="online">Try online</span></a><details class="menu" id="menu"><summary aria-label="Menu"><svg class="i-open" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2H17M1 7H17M1 12H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-close" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><div class="menu-panel"><nav aria-label="Main"><a data-sh="" data-s="app">App</a><a data-sh="#workouts" data-s="workouts">Workouts</a><a data-sh="compete" data-s="events">For events</a><a href="/online/" data-s="online">Try online</a></nav></div></details></div></div></header>
+  <main>
+    <div class="brand">FITMER</div>
+    <h1>Privacy Policy</h1>
+    <div class="updated">Last updated December 2026</div>
+
+    <h2>The short version</h2>
+    <p>FITMER is an interval workout timer. There are no accounts (purchases are tied to an anonymous
+      identifier), no ads and no third-party tracking, and your data is never
+      sold. Optional Fitmer Pro purchases in the mobile app are handled by the
+      app store and RevenueCat. The app does collect
+      anonymous usage statistics and crash reports so we know what to fix — you
+      can switch that off in Settings.</p>
+
+    <h2>What we store</h2>
+    <p>Your preferences (sounds, vibration, prep countdown, display options and
+      similar settings) are saved locally on your device. Completed workouts go
+      into a history kept on the device as well, and so does the body profile
+      used for calorie estimates if you connect a health app. None of it is
+      uploaded to us. Backups, described below, go only to a file you keep or
+      to your own iCloud or Google Drive.</p>
+
+    <h2>Anonymous statistics</h2>
+    <p>To see which features are used and where the app fails, the mobile app
+      collects anonymous events (a workout started or finished, a setting
+      changed) and crash reports through Google Firebase. They carry no name,
+      email, location or advertising identifier, and they are not used to follow
+      you across apps. Turn it off any time in Settings — Anonymous usage
+      stats.</p>
+    <p>If you type the name of your gym in Appearance and send it, that text goes
+      into the same anonymous statistics as you wrote it, so we can see which
+      gyms to make themes for. This is optional.</p>
+    <p>Separately, the mobile app downloads its settings (such as limits and
+      whether purchases are available) from Google Firebase. That request
+      carries only an anonymous identifier of the installation and does not
+      depend on the statistics switch.</p>
+    <p>The website (fitmer.app) and the web version of the timer count visits with
+      Google Analytics, so we can see how many people come, from which country and
+      device, and which buttons they press. In the European Economic Area, the UK and
+      Switzerland its cookies are set only after you press Allow in the banner; you can
+      change your mind by clearing the site's data in your browser. Ad cookies are
+      never used. The website also counts page views and clicks with GoatCounter,
+      which uses no cookies and stores no personal data.</p>
+
+    <h2>Notifications about tournaments and news</h2>
+    <p>When you allow notifications in the mobile app, for example for a workout
+      reminder, notifications about tournaments and news turn on too. You can turn
+      each off in Settings. While either is on, the app gets a push token from
+      Google Firebase Cloud Messaging (on iPhone, through Apple as well) and subscribes it to topics for your app language. Along with the
+      token Google receives technical details such as the app version and, on
+      iPhone, the device model, system version, language and time zone. Google
+      keeps this subscription; we do not keep a list of devices. Turn both
+      off in Settings and the app unsubscribes and deletes the token.</p>
+
+    <h2>Purchases</h2>
+    <p>Fitmer Pro is an optional subscription or one-time purchase in the iPhone
+      and Android apps. Payment is handled by the App Store or Google Play; we
+      never see your card or payment details. To confirm what you have bought
+      and to restore it, the app uses RevenueCat, a purchase-management service.
+      RevenueCat receives:</p>
+    <ul>
+      <li>your purchase history and an anonymous app user ID it generates for the
+        installation;</li>
+      <li>the anonymous Firebase identifier of the installation, only if you
+        allow anonymous statistics, so purchase events can be matched with them;</li>
+      <li>on iPhone, the Apple Search Ads attribution token (no tracking
+        permission is requested);</li>
+      <li>app usage counters: the number of saved workouts and of workouts done,
+        and the date of first launch;</li>
+      <li>your language and store country, and the app version;</li>
+      <li>which features were unlocked with a code and which screen opened the
+        purchase page.</li>
+    </ul>
+    <p>It receives no name, email, contacts or location.</p>
+    <p>The web version has no purchases.</p>
+
+    <h2>Apple Health and Health Connect</h2>
+    <p>If you connect Apple Health (iPhone) or Health Connect (Android), FITMER
+      saves your finished workouts there with an estimate of active calories. To
+      estimate calories it reads your height and weight, and on iPhone also your
+      date of birth and sex. You can enter anything that is missing; height or
+      weight you enter or change in the app is saved to Apple Health or Health
+      Connect as well.</p>
+    <p>With the Apple Watch app, FITMER also reads your heart rate and active
+      energy during a workout to show them on the watch and in your results,
+      and saves the workout to Apple Health.</p>
+    <p>This data stays on your device and in your health app. It is never sent
+      to us or anyone else, never used for advertising and never included in the
+      anonymous statistics — they only record that a health app was connected or
+      a workout was saved or removed, without any values.</p>
+    <p>You can turn syncing off in FITMER settings and revoke access in the
+      Health app or in Health Connect settings. Workouts already saved stay
+      there until you delete them.</p>
+
+    <h2>Camera, microphone and AI tracking</h2>
+    <p>If you film a workout, the app uses the camera and the microphone. The video
+      is made on your phone and saved to your photo library. We never receive it:
+      only you decide whether to share it.</p>
+    <p>Some versions of the app have AI tracking: it finds your joints in the
+      camera picture to show them on the screen or to help us improve this
+      feature. The picture is analysed on your phone; frames and joint positions
+      are not saved or sent anywhere. The anonymous statistics only get the
+      results: how well the analysis ran and how many reps and sets it counted.</p>
+    <p>On Android the analysis uses Google MediaPipe. It does not send the picture
+      to Google, but it does send technical metrics, such as the app, phone
+      model, system version, language, country, mobile operator, network type,
+      speed and errors. They are sent only when AI tracking runs, and the
+      “Anonymous usage stats” switch does not turn them off. With that switch off,
+      AI tracking runs only if you turn it on yourself in the camera menu.</p>
+
+    <h2>Heart rate sensors</h2>
+    <p>If you connect a Bluetooth heart rate sensor, the app reads your heart rate
+      during a workout, shows it and keeps it in the history on your device. If a
+      health app is connected, your heart rate may be saved there too. We never
+      receive it: the anonymous statistics only record the sensor model and
+      whether it connected. On Android 11 and older the system asks for location
+      access to search for sensors; the app does not determine your location.</p>
+
+    <h2>Backups</h2>
+    <p>You can save your workouts and settings to a backup file and restore them
+      later, for example on a new phone. The file is created on your device and
+      goes only where you send or save it; we never receive a copy. Purchases
+      are not stored in the file: they are restored through the App Store or
+      Google Play.</p>
+    <p>If you turn on cloud backup, the app keeps a copy of the same backup in
+      your own cloud storage:</p>
+    <ul>
+      <li>on iPhone, in your private iCloud storage (CloudKit). Only your Apple
+        ID can read it; Apple handles it under its own privacy policy;</li>
+      <li>on Android, in your Google Drive, in a hidden app folder that only
+        FITMER can access. It does not appear among your Drive files, and the
+        app cannot see or open any of your other files.</li>
+    </ul>
+    <p>To connect Google Drive you sign in with your Google account. FITMER asks
+      only for access to its own app folder in Drive
+      (<code>drive.appdata</code>) and the basic sign-in details Google provides
+      (your name, email address and profile picture). The app uses them only on
+      your device: to save, list and restore your FITMER backups and to show
+      which account is connected. This data is never sent to us or to anyone
+      else, never used for advertising and never included in the anonymous
+      statistics.</p>
+    <p>FITMER’s use and transfer to any other app of information received from
+      Google APIs will adhere to the
+      <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+      including the Limited Use requirements.</p>
+    <p>You can turn cloud backup off in FITMER settings at any time. To delete
+      the backups, on Android open Google Drive — Settings — Manage apps —
+      FITMER — Delete hidden app data, and remove FITMER’s access in your
+      <a href="https://myaccount.google.com/permissions">Google account settings</a>;
+      on iPhone open Settings — your name — iCloud — Manage Storage — FITMER.</p>
+
+    <h2>Telegram bot</h2>
+    <p>Our Telegram bot (@FitmerBot) sends workout programs, takes videos for joint
+      reels and passes your messages to our team. It works separately from the app and
+      stores:</p>
+    <ul>
+      <li>your Telegram ID, name and username, and the language of the bot;</li>
+      <li>which programs you took, when, and which of our posts or links brought
+        you;</li>
+      <li>if you offer a video or an idea: your Instagram handle, the videos with
+        their captions, your ideas and your permission to use the videos;</li>
+      <li>the messages you send to our team, which stay in our Telegram chat.</li>
+    </ul>
+    <p>We use this to send you what you asked for, to reply, to make reels from the
+      videos you allowed us to use, to message you about FITMER in the bot and to see
+      which programs are popular. The records are kept on our server, with a backup copy
+      in Google Firebase. The video files themselves are stored by Telegram. We do not
+      sell this data or use it for advertising by others.</p>
+    <p>To remove your videos and ideas from the bot, open Collab — My submissions —
+      Delete submissions; they are removed from the backup copy too. Reels already
+      posted stay up. To have everything else deleted, or a reel taken down, write to us
+      at the address below. If you do not want messages from the bot, block it in
+      Telegram.</p>
+
+    <h2>What we do NOT collect</h2>
+    <p>In the app we do not collect your name, email, contacts or location, we do not use
+      advertising identifiers and we do not track you across other apps and
+      websites. The app contains no advertising. The only in-app purchase is the optional Fitmer
+      Pro described above.</p>
+
+    <h2>Permissions</h2>
+    <p>On mobile the app may request to keep the screen awake and to vibrate
+      during a workout, and plays audio cues. If you choose to connect Apple
+      Health or Health Connect, the system also asks for permission to read and
+      write the health data described above. These permissions are used only
+      for the timer and your workouts and involve no data sharing with us.</p>
+
+    <h2>On the web</h2>
+    <p>The web version is served as a static site. Your settings are kept in your
+      browser’s local storage on your device; nothing about your sessions is sent
+      to or stored on a server by us.</p>
+
+    <h2>Children</h2>
+    <p>FITMER is suitable for general audiences and does not knowingly collect
+      personal information from children.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy? Write to
+      <a href="mailto:vivchar.vitaliy+fitmer@gmail.com">vivchar.vitaliy+fitmer@gmail.com</a>.</p>
+
+    <footer>
+      <a href="https://fitmer.app">fitmer.app</a> ·
+      <a href="terms.html">Terms of Service</a>
+    </footer>
+  </main>
+<footer class="foot-mini"><div><span>© 2026 Fitmer</span><nav><a href="/privacy.html" data-s="privacy">Privacy</a><a href="/terms.html" data-s="terms">Terms</a><a href="mailto:vivchar.vitaliy+fitmer@gmail.com" data-s="contact">Contact us</a></nav></div></footer>
+</body>
+</html>

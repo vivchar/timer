@@ -1,0 +1,248 @@
+/* Лендинг fitmer.app в светлом стиле. Общие токены, шапка и подвал — site.css.
+   Макет — канвас «Fitmer: дизайн», страница «Сайт: светлый» (SiteHome, SiteHomeMobile). */
+
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 20px; }
+.sec-head .h2 { max-width: 680px; }
+.sec-head .side { font-size: 17px; line-height: 27px; color: var(--ink-2); max-width: 380px; }
+.sec-head .stack { display: flex; flex-direction: column; gap: 12px; max-width: 640px; }
+
+/* ---------- hero ---------- */
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(48px, 6vw, 80px); }
+.hero-copy { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 26px; }
+.kicker { display: flex; align-items: baseline; gap: 10px; font-size: 15px; font-weight: 500; color: var(--ink-2); }
+.hero h1 { font-size: clamp(42px, 6vw, 80px); line-height: .98; letter-spacing: -0.035em; }
+.hero .lead { max-width: 500px; }
+.hero .qr { display: flex; align-items: center; gap: 12px; margin-inline-start: 10px; padding-inline-start: 20px; border-inline-start: 1px solid var(--line); }
+.hero .qr img { width: 54px; height: 54px; flex: none; padding: 4px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; }
+.hero .qr span { font-size: 13px; line-height: 18px; color: var(--ink-2); max-width: 116px; }
+
+/* Веер из трёх телефонов прямо на бумаге: настройка, ран, результат. Снимки — настоящие
+   экраны приложения (test/tool/theme_shots.dart, THEME_SHOTS_LANG). */
+.fan-box { flex: 1 1 520px; min-width: 0; position: relative; height: 640px; }
+.fan { position: absolute; left: 50%; top: 0; width: 660px; height: 700px; margin-left: -330px; transform: scale(.9); transform-origin: 50% 0; }
+.phone { position: absolute; width: 300px; height: 628px; padding: 10px; border-radius: 52px; background: #0B0C0E; box-shadow: 0 30px 60px -20px rgba(18, 20, 23, .35), inset 0 0 0 1.5px #2A2F36; }
+.phone img { width: 280px; height: 608px; object-fit: cover; object-position: 50% 0; border-radius: 42px; background: #1F242B; }
+.phone i { position: absolute; left: 50%; top: 21px; width: 86px; height: 25px; margin-left: -43px; border-radius: 20px; background: #000; }
+.p-left { left: 0; top: 64px; transform: rotate(-8deg); transform-origin: 50% 100%; }
+.p-right { left: 360px; top: 64px; transform: rotate(8deg); transform-origin: 50% 100%; }
+.p-mid { left: 180px; top: 0; }
+[dir="rtl"] .fan { direction: ltr; }
+
+/* Живой веер (landing.js, fan()): телефоны по кругу меняются местами вместо навигации —
+   ран → результат → настройка. Слоты повторяют p-left/p-mid/p-right, поэтому первый кадр
+   совпадает со статикой. Экраны — кадры приложения (tools/web-site/fan_shots.sh), поверх
+   слой .fan-scr: второй кадр для плавной смены, палец, у результата прокрутка со штампом.
+   Координаты — пиксели экрана 280×608. */
+.fan.live .phone { left: 180px; top: 0; transform-origin: 50% 100%; transition: transform 1s cubic-bezier(.7, 0, .3, 1); }
+.fan.live .s-mid { transform: none; z-index: 3; }
+.fan.live .s-left { transform: translate(-180px, 64px) rotate(-8deg); z-index: 2; }
+.fan.live .s-right { transform: translate(180px, 64px) rotate(8deg); z-index: 1; }
+/* Четвёртый телефон (камера соревнований) ждёт за центральным; в статике его нет. */
+.p-back { display: none; }
+.fan.live .s-back { display: block; transform: translate(0, -12px) scale(.8); z-index: 0; }
+.fan:not(.live) .fan-scr { display: none; }
+.fan.live .phone i { z-index: 2; }
+.fan-scr { position: absolute; left: 10px; top: 10px; width: 280px; height: 608px; border-radius: 42px; overflow: hidden; pointer-events: none; }
+.fan-scr > * { position: absolute; left: 0; top: 0; }
+/* Сбросить общее .phone img (фон и скругление снимка) у слоёв. */
+.fan-scr img { background: none; border-radius: 0; }
+.fan-scr .fx { width: 280px; height: 608px; object-fit: cover; object-position: 50% 0; opacity: 0; }
+.fan-scr .anim, .fan-scr .anim img { position: absolute; left: 0; top: 0; width: 280px; height: 608px; }
+.fan-scr .anim { will-change: transform; }
+/* Почти прозрачные, а не скрытые: так браузер держит кадры готовыми к показу. */
+.fan-scr .anim img { object-fit: cover; object-position: 50% 0; opacity: .001; }
+.fan-scr .anim img.on { opacity: 1; }
+.fan-scr .ring { width: 280px; height: 608px; will-change: transform; }
+.fan-scr .ring circle { fill: none; }
+.fan-scr .ring .track { stroke: rgba(255, 255, 255, .1); }
+.fan-scr .ring .arc { stroke-linecap: round; }
+.fan-scr .ring.work .arc { stroke: #4BDE7F; }
+.fan-scr .ring.rest .arc { stroke: #34C3FF; }
+.fan-scr .res { width: 280px; height: 608px; background: #1F242B; display: none; }
+.fan-scr .res.on { display: block; }
+.fan-scr .res.out { opacity: 0; transition: opacity .28s ease; }
+.fan-scr .res-scroll { position: absolute; left: -0.47px; top: 0; width: 280.95px; will-change: transform; }
+.fan-scr .res-scroll img { display: block; width: 280.95px; height: auto; }
+.fan-scr .res-scroll .stamp { position: absolute; left: 107.4px; top: 123.9px; width: 122.5px; height: 122.5px; }
+.fan-scr .stamp.hide { opacity: 0; }
+/* Как FitmerStamp в приложении: падает с 1.8 за 0,52 с и пружинит. */
+.fan-scr .stamp.slam { animation: fan-slam .9s linear both; }
+@keyframes fan-slam {
+  0% { opacity: 0; transform: scale(1.8) rotate(10deg); animation-timing-function: cubic-bezier(.42, 0, 1, 1); }
+  40% { opacity: 1; transform: scale(1) rotate(0); animation-timing-function: ease-out; }
+  52% { transform: scale(.94); }
+  68% { transform: scale(1.03); }
+  84% { transform: scale(.99); }
+  100% { opacity: 1; transform: none; }
+}
+.fan-scr .res-bar { position: absolute; left: -0.47px; top: 504.3px; width: 280.95px; height: auto; }
+.fan-scr .res.setup { background: none; }
+.fan-scr .finger { left: 0; top: 0; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: rgba(255, 255, 255, .42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .7), 0 4px 14px rgba(0, 0, 0, .25); opacity: 0; }
+.fan-scr .finger.on { animation: fan-down .16s ease-out both; }
+.fan-scr .finger.up { animation: fan-up .35s ease-out both; }
+@keyframes fan-down { from { opacity: 0; scale: 1.5; } to { opacity: 1; scale: 1; } }
+@keyframes fan-up { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 1.4; } }
+
+/* ---------- полоса платформ ---------- */
+.platforms { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.platforms ul { list-style: none; margin: 0 auto; padding-top: 22px; padding-bottom: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; font: 600 clamp(14px, 1.3vw, 17px)/1.3 var(--head); color: var(--ink-2); }
+.platforms li { display: flex; align-items: center; gap: 10px; }
+
+/* ---------- режимы ---------- */
+.modes { display: flex; flex-direction: column; gap: 36px; }
+.legend { display: flex; gap: 18px; font-size: 14px; color: var(--ink-2); }
+.legend span { display: flex; align-items: center; gap: 8px; }
+.legend i { width: 14px; height: 8px; border-radius: 3px; }
+.mode-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.mode { display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: var(--white); }
+.mode .bars { display: flex; align-items: flex-end; gap: 3px; height: 44px; }
+.mode .bars i { border-radius: 4px; }
+.mode h3 { margin-top: 6px; font-size: 24px; letter-spacing: -0.01em; }
+.mode p { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.mode.try { justify-content: space-between; gap: 24px; border: 0; background: var(--chip); color: var(--ink); text-decoration: none; }
+.mode.try:hover { background: #E9E9E3; color: var(--ink); }
+.mode.try .n { font: 700 56px/1 var(--num); color: var(--bar); }
+.mode.try b { font: 800 22px/28px var(--head); }
+
+/* ---------- фичи ---------- */
+.feats { display: flex; flex-direction: column; gap: 40px; }
+.feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.feat { display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 24px; background: var(--white); border: 1px solid var(--line); }
+.feat h3 { font-size: 22px; line-height: 1.2; }
+.feat p { font-size: 15px; line-height: 24px; color: var(--ink-2); }
+.art { height: 132px; display: flex; }
+.art-voice { flex-direction: column; justify-content: center; gap: 16px; }
+.wave { display: flex; align-items: center; gap: 4px; height: 48px; }
+.wave i { flex: 1; border-radius: 2px; }
+.says { display: flex; flex-wrap: wrap; gap: 8px; font: 800 14px/1 var(--head); color: var(--green-ink); }
+.says span { padding: 7px 12px; border-radius: 999px; background: var(--new-bg); }
+.art-music { flex-direction: column; justify-content: center; gap: 10px; }
+.art-music .cap { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--ink-3); text-transform: uppercase; }
+.art-music text { font: 800 10px var(--head); fill: var(--green-ink); text-transform: uppercase; }
+.art-lock { align-items: center; }
+.la { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 20px; background: var(--dark); color: #FFFFFF; }
+.la-h { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.la-h b { color: var(--brand); }
+.la-h span { color: var(--dark-mute); }
+.la-t { display: flex; align-items: baseline; gap: 6px; }
+.la-t b { font: 700 28px/1.1 var(--num); }
+.la-t span { font-size: 13px; color: var(--dark-mute); }
+.la-bar { height: 4px; border-radius: 2px; background: #3A4048; }
+.la-bar i { display: block; width: 28%; height: 4px; border-radius: 2px; background: var(--brand); }
+.art-hr { align-items: center; gap: 18px; }
+.bpm { font: 700 64px/1 var(--num); color: var(--ink); }
+.zone { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink-3); }
+.z-l { display: flex; align-items: center; gap: 6px; color: var(--heart); font-weight: 600; }
+.z-bars { display: flex; gap: 3px; }
+.z-bars i { width: 22px; height: 8px; border-radius: 2px; background: var(--line); }
+.z-bars i.on { background: var(--heart); }
+.art-dev { align-items: center; gap: 22px; }
+.watch { width: 92px; height: 112px; border-radius: 30px; background: var(--dark); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.watch small { font-size: 10px; font-weight: 800; letter-spacing: .12em; color: var(--brand); }
+.watch b { font: 700 32px/1 var(--num); color: var(--brand); }
+.watch span { font-size: 12px; color: #FF7A6B; }
+.tv { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tv .scr { width: 150px; height: 86px; border-radius: 8px; background: var(--dark); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.tv small { font-size: 9px; font-weight: 800; letter-spacing: .14em; color: var(--rest); }
+.tv b { font: 700 36px/1 var(--num); color: var(--rest); }
+.tv .stand { width: 40px; height: 4px; border-radius: 2px; background: var(--dark); }
+.art-week { align-items: flex-end; gap: 6px; height: 132px; padding-top: 40px; }
+.art-week > span { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
+.art-week i { width: 100%; border-radius: 6px; }
+.art-week small { font-size: 11px; color: var(--ink-3); }
+.extras { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.extras li { font-size: 15px; font-weight: 500; padding: 10px 16px; border-radius: 999px; background: var(--chip); }
+.extras li:last-child { padding: 0; background: none; }
+.extras a { display: inline-block; font-size: 15px; font-weight: 600; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-2); text-decoration: none; }
+.extras a:hover { border-color: var(--ink); }
+
+/* ---------- единственный тёмный блок: запись с таймером ---------- */
+.proof { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px; padding: clamp(28px, 5vw, 64px); border-radius: 32px; background: var(--dark); color: #FFFFFF; overflow: hidden; }
+.proof-copy { flex: 1 1 400px; max-width: 540px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+.chip-dark { align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: rgba(75, 222, 127, .14); color: var(--brand); }
+.proof h2 { font-size: clamp(34px, 4.4vw, 58px); line-height: 1; letter-spacing: -0.035em; }
+.proof p { font-size: 17px; line-height: 27px; color: var(--dark-soft); }
+.checks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 500; }
+.checks li { display: flex; gap: 12px; align-items: flex-start; }
+.checks svg { flex: none; margin-top: 2px; }
+.proof .btn { align-self: flex-start; }
+.proof-frame { flex: 0 1 380px; display: flex; justify-content: center; padding: 16px 0; }
+.proof-frame img { width: 340px; height: auto; aspect-ratio: 340 / 604; object-fit: cover; border-radius: 22px; transform: rotate(-4deg); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6); }
+
+/* ---------- легендарные комплексы ---------- */
+.wods { display: flex; flex-wrap: wrap; gap: 24px 56px; }
+.wods-head { flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px; }
+.wods-head .big { font: 700 clamp(140px, 18vw, 240px)/.82 var(--num); letter-spacing: -0.02em; }
+.wods-head h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.08; letter-spacing: -0.02em; }
+.wods-head p { font-size: 16px; line-height: 25px; color: var(--ink-2); }
+.wod-list { flex: 2 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; }
+.wod-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 20px 0; border-top: 1px solid var(--line); }
+.wod-list .ab { width: 52px; height: 52px; flex: none; border-radius: 50%; color: var(--on-brand); display: flex; align-items: center; justify-content: center; font: 800 18px var(--head); }
+.wod-list .nm { flex: 1 1 160px; display: flex; flex-direction: column; gap: 2px; }
+.wod-list .nm b { font: 800 22px var(--head); }
+.wod-list .nm span { font-size: 14px; color: var(--ink-3); }
+.wod-list .mv { flex: 2 1 240px; font-size: 16px; line-height: 24px; color: var(--ink-2); }
+
+/* ---------- шортсы ---------- */
+.shorts-sec { display: flex; flex-direction: column; gap: 32px; }
+.shorts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.shorts a { display: flex; flex-direction: column; gap: 12px; color: var(--ink); text-decoration: none; }
+.shorts a:hover .tt { text-decoration: underline; }
+.shorts img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; background: var(--line); }
+.shorts .tt { font-size: 15px; line-height: 22px; font-weight: 500; }
+
+/* ---------- кому ---------- */
+.aud { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.aud-card { display: flex; flex-direction: column; gap: 14px; padding: clamp(28px, 4vw, 44px); border-radius: 28px; background: var(--white); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.aud-card:hover { border-color: var(--line-2); color: var(--ink); box-shadow: 0 12px 32px -16px rgba(18, 20, 23, .18); }
+.aud-card .k { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--ink-3); }
+.aud-card .h { font: 800 clamp(26px, 2.6vw, 34px)/1.1 var(--head); letter-spacing: -0.02em; }
+.aud-card .p { font-size: 16px; line-height: 26px; color: var(--ink-2); }
+.aud-card .l { font-size: 16px; font-weight: 600; color: var(--green-ink); padding-top: 8px; }
+
+/* ---------- финал ---------- */
+.final { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; padding-top: clamp(88px, 11vw, 144px); }
+.final h2 { font-size: clamp(40px, 6vw, 84px); line-height: .98; letter-spacing: -0.04em; max-width: 900px; }
+.final p { font-size: 17px; line-height: 27px; color: var(--ink-2); }
+.final .stores { justify-content: center; padding-top: 8px; }
+.final + .foot { margin-top: clamp(88px, 11vw, 144px); }
+
+/* ---------- планшет и телефон ---------- */
+@media (max-width: 1100px) {
+  .feat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .mode-grid { grid-template-columns: repeat(2, 1fr); }
+  .aud { grid-template-columns: 1fr; }
+  .hero .qr { display: none; }
+}
+@media (max-width: 640px) {
+  .hero { gap: 8px; }
+  .fan-box { flex-basis: 100%; height: 370px; }
+  .fan { transform: scale(.5); }
+  .mode-grid { gap: 10px; }
+  .mode { padding: 16px; gap: 10px; border-radius: 18px; }
+  .mode h3 { font-size: 19px; }
+  .mode p { font-size: 13px; }
+  .mode.try .n { font-size: 44px; }
+  .mode.try b { font-size: 18px; line-height: 24px; }
+  .feat-grid { grid-template-columns: 1fr; }
+  .feat { padding: 22px; }
+  .proof { border-radius: 24px; }
+  .proof-frame img { width: 280px; }
+  .shorts { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(-1 * var(--pad)); padding-right: var(--pad); scrollbar-width: none; }
+  .shorts::-webkit-scrollbar { display: none; }
+  .shorts li { scroll-snap-align: start; }
+  .stores .badge img { height: 48px; }
+}
+.kicker .dot { transform: translateY(-2px); }
+
+/* Каналы под лентой: свои первыми, чужой язык — с пометкой (build_landing.py, CHANNELS). */
+.socials { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.socials a { display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--white); color: var(--ink); text-decoration: none; }
+.socials a:hover { border-color: var(--line-2); color: var(--ink); }
+.socials svg { width: 22px; height: 22px; flex: none; }
+.socials span { display: flex; flex-direction: column; line-height: 1.2; }
+.socials b { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.socials i, .foot-low i { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .06em; padding: 2px 5px; border-radius: 5px; background: var(--chip); color: var(--ink-3); }
+.socials small { font-size: 13px; color: var(--ink-3); }

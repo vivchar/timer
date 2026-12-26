@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <script>/* fitmer.web.app → fitmer.app, tools/web-site/redirect.js */
+(function () {
+  var l = location;
+  if ((l.hostname !== 'fitmer.web.app' && l.hostname !== 'fitmer.tom.ru') || /^\/(online|\.well-known)(\/|$)/.test(l.pathname)) return;
+  var late = false, ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(function () { late = true; if (ctl) ctl.abort(); }, 1500);
+  fetch('https://fitmer.app/landing/ok.txt', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) {
+      if (!late && t.trim() === 'ok') l.replace('https://fitmer.app' + l.pathname + l.search + l.hash);
+    })
+    .catch(function () {});
+})();
+</script>
+  <script>window.FITMER_GA={"id": "G-P822WN6RB4", "text": "Nous utilisons des cookies pour des statistiques anonymes du site (Google Analytics).", "yes": "Autoriser", "no": "Refuser", "privacy": "Confidentialité"};</script>
+  <script src="/landing/ga.js?v=89066dfc6a" async></script>
+  <!-- Шаблон лендинга. Собирается tools/web-site/build_landing.py в build/web/index.html
+       и build/web/<lang>/index.html; строки — tools/web-site/i18n/<lang>.json. Спека —
+       docs/specs/landing.md, макет — канвас «Fitmer: дизайн», страница «Сайт: светлый». -->
+  <script>
+    // Установленная раньше веб-версия (PWA) открывает корень: отправляем её в приложение.
+    try { if (matchMedia('(display-mode: standalone)').matches) location.replace('/online/'); } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fitmer — minuteur Tabata et intervalles qui compte à voix haute</title>
+  <meta name="description" content="Minuteur d&#x27;intervalles pour Tabata, EMOM, AMRAP, For Time et intervalles sur mesure. Une voix compte les rounds, ta musique continue. iPhone, Android, montres.">
+  <link rel="canonical" href="https://fitmer.app/fr/">
+  <link rel="alternate" hreflang="en" href="https://fitmer.app/">
+  <link rel="alternate" hreflang="ru" href="https://fitmer.app/ru/">
+  <link rel="alternate" hreflang="uk" href="https://fitmer.app/uk/">
+  <link rel="alternate" hreflang="de" href="https://fitmer.app/de/">
+  <link rel="alternate" hreflang="es" href="https://fitmer.app/es/">
+  <link rel="alternate" hreflang="fr" href="https://fitmer.app/fr/">
+  <link rel="alternate" hreflang="pt" href="https://fitmer.app/pt/">
+  <link rel="alternate" hreflang="it" href="https://fitmer.app/it/">
+  <link rel="alternate" hreflang="nl" href="https://fitmer.app/nl/">
+  <link rel="alternate" hreflang="da" href="https://fitmer.app/da/">
+  <link rel="alternate" hreflang="nb" href="https://fitmer.app/nb/">
+  <link rel="alternate" hreflang="cs" href="https://fitmer.app/cs/">
+  <link rel="alternate" hreflang="hr" href="https://fitmer.app/hr/">
+  <link rel="alternate" hreflang="hu" href="https://fitmer.app/hu/">
+  <link rel="alternate" hreflang="tr" href="https://fitmer.app/tr/">
+  <link rel="alternate" hreflang="id" href="https://fitmer.app/id/">
+  <link rel="alternate" hreflang="ja" href="https://fitmer.app/ja/">
+  <link rel="alternate" hreflang="ko" href="https://fitmer.app/ko/">
+  <link rel="alternate" hreflang="th" href="https://fitmer.app/th/">
+  <link rel="alternate" hreflang="ar" href="https://fitmer.app/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://fitmer.app/">
+  <meta name="theme-color" content="#FBFBF9">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-itunes-app" content="app-id=1509055701">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:url" content="https://fitmer.app/fr/">
+  <meta property="og:title" content="Fitmer — minuteur Tabata et intervalles qui compte à voix haute">
+  <meta property="og:description" content="Minuteur d&#x27;intervalles pour Tabata, EMOM, AMRAP, For Time et intervalles sur mesure. Une voix compte les rounds, ta musique continue. iPhone, Android, montres.">
+  <meta property="og:image" content="https://fitmer.app/og/landing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fitmer.app/og/landing.png">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preload" href="/landing/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/landing/site.css?v=a21a06d943">
+  <link rel="stylesheet" href="/landing/landing.css?v=75f13dfc3f">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Fitmer",
+    "alternateName": "Fitmer: HIIT Interval Timer",
+    "applicationCategory": "HealthApplication",
+    "applicationSubCategory": "Interval Timer",
+    "operatingSystem": "iOS, Android, watchOS, Wear OS, Android TV",
+    "inLanguage": "fr",
+    "url": "https://fitmer.app/fr/",
+    "description": "Minuteur d&#x27;intervalles pour Tabata, EMOM, AMRAP, For Time et intervalles sur mesure. Une voix compte les rounds, ta musique continue. iPhone, Android, montres.",
+    "image": "https://fitmer.app/og/landing.png",
+    "installUrl": ["https://apps.apple.com/app/id1509055701", "https://play.google.com/store/apps/details?id=com.vivchar.fitmer"],
+    "sameAs": ["https://apps.apple.com/app/id1509055701", "https://play.google.com/store/apps/details?id=com.vivchar.fitmer", "https://www.youtube.com/@fitmerapp", "https://www.tiktok.com/@fitmerapp", "https://www.instagram.com/fitmer.app/", "https://www.instagram.com/fitmerapp/"]
+  }
+  </script>
+  <script>window.FITMER_T = {"mbar_android": "Télécharger sur Google Play"}; window.FITMER_LANGS = {"cur": "fr", "pages": {"en": {"u": "/", "t": "English version →"}, "ru": {"u": "/ru/", "t": "Есть русская версия →"}, "uk": {"u": "/uk/", "t": "Читати українською →"}, "de": {"u": "/de/", "t": "Auf Deutsch lesen →"}, "es": {"u": "/es/", "t": "Versión en español →"}, "fr": {"u": "/fr/", "t": "Lire en français →"}, "pt": {"u": "/pt/", "t": "Versão em português →"}, "it": {"u": "/it/", "t": "Leggi in italiano →"}, "nl": {"u": "/nl/", "t": "Lees in het Nederlands →"}, "da": {"u": "/da/", "t": "Læs på dansk →"}, "nb": {"u": "/nb/", "t": "Les på norsk →"}, "cs": {"u": "/cs/", "t": "Číst česky →"}, "hr": {"u": "/hr/", "t": "Čitaj na hrvatskom →"}, "hu": {"u": "/hu/", "t": "Olvasd magyarul →"}, "tr": {"u": "/tr/", "t": "Türkçe oku →"}, "id": {"u": "/id/", "t": "Baca dalam bahasa Indonesia →"}, "ja": {"u": "/ja/", "t": "日本語版はこちら →"}, "ko": {"u": "/ko/", "t": "한국어로 보기 →"}, "th": {"u": "/th/", "t": "อ่านเป็นภาษาไทย →"}, "ar": {"u": "/ar/", "t": "اقرأ بالعربية →"}}};</script>
+  <script src="/landing/lang.js?v=b0239fada1" defer></script>
+  <script src="/landing/landing.js?v=a575c10b7d" defer></script>
+</head>
+<body data-lang="fr" data-ch="site-fr">
+<header class="top"><div class="top-in"><a class="wordmark" href="/fr/" aria-label="Fitmer">FIT<span>MER</span></a><nav class="nav" aria-label="Principal"><a href="/fr/" aria-current="page">Appli</a><a href="/fr/#workouts">Séances</a><a href="/fr/tournaments/">Tournois</a><a href="/fr/compete/">Pour les compétitions</a></nav><div class="top-end"><details class="lang" id="lang"><summary aria-label="Langue: Français"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="ll">Français</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li><a href="/" hreflang="en" lang="en">English</a></li><li><a href="/ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt/" hreflang="pt" lang="pt">Português</a></li><li><a href="/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/da/" hreflang="da" lang="da">Dansk</a></li><li><a href="/nb/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/cs/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/hr/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hu/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/th/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li></ul></details><a class="pill" href="/online/" data-gc="online-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Essayer en ligne</a><details class="menu" id="menu"><summary aria-label="Menu"><svg class="i-open" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2H17M1 7H17M1 12H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-close" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><div class="menu-panel"><nav aria-label="Principal"><a href="/fr/" aria-current="page">Appli</a><a href="/fr/#workouts">Séances</a><a href="/fr/tournaments/">Tournois</a><a href="/fr/compete/">Pour les compétitions</a><a href="/online/">Essayer en ligne</a></nav><div class="menu-langs"><b>Langue</b><ul><li><a href="/" hreflang="en" lang="en">English</a></li><li><a href="/ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt/" hreflang="pt" lang="pt">Português</a></li><li><a href="/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/da/" hreflang="da" lang="da">Dansk</a></li><li><a href="/nb/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/cs/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/hr/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hu/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/th/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li></ul></div></div></details></div></div></header>
+
+<main>
+<section class="hero col">
+  <div class="hero-copy">
+    <p class="kicker"><span class="dot"></span>Minuteur d&#x27;intervalles pour iPhone et Android</p>
+    <h1>Le minuteur de séance qui compte <span class="mark-hl">à voix haute.</span></h1>
+    <p class="lead">Tabata, EMOM, AMRAP, For Time et tes propres intervalles. Une voix annonce chaque phase, tes yeux restent sur la barre, pas sur l&#x27;écran.</p>
+    <div class="stores">
+      <a class="badge" href="https://apps.apple.com/app/apple-store/id1509055701?pt=121440697&amp;mt=8&amp;ct=site-fr" data-gc="store-ios"><img src="/landing/badges/app-store-en.svg" alt="Télécharger Fitmer dans l&#x27;App Store" width="156" height="52"></a>
+      <a class="badge" href="https://play.google.com/store/apps/details?id=com.vivchar.fitmer&amp;referrer=utm_source%3Dsite-fr%26utm_medium%3Dweb%26utm_campaign%3Dlanding" data-gc="store-android"><img src="/landing/badges/google-play-en.png" alt="Télécharger Fitmer sur Google Play" width="175" height="52"></a>
+      <div class="qr"><img src="/landing/qr-site-fr.svg" width="54" height="54" alt="QR code : ouvre Fitmer dans l&#x27;App Store ou Google Play sur ton téléphone"><span>Sur ordinateur ? Scanne avec ton téléphone.</span></div>
+    </div>
+  </div>
+  <div class="fan-box" aria-hidden="true">
+    <div class="fan" data-fan="/landing/app/en/fan/">
+      <div class="phone p-left"><img src="/landing/app/en/setup.webp" width="280" height="606" alt=""><i></i></div>
+      <div class="phone p-right"><img src="/landing/app/en/results.webp" width="280" height="606" alt=""><i></i></div>
+      <div class="phone p-back"><img src="/landing/app/en/fan/comp-ready.webp" width="280" height="606" alt="" loading="lazy"><i></i></div>
+      <div class="phone p-mid"><img src="/landing/app/en/run.webp" width="280" height="606" alt=""><i></i></div>
+    </div>
+  </div>
+  <p class="sr">Écrans Fitmer : réglage du Tabata, le minuteur en cours avec 0:16 d&#x27;effort restant et les résultats de la séance.</p>
+</section>
+
+<section class="platforms" aria-label="Plateformes">
+  <ul class="col">
+    <li><span class="dot"></span>iPhone et Android</li>
+    <li><span class="dot"></span>Apple Watch et Wear OS</li>
+    <li><span class="dot"></span>Android TV</li>
+    <li><span class="dot"></span>Apple Santé et Health Connect</li>
+    <li><span class="dot"></span>20 langues</li>
+  </ul>
+</section>
+
+<section class="sec col modes" id="modes">
+  <div class="sec-head">
+    <h2 class="h2">Sept façons de chronométrer une séance</h2>
+    <p class="legend"><span><i style="background:var(--bar)"></i>Effort</span><span><i style="background:var(--rest)"></i>Repos</span><span><i style="background:var(--ready)"></i>Prépare-toi</span></p>
+  </div>
+  <div class="mode-grid">
+    <div class="mode"><div class="bars" aria-hidden="true"><i style="flex:1;height:50%;background:var(--ready)"></i><i style="flex:2;height:100%;background:var(--bar)"></i><i style="flex:1;height:55%;background:var(--rest)"></i><i style="flex:2;height:100%;background:var(--bar)"></i><i style="flex:1;height:55%;background:var(--rest)"></i><i style="flex:2;height:100%;background:var(--bar)"></i><i style="flex:1;height:55%;background:var(--rest)"></i><i style="flex:2;height:100%;background:var(--bar)"></i><i style="flex:1;height:55%;background:var(--rest)"></i><i style="flex:2;height:100%;background:var(--bar)"></i><i style="flex:1;height:55%;background:var(--rest)"></i><i style="flex:2;height:100%;background:var(--bar)"></i><i style="flex:1;height:55%;background:var(--rest)"></i><i style="flex:2;height:100%;background:var(--bar)"></i><i style="flex:1;height:55%;background:var(--rest)"></i><i style="flex:2;height:100%;background:var(--bar)"></i><i style="flex:1;height:55%;background:var(--rest)"></i></div><h3>Tabata</h3><p>20 secondes d&#x27;effort, 10 de repos, 8 rounds. Ou tes propres chiffres.</p></div><div class="mode"><div class="bars" aria-hidden="true"><i style="flex:3;height:100%;background:var(--bar)"></i><i style="flex:2;height:55%;background:var(--rest)"></i><i style="flex:3;height:100%;background:var(--bar)"></i><i style="flex:2;height:55%;background:var(--rest)"></i><i style="flex:3;height:100%;background:var(--bar)"></i><i style="flex:2;height:55%;background:var(--rest)"></i><i style="flex:3;height:100%;background:var(--bar)"></i><i style="flex:2;height:55%;background:var(--rest)"></i><i style="flex:3;height:100%;background:var(--bar)"></i><i style="flex:2;height:55%;background:var(--rest)"></i><i style="flex:3;height:100%;background:var(--bar)"></i><i style="flex:2;height:55%;background:var(--rest)"></i></div><h3>EMOM</h3><p>Une nouvelle série chaque minute, pile au début de la minute.</p></div><div class="mode"><div class="bars" aria-hidden="true"><i style="flex:1;height:100%;background:var(--bar)"></i><i style="flex:1;height:100%;background:var(--bar)"></i><i style="flex:1;height:100%;background:var(--bar)"></i><i style="flex:1;height:100%;background:var(--bar)"></i><i style="flex:1;height:100%;background:var(--bar)"></i><i style="flex:1;height:100%;background:var(--bar)"></i><i style="flex:1;height:100%;background:var(--bar)"></i><i style="flex:1;height:100%;background:var(--bar)"></i><i style="flex:1;height:100%;background:var(--bar)"></i></div><h3>AMRAP</h3><p>Le plus de rounds possible. Touche l&#x27;écran pour les compter.</p></div><div class="mode"><div class="bars" aria-hidden="true"><i style="flex:7;height:100%;background:var(--bar)"></i><i style="flex:3;height:30%;background:var(--line)"></i></div><h3>AFAP</h3><p>For Time : le plus vite possible. Le chrono tourne jusqu&#x27;à ta limite, arrête-le à l&#x27;arrivée.</p></div><div class="mode"><div class="bars" aria-hidden="true"><i style="flex:4;height:100%;background:var(--bar)"></i><i style="flex:1;height:55%;background:var(--rest)"></i><i style="flex:2;height:80%;background:var(--bar)"></i><i style="flex:1;height:55%;background:var(--rest)"></i><i style="flex:3;height:100%;background:var(--bar)"></i><i style="flex:2;height:55%;background:var(--rest)"></i><i style="flex:2;height:80%;background:var(--bar)"></i></div><h3>Intervals</h3><p>Des blocs d&#x27;effort et de repos dans l&#x27;ordre que tu veux, répétés en cycles.</p></div><div class="mode"><div class="bars" aria-hidden="true"><i style="flex:5;height:100%;background:var(--bar)"></i><i style="flex:2;height:55%;background:var(--rest)"></i><i style="flex:5;height:100%;background:var(--bar)"></i><i style="flex:2;height:55%;background:var(--rest)"></i><i style="flex:5;height:100%;background:var(--bar)"></i><i style="flex:2;height:55%;background:var(--rest)"></i></div><h3>Boxing</h3><p>Des rounds et du repos entre eux, avec une cloche.</p></div><div class="mode"><div class="bars" aria-hidden="true"><i style="flex:6;height:100%;background:var(--bar)"></i><i style="flex:1;height:70%;background:var(--line)"></i><i style="flex:1;height:50%;background:var(--line)"></i><i style="flex:1;height:30%;background:var(--line)"></i></div><h3>Stopwatch</h3><p>Un simple chrono quand tu as juste besoin du temps.</p></div>
+    <a class="mode try" href="/online/" data-gc="online-modes"><span class="n">0:20</span><b>Essaie n&#x27;importe lequel dans ton navigateur <span aria-hidden="true">→</span></b></a>
+  </div>
+</section>
+
+<section class="sec col feats" id="features">
+  <div class="sec-head">
+    <h2 class="h2">Conçu pour ne plus regarder l&#x27;écran</h2>
+    <p class="side">Le minuteur parle, garde ta musique et reste sur l&#x27;écran verrouillé. Toi, tu t&#x27;entraînes.</p>
+  </div>
+  <div class="feat-grid">
+    <article class="feat">
+      <div class="art art-voice" aria-hidden="true">
+        <div class="wave"><i style="height:30%;background:var(--bar)"></i><i style="height:55%;background:var(--bar)"></i><i style="height:80%;background:var(--bar)"></i><i style="height:45%;background:var(--bar)"></i><i style="height:95%;background:var(--bar)"></i><i style="height:60%;background:var(--bar)"></i><i style="height:35%;background:var(--bar)"></i><i style="height:70%;background:var(--bar)"></i><i style="height:100%;background:var(--bar)"></i><i style="height:50%;background:var(--bar)"></i><i style="height:25%;background:var(--bar)"></i><i style="height:65%;background:var(--bar)"></i><i style="height:90%;background:var(--bar)"></i><i style="height:40%;background:var(--bar)"></i><i style="height:20%;background:var(--bar)"></i><i style="height:75%;background:var(--bar)"></i><i style="height:55%;background:var(--bar)"></i><i style="height:85%;background:var(--bar)"></i><i style="height:35%;background:var(--bar)"></i><i style="height:60%;background:var(--bar)"></i><i style="height:100%;background:var(--bar)"></i><i style="height:45%;background:var(--line)"></i><i style="height:70%;background:var(--line)"></i><i style="height:30%;background:var(--line)"></i><i style="height:50%;background:var(--line)"></i><i style="height:80%;background:var(--line)"></i><i style="height:40%;background:var(--line)"></i><i style="height:25%;background:var(--line)"></i></div>
+        <div class="says"><span>«Trois»</span><span>«Deux»</span><span>«Un»</span><span>«Repos»</span></div>
+      </div>
+      <h3>Compte à voix haute</h3>
+      <p>Une voix annonce l&#x27;effort, le repos et les trois dernières secondes. Vibration et flash pour les salles bruyantes.</p>
+    </article>
+    <article class="feat">
+      <div class="art art-music">
+        <span class="cap" aria-hidden="true">Volume de la musique</span>
+        <svg viewBox="0 0 300 90" width="100%" height="90" role="img" aria-label="Le volume de la musique baisse brièvement à chaque annonce, puis revient">
+          <path d="M0 18 H70 C82 18 82 70 94 70 H118 C130 70 130 18 142 18 H186 C198 18 198 70 210 70 H234 C246 70 246 18 258 18 H300" stroke="#121417" stroke-width="2.5" fill="none"/>
+          <text x="106" y="88" text-anchor="middle">«Effort»</text>
+          <text x="222" y="88" text-anchor="middle">«Repos»</text>
+        </svg>
+      </div>
+      <h3>Ta musique continue</h3>
+      <p>Les annonces baissent Spotify, Apple Music ou YouTube Music une seconde au lieu de le couper.</p>
+    </article>
+    <article class="feat">
+      <div class="art art-lock" aria-hidden="true">
+        <div class="la"><div class="la-h"><b>TABATA</b><span>8 rounds</span></div><div class="la-t"><b>2:52</b><span>/ 4:00</span></div><div class="la-bar"><i></i></div></div>
+      </div>
+      <h3>Fonctionne écran verrouillé</h3>
+      <p>Live Activity et Dynamic Island sur iPhone. Sur Android, une notification avec Pause et Passer.</p>
+    </article>
+    <article class="feat">
+      <div class="art art-hr" aria-hidden="true">
+        <span class="bpm">152</span>
+        <span class="zone"><span class="z-l"><svg width="14" height="12" viewBox="0 0 11 10"><path d="M5.5 9.5 L1 5 A2.6 2.6 0 0 1 5.5 1.6 A2.6 2.6 0 0 1 10 5 Z" fill="#D93A2B"/></svg>bpm · zone 4</span><span class="z-bars"><i></i><i></i><i></i><i class="on"></i><i></i></span></span>
+      </div>
+      <h3>Fréquence cardiaque en direct</h3>
+      <p>Toute ceinture ou bracelet Bluetooth, ou les AirPods Pro 3 sur iPhone. Zones et moyennes dans tes résultats.</p>
+    </article>
+    <article class="feat">
+      <div class="art art-dev" aria-hidden="true">
+        <div class="watch"><small>EFFORT</small><b>0:12</b><span>♥ 148</span></div>
+        <div class="tv"><div class="scr"><small>REPOS</small><b>0:07</b></div><span class="stand"></span></div>
+      </div>
+      <h3>Au poignet et sur la télé</h3>
+      <p>Apple Watch et Wear OS lancent chaque minuteur sans le téléphone. Android TV pour le mur de la salle.</p>
+    </article>
+    <article class="feat">
+      <div class="art art-week" aria-hidden="true"><span><i style="height:50%;background:var(--bar)"></i><small>L</small></span><span><i style="height:6%;background:var(--line)"></i><small>M</small></span><span><i style="height:70%;background:var(--bar)"></i><small>M</small></span><span><i style="height:38%;background:var(--bar)"></i><small>J</small></span><span><i style="height:80%;background:var(--bar)"></i><small>V</small></span><span><i style="height:58%;background:var(--bar)"></i><small>S</small></span><span><i style="height:6%;background:var(--line)"></i><small>D</small></span></div>
+      <h3>Ta progression, conservée</h3>
+      <p>Stats par semaine, mois et année, enregistrées dans Apple Santé ou Health Connect. Sauvegarde tes séances et partage-les par lien.</p>
+    </article>
+  </div>
+  <ul class="extras">
+    <li>Sans compte ni inscription</li><li>20 langues</li><li>Thèmes et packs de voix</li><li>Sauvegarde dans un fichier</li><li>iPad, tablettes et navigateur</li>
+    <li><a href="https://chromewebstore.google.com/detail/fhnleojfcenkcmdkphnabdkgcialhnil" target="_blank" rel="noopener" data-gc="chrome-ext">Extension Chrome <span aria-hidden="true">→</span></a></li>
+  </ul>
+</section>
+
+<section class="sec col" id="video">
+  <div class="proof">
+    <div class="proof-copy">
+      <span class="chip-dark">Mode compétition</span>
+      <h2>Le minuteur est dans ta vidéo.</h2>
+      <p>Filme ta série avec le chrono incrusté dans l&#x27;image. Une preuve pour une qualification en ligne, un suivi pour ton coach, ou juste un beau clip.</p>
+      <ul class="checks">
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#4BDE7F"/><path d="M5.5 10.5 L8.5 13.5 L14.5 7" stroke="#0E2417" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Un seul chrono dès 0:00, sans pause. Une coupure se voit comme un saut.</li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#4BDE7F"/><path d="M5.5 10.5 L8.5 13.5 L14.5 7" stroke="#0E2417" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Nom de l&#x27;athlète, mode et round au-dessus des chiffres</li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#4BDE7F"/><path d="M5.5 10.5 L8.5 13.5 L14.5 7" stroke="#0E2417" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Fréquence cardiaque, ID d&#x27;enregistrement et heure réseau en UTC</li>
+      </ul>
+      <a class="btn btn-green" href="/fr/compete/" data-gc="compete-block">Pour les organisateurs <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="proof-frame"><img src="/compete/img/frame.webp" width="340" height="604" alt="Une image d&#x27;un enregistrement Fitmer : un athlète fait des goblet squats, avec le nom, le round 5 de l&#x27;AMRAP, le temps 03:27, la fréquence cardiaque et l&#x27;heure UTC incrustés dans la vidéo" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec col wods" id="workouts">
+  <div class="wods-head">
+    <span class="big">16</span>
+    <h2>séances légendaires, déjà prêtes</h2>
+    <p>Touche un nom et c&#x27;est parti. Ton meilleur score est enregistré à côté.</p>
+  </div>
+  <ul class="wod-list">
+    <li><span class="ab" style="background:var(--brand)">Ci</span><span class="nm"><b>Cindy</b><span>AMRAP 20 min</span></span><span class="mv">5 tractions, 10 pompes, 15 air squats</span></li>
+    <li><span class="ab" style="background:var(--rest)">Fr</span><span class="nm"><b>Fran</b><span>For Time, 21-15-9</span></span><span class="mv">Thrusters et tractions</span></li>
+    <li><span class="ab" style="background:var(--rest)">He</span><span class="nm"><b>Helen</b><span>For Time, 3 rounds</span></span><span class="mv">400 m de course, 21 kettlebell swings, 12 tractions</span></li>
+    <li><span class="ab" style="background:var(--brand)">Ch</span><span class="nm"><b>Chelsea</b><span>EMOM 30 min</span></span><span class="mv">5 tractions, 10 pompes, 15 air squats</span></li>
+  </ul>
+</section>
+
+<section class="sec col shorts-sec" id="shorts">
+  <div class="sec-head">
+    <div class="stack">
+      <h2 class="h2">La science de l&#x27;entraînement en moins d&#x27;une minute</h2>
+      <p class="side">On décortique des études en vidéos courtes : ce qui marche, combien et pourquoi.</p>
+    </div>
+    <a class="more" href="https://www.youtube.com/@fitmerapp/shorts" target="_blank" rel="noopener" data-gc="shorts-all">Tous les Shorts <span aria-hidden="true">→</span></a>
+  </div>
+  <ul class="shorts" aria-label="Derniers Shorts"><li><a href="https://www.youtube.com/shorts/m6L0ffWP9k8" target="_blank" rel="noopener" data-gc="short-m6L0ffWP9k8"><img src="/landing/shorts/m6L0ffWP9k8.webp" width="180" height="320" loading="lazy" alt=""><span class="tt" lang="en" dir="ltr">Incline curls do less work. Do they grow less biceps? An MRI study</span></a></li><li><a href="https://www.youtube.com/shorts/jbYQ5ikWK2U" target="_blank" rel="noopener" data-gc="short-jbYQ5ikWK2U"><img src="/landing/shorts/jbYQ5ikWK2U.webp" width="180" height="320" loading="lazy" alt=""><span class="tt" lang="en" dir="ltr">“Stop shaking your leg!” What 3 hours of sitting does to the artery behind your knee</span></a></li><li><a href="https://www.youtube.com/shorts/LOKcy2QLHrE" target="_blank" rel="noopener" data-gc="short-LOKcy2QLHrE"><img src="/landing/shorts/LOKcy2QLHrE.webp" width="180" height="320" loading="lazy" alt=""><span class="tt" lang="en" dir="ltr">Squat lean: long femurs or your ankles? What a study found</span></a></li><li><a href="https://www.youtube.com/shorts/i67-QM6npVU" target="_blank" rel="noopener" data-gc="short-i67-QM6npVU"><img src="/landing/shorts/i67-QM6npVU.webp" width="180" height="320" loading="lazy" alt=""><span class="tt" lang="en" dir="ltr">+7% VO2max in 8 weeks from 16 minutes of hard running: the Norwegian 4×4</span></a></li></ul>
+  <ul class="socials" aria-label="Suivre Fitmer"><li><a href="https://www.instagram.com/fitmer.app/" target="_blank" rel="noopener" data-gc="social-instagram-fitmer.app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span><b>Instagram</b><small>@fitmer.app</small></span></a></li><li><a href="https://www.youtube.com/@fitmerapp" target="_blank" rel="noopener" data-gc="social-youtube-fitmerapp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="var(--ground)"/></svg><span><b>YouTube</b><small>@fitmerapp</small></span></a></li><li><a href="https://www.tiktok.com/@fitmerapp" target="_blank" rel="noopener" data-gc="social-tiktok-fitmerapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.2 3c.3 2.3 1.7 3.9 4 4.1v3.1a7.3 7.3 0 01-4-1.2v6.3A5.6 5.6 0 1110.6 9.7v3.2a2.5 2.5 0 102.4 2.5V3z"/></svg><span><b>TikTok</b><small>@fitmerapp</small></span></a></li><li><a href="https://www.instagram.com/fitmerapp/" target="_blank" rel="noopener" data-gc="social-instagram-fitmerapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span><b>Instagram<i>RU</i></b><small>@fitmerapp</small></span></a></li><li><a href="https://t.me/fitmer_app" target="_blank" rel="noopener" data-gc="social-telegram-fitmer_app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.8-1.4-1.4zM9.7 14.6l-.4 4 -1.4-4.6 10.3-6.5c.5-.3.9-.1.5.2z"/></svg><span><b>Telegram<i>RU</i></b><small>@fitmer_app</small></span></a></li></ul>
+</section>
+
+<section class="sec col aud" aria-label="Pour les organisateurs et les salles">
+  <a class="aud-card" href="/fr/compete/" data-gc="compete-card">
+    <span class="k">Pour les événements en ligne</span>
+    <span class="h">Accepte les vidéos Fitmer dans tes qualifications</span>
+    <span class="p">Ce que les juges voient dans l&#x27;image, comment les athlètes filment et comment vérifier un enregistrement.</span>
+    <span class="l">Mode compétition <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="aud-card" href="mailto:vivchar.vitaliy+fitmer@gmail.com?subject=Fitmer%20for%20gyms" data-gc="gyms-card">
+    <span class="k">Pour les salles et les coachs <span class="badge-soon">Bientôt</span></span>
+    <span class="h">Le nom de ta salle sur la vidéo de chaque membre</span>
+    <span class="p">Ton logo dans l&#x27;image, des séances envoyées par lien et un minuteur sur la télé de la salle.</span>
+    <span class="l">Écris-nous <span aria-hidden="true">→</span></span>
+  </a>
+</section>
+
+<section class="final col" aria-label="Télécharger">
+  <h2>Ta prochaine séance, comptée à voix haute.</h2>
+  <p>iPhone et Android, avec Apple Watch, Wear OS et Android TV.</p>
+  <div class="stores">
+    <a class="badge" href="https://apps.apple.com/app/apple-store/id1509055701?pt=121440697&amp;mt=8&amp;ct=site-fr" data-gc="store-ios-final"><img src="/landing/badges/app-store-en.svg" alt="Télécharger Fitmer dans l&#x27;App Store" width="156" height="52"></a>
+    <a class="badge" href="https://play.google.com/store/apps/details?id=com.vivchar.fitmer&amp;referrer=utm_source%3Dsite-fr%26utm_medium%3Dweb%26utm_campaign%3Dlanding" data-gc="store-android-final"><img src="/landing/badges/google-play-en.png" alt="Télécharger Fitmer sur Google Play" width="175" height="52"></a>
+  </div>
+  <a class="more" href="/online/" data-gc="online-final">Ou essaie en ligne, sans rien installer <span aria-hidden="true">→</span></a>
+</section>
+</main>
+
+<footer class="foot"><div class="foot-in"><div class="foot-cols"><div class="foot-brand"><a class="wordmark" href="/fr/" aria-label="Fitmer">FIT<span>MER</span></a><p>Minuteur d&#x27;intervalles pour iPhone, Android, montres et TV.</p></div><nav aria-label="Appli"><b>Appli</b><a href="/fr/#features">Fonctions</a><a href="/fr/#modes">Modes du minuteur</a><a href="/online/">Essayer en ligne</a><a href="https://chromewebstore.google.com/detail/fhnleojfcenkcmdkphnabdkgcialhnil" rel="noopener">Extension Chrome</a></nav><nav aria-label="Séances"><b>Séances</b><a href="/fr/#workouts">Séances légendaires</a><a href="/calculator">Calculateur de force</a><a href="/code">Saisir un code</a></nav><nav aria-label="Pour les pros"><b>Pour les pros</b><a href="/fr/compete/">Événements en ligne</a><a href="mailto:vivchar.vitaliy+fitmer@gmail.com?subject=Fitmer%20for%20gyms">Salles et coachs</a></nav><nav aria-label="Aide"><b>Aide</b><a href="mailto:vivchar.vitaliy+fitmer@gmail.com">Nous contacter</a><a href="/privacy.html">Confidentialité</a><a href="/terms.html">Conditions</a></nav></div><div class="foot-low"><span>© 2026 Fitmer</span><div><a href="https://www.instagram.com/fitmer.app/" rel="noopener">Instagram</a><a href="https://www.youtube.com/@fitmerapp" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@fitmerapp" rel="noopener">TikTok</a><a href="https://www.instagram.com/fitmerapp/" rel="noopener">Instagram <i>RU</i></a><a href="https://t.me/fitmer_app" rel="noopener">Telegram <i>RU</i></a></div></div></div></footer>
+<!-- Телефон: липкая кнопка стора под платформу, появляется, когда кнопки сторов ушли с экрана. -->
+<a class="mbar" id="mbar" href="https://apps.apple.com/app/apple-store/id1509055701?pt=121440697&amp;mt=8&amp;ct=site-fr" data-ios="https://apps.apple.com/app/apple-store/id1509055701?pt=121440697&amp;mt=8&amp;ct=site-fr" data-android="https://play.google.com/store/apps/details?id=com.vivchar.fitmer&amp;referrer=utm_source%3Dsite-fr%26utm_medium%3Dweb%26utm_campaign%3Dlanding" data-gc="store-sticky" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="mbar-t">Télécharger dans l&#x27;App Store</span></a>
+</body>
+</html>

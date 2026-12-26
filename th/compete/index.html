@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="th" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <script>/* fitmer.web.app → fitmer.app, tools/web-site/redirect.js */
+(function () {
+  var l = location;
+  if ((l.hostname !== 'fitmer.web.app' && l.hostname !== 'fitmer.tom.ru') || /^\/(online|\.well-known)(\/|$)/.test(l.pathname)) return;
+  var late = false, ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(function () { late = true; if (ctl) ctl.abort(); }, 1500);
+  fetch('https://fitmer.app/landing/ok.txt', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) {
+      if (!late && t.trim() === 'ok') l.replace('https://fitmer.app' + l.pathname + l.search + l.hash);
+    })
+    .catch(function () {});
+})();
+</script>
+  <script>window.FITMER_GA={"id": "G-P822WN6RB4", "text": "เราใช้คุกกี้เพื่อเก็บสถิติเว็บไซต์แบบไม่ระบุตัวตน (Google Analytics)", "yes": "อนุญาต", "no": "ปฏิเสธ", "privacy": "ความเป็นส่วนตัว"};</script>
+  <script src="/landing/ga.js?v=89066dfc6a" async></script>
+  <!-- Шаблон страницы /compete для организаторов онлайн-турниров (docs/marketing/competition-pitch.md).
+       Собирается tools/web-site/build_landing.py: /compete (en) и /<lang>/compete/; строки c_* —
+       tools/web-site/i18n/<lang>.json. Стиль — светлая система сайта (/landing/site.css) и
+       /landing/compete.css; макет — канвас «Fitmer: дизайн», страница «Сайт: светлый» (SiteCompete).
+       Экраны — из кода приложения: test/competition/site_shots.dart → site/compete/img/<lang>/*.webp.
+       Не писать, что приложение бесплатное (правило владельца): только код для участников,
+       который раздаём сами. Проверка записи по ID ещё не сделана — блок с пометкой «Скоро». -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>วิดีโอหลักฐานพร้อมตัวจับเวลาสำหรับแข่ง CrossFit ออนไลน์ · Fitmer</title>
+  <meta name="description" content="ทางเลือกแทน WodProof: นักกีฬาถ่าย WOD ใน Fitmer แล้วตัวจับเวลา ชื่อ รหัสลับ และเวลาที่บันทึกจะฝังลงในเฟรม สำหรับการแข่งออนไลน์และ CrossFit Open">
+  <meta name="keywords" content="วิดีโอหลักฐาน, วิดีโอพร้อมตัวจับเวลา, ตัวจับเวลาในวิดีโอ, wodproof, wod proof, ทางเลือก wodproof, แข่ง crossfit ออนไลน์, แข่งครอสฟิตออนไลน์, รอบคัดเลือกออนไลน์, ตัดสินผ่านวิดีโอ, crossfit open วิดีโอ, จับเวลา wod, แอปจับเวลาครอสฟิต, fitmer">
+  <link rel="canonical" href="https://fitmer.app/th/compete/">
+  <link rel="alternate" hreflang="en" href="https://fitmer.app/compete">
+  <link rel="alternate" hreflang="ru" href="https://fitmer.app/ru/compete/">
+  <link rel="alternate" hreflang="uk" href="https://fitmer.app/uk/compete/">
+  <link rel="alternate" hreflang="de" href="https://fitmer.app/de/compete/">
+  <link rel="alternate" hreflang="es" href="https://fitmer.app/es/compete/">
+  <link rel="alternate" hreflang="fr" href="https://fitmer.app/fr/compete/">
+  <link rel="alternate" hreflang="pt" href="https://fitmer.app/pt/compete/">
+  <link rel="alternate" hreflang="it" href="https://fitmer.app/it/compete/">
+  <link rel="alternate" hreflang="nl" href="https://fitmer.app/nl/compete/">
+  <link rel="alternate" hreflang="da" href="https://fitmer.app/da/compete/">
+  <link rel="alternate" hreflang="nb" href="https://fitmer.app/nb/compete/">
+  <link rel="alternate" hreflang="cs" href="https://fitmer.app/cs/compete/">
+  <link rel="alternate" hreflang="hr" href="https://fitmer.app/hr/compete/">
+  <link rel="alternate" hreflang="hu" href="https://fitmer.app/hu/compete/">
+  <link rel="alternate" hreflang="tr" href="https://fitmer.app/tr/compete/">
+  <link rel="alternate" hreflang="id" href="https://fitmer.app/id/compete/">
+  <link rel="alternate" hreflang="ja" href="https://fitmer.app/ja/compete/">
+  <link rel="alternate" hreflang="ko" href="https://fitmer.app/ko/compete/">
+  <link rel="alternate" hreflang="th" href="https://fitmer.app/th/compete/">
+  <link rel="alternate" hreflang="ar" href="https://fitmer.app/ar/compete/">
+  <link rel="alternate" hreflang="x-default" href="https://fitmer.app/compete">
+  <meta property="og:url" content="https://fitmer.app/th/compete/">
+  <meta property="og:locale" content="th_TH">
+  <meta name="theme-color" content="#FBFBF9">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="Fitmer — วิดีโอหลักฐานพร้อมตัวจับเวลาสำหรับรายการออนไลน์">
+  <meta property="og:description" content="ตัวจับเวลา ชื่อนักกีฬา รหัสลับ และเวลาที่บันทึกจะฝังลงในเฟรมระหว่างถ่าย ทางเลือกแทน WodProof สำหรับรอบคัดเลือกออนไลน์">
+  <meta property="og:image" content="https://fitmer.app/og/compete.png">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preload" href="/landing/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/landing/site.css?v=a21a06d943">
+  <link rel="stylesheet" href="/landing/compete.css?v=b1ca687e30">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Fitmer", "applicationCategory": "HealthApplication", "operatingSystem": "iOS, Android", "url": "https://fitmer.app/th/compete/", "description": "ตัวจับเวลาอินเทอร์วัลที่ถ่ายวิดีโอหลักฐานได้: ตัวจับเวลา ชื่อนักกีฬา รหัสลับ และเวลาที่บันทึกจะฝังลงในเฟรมระหว่างถ่าย สำหรับการแข่ง CrossFit ออนไลน์", "inLanguage": "th"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Fitmer ต่างจาก WodProof อย่างไร", "acceptedAnswer": {"@type": "Answer", "text": "หน้าที่เหมือนกัน คือถ่ายการฝึกโดยมีตัวจับเวลาอยู่ในเฟรมให้กรรมการดู แต่ Fitmer ยังฝังชื่อนักกีฬา รหัสลับของรายการ โหมด และรอบ พร้อมตราประทับด้านล่างที่มี ID การบันทึกและเวลาที่บันทึกตาม UTC เวลานี้มาจากเครือข่าย ไม่ใช่นาฬิกาในโทรศัพท์"}}, {"@type": "Question", "name": "ถ่ายวิดีโอหลักฐานสำหรับการแข่งออนไลน์อย่างไร", "acceptedAnswer": {"@type": "Answer", "text": "เปิดโหมดแข่งขันใน Fitmer วางโทรศัพท์ไว้ด้านข้างให้เห็นทั้งตัวและอุปกรณ์ในเฟรม แตะ REC แนะนำตัวและโชว์น้ำหนัก แล้วแตะ “เริ่มจับเวลา” หลังนับถอยหลังการฝึกจะเริ่ม และวิดีโอจะบันทึกลงคลังภาพในโทรศัพท์"}}, {"@type": "Question", "name": "ปลอมเวลาหรือตัวจับเวลาในวิดีโอแบบนี้ได้ไหม", "acceptedAnswer": {"@type": "Answer", "text": "ตัวจับเวลาในเฟรมเดินจาก 0:00 โดยไม่หยุดหรือรีเซ็ต การตัดต่อจึงเห็นเป็นตัวเลขกระโดด เวลาที่บันทึกในตราประทับมาจากเซิร์ฟเวอร์เวลา การเปลี่ยนนาฬิกาในโทรศัพท์จึงไม่มีผล"}}, {"@type": "Question", "name": "รองรับ WOD รูปแบบไหนบ้าง", "acceptedAnswer": {"@type": "Answer", "text": "AMRAP, For Time, EMOM, Tabata และอินเทอร์วัล นาฬิกาในเฟรมแสดงเวลารวมที่นับขึ้นจาก 0:00 เสมอ ส่วนโหมดและรอบแสดงอยู่เหนือตัวเลข"}}, {"@type": "Question", "name": "ใช้กับโทรศัพท์รุ่นไหนได้บ้าง", "acceptedAnswer": {"@type": "Answer", "text": "iPhone และ Android ทั้งแนวตั้งและแนวนอน Fitmer อยู่บน App Store และ Google Play ตั้งแต่ปี 2020"}}]}]}</script>
+  <script>window.FITMER_LANGS = {"cur": "th", "pages": {"en": {"u": "/compete", "t": "English version →"}, "ru": {"u": "/ru/compete/", "t": "Есть русская версия →"}, "uk": {"u": "/uk/compete/", "t": "Читати українською →"}, "de": {"u": "/de/compete/", "t": "Auf Deutsch lesen →"}, "es": {"u": "/es/compete/", "t": "Versión en español →"}, "fr": {"u": "/fr/compete/", "t": "Lire en français →"}, "pt": {"u": "/pt/compete/", "t": "Versão em português →"}, "it": {"u": "/it/compete/", "t": "Leggi in italiano →"}, "nl": {"u": "/nl/compete/", "t": "Lees in het Nederlands →"}, "da": {"u": "/da/compete/", "t": "Læs på dansk →"}, "nb": {"u": "/nb/compete/", "t": "Les på norsk →"}, "cs": {"u": "/cs/compete/", "t": "Číst česky →"}, "hr": {"u": "/hr/compete/", "t": "Čitaj na hrvatskom →"}, "hu": {"u": "/hu/compete/", "t": "Olvasd magyarul →"}, "tr": {"u": "/tr/compete/", "t": "Türkçe oku →"}, "id": {"u": "/id/compete/", "t": "Baca dalam bahasa Indonesia →"}, "ja": {"u": "/ja/compete/", "t": "日本語版はこちら →"}, "ko": {"u": "/ko/compete/", "t": "한국어로 보기 →"}, "th": {"u": "/th/compete/", "t": "อ่านเป็นภาษาไทย →"}, "ar": {"u": "/ar/compete/", "t": "اقرأ بالعربية →"}}};</script>
+  <script src="/landing/lang.js?v=b0239fada1" defer></script>
+</head>
+<body data-lang="th" data-ch="compete-th">
+<header class="top"><div class="top-in"><a class="wordmark" href="/th/" aria-label="Fitmer">FIT<span>MER</span></a><nav class="nav" aria-label="เมนู"><a href="/th/">แอป</a><a href="/th/#workouts">เวิร์กเอาต์</a><a href="/th/tournaments/">การแข่งขัน</a><a href="/th/compete/" aria-current="page">สำหรับงานแข่ง</a></nav><div class="top-end"><details class="lang" id="lang"><summary aria-label="ภาษา: ไทย"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="ll">ไทย</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li><a href="/compete" hreflang="en" lang="en">English</a></li><li><a href="/ru/compete/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/compete/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/de/compete/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/compete/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/compete/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt/compete/" hreflang="pt" lang="pt">Português</a></li><li><a href="/it/compete/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/compete/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/da/compete/" hreflang="da" lang="da">Dansk</a></li><li><a href="/nb/compete/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/cs/compete/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/hr/compete/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hu/compete/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/tr/compete/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/compete/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/ja/compete/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/compete/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/th/compete/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ar/compete/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li></ul></details><a class="pill" href="/online/" data-gc="online-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>ลองออนไลน์</a><details class="menu" id="menu"><summary aria-label="เมนู"><svg class="i-open" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2H17M1 7H17M1 12H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-close" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><div class="menu-panel"><nav aria-label="เมนู"><a href="/th/">แอป</a><a href="/th/#workouts">เวิร์กเอาต์</a><a href="/th/tournaments/">การแข่งขัน</a><a href="/th/compete/" aria-current="page">สำหรับงานแข่ง</a><a href="/online/">ลองออนไลน์</a></nav><div class="menu-langs"><b>ภาษา</b><ul><li><a href="/compete" hreflang="en" lang="en">English</a></li><li><a href="/ru/compete/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/compete/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/de/compete/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/compete/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/compete/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt/compete/" hreflang="pt" lang="pt">Português</a></li><li><a href="/it/compete/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/compete/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/da/compete/" hreflang="da" lang="da">Dansk</a></li><li><a href="/nb/compete/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/cs/compete/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/hr/compete/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hu/compete/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/tr/compete/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/id/compete/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/ja/compete/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/compete/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/th/compete/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ar/compete/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li></ul></div></div></details></div></div></header>
+
+<main>
+<section class="c-hero">
+  <div class="col c-hero-in">
+    <div class="c-hero-copy">
+      <p class="c-kicker">สำหรับผู้จัดการแข่งขันออนไลน์</p>
+      <h1>วิดีโอหลักฐานที่กรรมการ <span class="mark-hl">เชื่อถือได้</span></h1>
+      <p class="c-lead">นักกีฬาถ่ายการฝึกใน Fitmer ตัวจับเวลา ชื่อ รหัสลับ และเวลาที่บันทึกจะฝังลงในเฟรมระหว่างถ่าย กรรมการแค่นับจำนวนครั้ง</p>
+      <div class="c-btns">
+        <a class="btn btn-green" href="#contact">พูดคุยเรื่องรายการของคุณ</a>
+        <a class="c-link" href="#judges">ดูวิธีการทำงาน <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="c-hero-frame"><img src="/compete/img/frame.webp" width="340" height="604" alt="เฟรมวิดีโอ: ชื่อ AMRAP รอบ 5 ตัวจับเวลา 03:27 ด้านล่างมีชีพจร ID การบันทึก และเวลา UTC"></div>
+  </div>
+</section>
+
+<section class="c-strip" aria-label="หัวข้อ">
+  <ul class="col">
+    <li><span class="dot"></span>อยู่บน App Store และ Google Play ตั้งแต่ปี 2020</li>
+    <li><span class="dot"></span>iPhone และ Android</li>
+    <li><span class="dot"></span>แนวตั้งและแนวนอน</li>
+    <li><span class="dot"></span>ตัวจับเวลา 7 โหมด</li>
+  </ul>
+</section>
+
+<section class="sec col" id="judges">
+  <div class="c-head">
+    <h2 class="h2">สิ่งที่กรรมการเห็น</h2>
+    <p>หลังถ่ายแล้วจะเพิ่มหรือแก้อะไรไม่ได้ ถ้ามีการตัดต่อ ตัวเลขจะกระโดดให้เห็น ปุ่มของแอปไม่ปรากฏในวิดีโอ</p>
+  </div>
+  <ol class="c-nums">
+    <li><span class="n">01</span><p>นาฬิกาของทั้งเวิร์กเอาต์ นับขึ้นจาก 0:00 โดยไม่หยุดหรือรีเซ็ต ตามที่มาตรฐาน CrossFit กำหนด</p></li>
+    <li><span class="n">02</span><p>ชื่อนักกีฬา โหมด และรอบอยู่เหนือตัวเลข</p></li>
+    <li><span class="n">03</span><p>ตราประทับด้านล่าง: ID การบันทึกและเวลาที่บันทึกตาม UTC รวมถึงชีพจร หากเชื่อมต่อเซ็นเซอร์ไว้</p></li>
+    <li><span class="n">04</span><p>เครื่องหมาย FITMER ที่มุมจอ</p></li>
+  </ol>
+  <div class="c-card c-row">
+    <div class="c-row-txt">
+      <h3>เวลาจากเครือข่าย ไม่ใช่จากโทรศัพท์</h3>
+      <p>เวลาในตราประทับดึงมาจากเซิร์ฟเวอร์เวลา การเปลี่ยนนาฬิกาในโทรศัพท์ไม่ทำให้วันที่ในวิดีโอเปลี่ยน นักกีฬาจะเห็นคำเตือน และตราประทับจะใช้เวลาที่ถูกต้อง</p>
+    </div>
+    <div class="c-shot"><img src="/compete/img/th/clock.webp" width="260" height="563" alt="การ์ด “ก่อนอัดวิดีโอ”: นาฬิกาโทรศัพท์คลาดไป 3 วัน ตราประทับจะใช้เวลาจากเครือข่ายที่แม่นยำ" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec col" id="verify">
+  <div class="c-card c-verify">
+    <div class="c-verify-txt">
+      <span class="badge-soon">เร็วๆ นี้</span>
+      <h2>ตรวจสอบวิดีโอด้วย ID</h2>
+      <p>พิมพ์ ID จากด้านล่างของเฟรม แล้วจะเห็นว่าถ่ายเมื่อไร ยาวเท่าไร และใช้รหัสคำใด</p>
+    </div>
+    <form class="c-verify-form" onsubmit="return false" aria-disabled="true">
+      <label for="rec-id">ID ของวิดีโอ</label>
+      <div><input id="rec-id" type="text" inputmode="numeric" placeholder="7715380226" disabled><button type="button" class="btn btn-ink" disabled>ตรวจสอบ</button></div>
+    </form>
+  </div>
+</section>
+
+<section class="sec col" id="how">
+  <h2 class="h2">นักกีฬาถ่ายอย่างไร</h2>
+  <ol class="c-steps">
+    <li class="c-card">
+      <div class="c-shot"><img src="/compete/img/th/ready.webp" width="260" height="563" alt="กล้องก่อนอัด: การ์ด “ก่อนอัดวิดีโอ” พร้อมสามขั้นตอน ชื่อ รหัสลับ และคำเตือน" loading="lazy"></div>
+      <span class="n">1</span><h3>คำแนะนำก่อนอัด</h3><p>สามขั้นตอน และคำเตือนเรื่องที่ทำให้เสียคะแนนบ่อยที่สุด</p>
+      <ul class="c-ticks"><li>วางโทรศัพท์ไว้ด้านข้าง ให้เห็นทั้งตัวและอุปกรณ์ในเฟรม</li><li>รหัสลับของรายการจะขึ้นในเฟรมข้างชื่อ</li><li>เลนส์กว้าง .5x ทำให้ภาพบิดเบี้ยว กรรมการอาจไม่รับ</li><li>ไม่ออกจากแอป และเปิด “ห้ามรบกวน”</li></ul>
+    </li>
+    <li class="c-card">
+      <div class="c-shot"><img src="/compete/img/th/intro.webp" width="260" height="563" alt="ช่วงแนะนำตัว: ข้อความใหญ่ให้แนะนำตัวและโชว์น้ำหนัก ปุ่ม “เริ่มจับเวลา” กำลังอัดอยู่" loading="lazy"></div>
+      <span class="n">2</span><h3>ช่วงแนะนำตัว: บอกชื่อและโชว์น้ำหนัก</h3><p>กล้องอัดอยู่ ตัวจับเวลารอ นักกีฬาแนะนำตัว โชว์น้ำหนักและอุปกรณ์ แล้วพูดรหัสลับ จากนั้นแตะ “เริ่มจับเวลา”</p>
+    </li>
+    <li class="c-card">
+      <div class="c-shot"><img src="/compete/img/th/countdown.webp" width="260" height="563" alt="นับถอยหลัง: เริ่มใน 7 ในเฟรมขึ้น GET READY" loading="lazy"></div>
+      <span class="n">3</span><h3>นับถอยหลังและเริ่ม</h3><p>ตัวเลขใหญ่พร้อมเสียง มีเวลาเดินไปที่บาร์ ระหว่างนั้นในเฟรมจะขึ้น GET READY</p>
+    </li>
+    <li class="c-card">
+      <div class="c-shot"><img src="/compete/img/th/running.webp" width="260" height="563" alt="ระหว่างฝึก: ตัวจับเวลา 03:27 รอบ 5 ปุ่มนับรอบ และ REC" loading="lazy"></div>
+      <span class="n">4</span><h3>การฝึก</h3><p>นักกีฬากดนับรอบด้วยปุ่มสองข้างของ REC การอัดจะหยุดก็ต่อเมื่อกด REC ค้างเท่านั้น แตะพลาดจึงไม่ทำให้หยุด วิดีโอจะบันทึกลงคลังภาพในโทรศัพท์</p>
+    </li>
+  </ol>
+</section>
+
+<section class="sec col" id="modes">
+  <h2 class="h2">ทุกรูปแบบการฝึก</h2>
+  <div class="c-pair">
+    <div class="c-card">
+      <h3>ตัวจับเวลาทุกโหมด</h3>
+      <p>นาฬิกาในเฟรมเหมือนกันเสมอ คือเวลารวมที่นับขึ้นจาก 0:00 ส่วนโหมดและตำแหน่งของนักกีฬาอยู่ในป้ายเหนือตัวเลข เป็นภาษาอังกฤษเสมอ</p>
+      <ul class="c-labels" aria-label="ป้ายโหมดในเฟรม">
+        <li><b dir="ltr">AMRAP · ROUND 5 · CAP 12:00</b><span dir="auto">รอบและเวลาจำกัด</span></li>
+        <li><b dir="ltr">FOR TIME · ROUND 3 · CAP 15:00</b><span dir="auto">เวลาจำกัด ถ้าตั้งไว้</span></li>
+        <li><b dir="ltr">EMOM · MINUTE 4/10 · 0:33</b><span dir="auto">นาทีที่เท่าไรและเวลาที่เหลือ</span></li>
+        <li><b dir="ltr">TABATA · WORK 3/8 · 0:13</b><span dir="auto">ออกแรง: ช่วง อินเทอร์วัล เวลาที่เหลือ</span></li>
+        <li><b dir="ltr" class="rest">TABATA · REST 3/8 · 0:08</b><span dir="auto">ช่วงพักแสดงเป็นสีฟ้า</span></li>
+      </ul>
+    </div>
+    <div class="c-card">
+      <h3>แนวนอนก็ได้</h3>
+      <p>เฟรม 16:9 เต็มจอ ปุ่มอยู่ด้านข้าง มาตรฐาน CrossFit ไม่ได้กำหนดแนวการถ่าย นักกีฬาจึงถ่ายแบบที่สะดวกได้</p>
+      <div class="c-land"><img src="/compete/img/th/land-running.webp" width="1688" height="780" alt="อัดแนวนอน: นักกีฬาอยู่ในท่าแพลงก์ ตัวจับเวลา 03:27 ที่มุม ปุ่มอยู่ด้านขวา" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec col" id="list">
+  <div class="c-card c-list">
+    <h3>รายการของคุณในแอป</h3>
+    <p>นักกีฬาเปิด “การแข่งขัน” ที่หน้าหลัก เลือกรายการของคุณ แล้วตัวจับเวลา โปรแกรมฝึก โลโก้ และรหัสลับจะตั้งค่าให้เอง หากต้องการอยู่ในรายการ ส่งข้อมูลเหล่านี้มาให้เรา:</p>
+    <ul class="c-ticks"><li>ชื่อรายการ วันที่ และลิงก์กติกา</li><li>โปรแกรมฝึก: รูปแบบ เวลาจำกัด ท่า และมาตรฐาน</li><li>โลโก้: ไฟล์ PNG พื้นหลังโปร่งใส</li><li>รหัสลับ ถ้ามี: จะแสดงในแอปเฉพาะวันเริ่มแข่ง</li></ul>
+    <p class="c-list-more"><a class="btn btn-ink" href="#contact">พูดคุยเรื่องรายการของคุณ</a> <a class="c-link" href="/th/tournaments/">รายการแข่งขันตอนนี้ <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="sec col c-pair">
+  <div class="c-card">
+    <p class="c-eye">ไม่ผ่านคนกลาง</p>
+    <h3>คุยกันโดยตรง</h3>
+    <p>เล่าเรื่องรายการของคุณให้เราฟัง: รูปแบบ วันที่ และจำนวนนักกีฬา</p>
+    <p>โหมดแข่งขันเปิดให้ทุกคนในแอปแล้ว ไม่ต้องใช้โค้ด ทุกวิดีโอมีเครื่องหมาย FITMER ที่มุมภาพ กรรมการจึงเห็นว่าถ่ายด้วย Fitmer</p>
+  </div>
+  <div class="c-card">
+    <p class="c-eye">เกี่ยวกับเรา</p>
+    <h3>Fitmer ตั้งแต่ปี 2020</h3>
+    <p>ตัวจับเวลาอินเทอร์วัลสำหรับการฝึก เราสร้างฟีเจอร์อัดวิดีโอตามคำขอของโค้ชและนักกีฬา CrossFit</p>
+    <div class="c-facts">
+      <div><b>2020</b><span>อยู่ในสโตร์</span></div>
+      <div><b>7</b><span>โหมด</span></div>
+      <div><b>20</b><span>ภาษา</span></div>
+      <div><b>2</b><span>แนวการถ่าย</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec col c-faq" id="faq">
+  <h2 class="h2">คำถามที่พบบ่อย</h2>
+  <div class="c-qas">
+    <details open><summary>Fitmer ต่างจาก WodProof อย่างไร</summary><p>หน้าที่เหมือนกัน คือถ่ายการฝึกโดยมีตัวจับเวลาอยู่ในเฟรมให้กรรมการดู แต่ Fitmer ยังฝังชื่อนักกีฬา รหัสลับของรายการ โหมด และรอบ พร้อมตราประทับด้านล่างที่มี ID การบันทึกและเวลาที่บันทึกตาม UTC เวลานี้มาจากเครือข่าย ไม่ใช่นาฬิกาในโทรศัพท์</p></details>
+    <details><summary>ถ่ายวิดีโอหลักฐานสำหรับการแข่งออนไลน์อย่างไร</summary><p>เปิดโหมดแข่งขันใน Fitmer วางโทรศัพท์ไว้ด้านข้างให้เห็นทั้งตัวและอุปกรณ์ในเฟรม แตะ REC แนะนำตัวและโชว์น้ำหนัก แล้วแตะ “เริ่มจับเวลา” หลังนับถอยหลังการฝึกจะเริ่ม และวิดีโอจะบันทึกลงคลังภาพในโทรศัพท์</p></details>
+    <details><summary>ปลอมเวลาหรือตัวจับเวลาในวิดีโอแบบนี้ได้ไหม</summary><p>ตัวจับเวลาในเฟรมเดินจาก 0:00 โดยไม่หยุดหรือรีเซ็ต การตัดต่อจึงเห็นเป็นตัวเลขกระโดด เวลาที่บันทึกในตราประทับมาจากเซิร์ฟเวอร์เวลา การเปลี่ยนนาฬิกาในโทรศัพท์จึงไม่มีผล</p></details>
+    <details><summary>รองรับ WOD รูปแบบไหนบ้าง</summary><p>AMRAP, For Time, EMOM, Tabata และอินเทอร์วัล นาฬิกาในเฟรมแสดงเวลารวมที่นับขึ้นจาก 0:00 เสมอ ส่วนโหมดและรอบแสดงอยู่เหนือตัวเลข</p></details>
+    <details><summary>ใช้กับโทรศัพท์รุ่นไหนได้บ้าง</summary><p>iPhone และ Android ทั้งแนวตั้งและแนวนอน Fitmer อยู่บน App Store และ Google Play ตั้งแต่ปี 2020</p></details>
+  </div>
+</section>
+
+<section class="sec col" id="contact">
+  <div class="c-cta">
+    <div>
+      <h2>เพิ่ม Fitmer ลงใน กติกาการแข่งขันของคุณ</h2>
+      <p>ไว้คู่กับ WodProof และ WeTime ให้นักกีฬาได้เลือก โหมดแข่งขันเปิดให้ทุกคนในแอปแล้ว ไม่ต้องใช้โค้ด ทุกวิดีโอมีเครื่องหมาย FITMER ที่มุมภาพ กรรมการจึงเห็นว่าถ่ายด้วย Fitmer</p>
+    </div>
+    <div class="c-btns">
+      <a class="btn btn-ink" href="https://ig.me/m/fitmer.app" rel="noopener">ส่งข้อความหาเราทาง Instagram</a>
+      <a class="btn btn-line" href="mailto:vivchar.vitaliy+fitmer@gmail.com?subject=Fitmer%20for%20events">ส่งอีเมล</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="foot-in"><div class="foot-cols"><div class="foot-brand"><a class="wordmark" href="/th/" aria-label="Fitmer">FIT<span>MER</span></a><p>ตัวจับเวลาอินเทอร์วัลสำหรับ iPhone, Android, นาฬิกา และทีวี</p></div><nav aria-label="แอป"><b>แอป</b><a href="/th/#features">ฟีเจอร์</a><a href="/th/#modes">โหมดจับเวลา</a><a href="/online/">ลองออนไลน์</a><a href="https://chromewebstore.google.com/detail/fhnleojfcenkcmdkphnabdkgcialhnil" rel="noopener">ส่วนขยาย Chrome</a></nav><nav aria-label="เวิร์กเอาต์"><b>เวิร์กเอาต์</b><a href="/th/#workouts">เวิร์กเอาต์ระดับตำนาน</a><a href="/calculator">เครื่องคิดเลขความแข็งแรง</a><a href="/code">ใส่โค้ด</a></nav><nav aria-label="สำหรับธุรกิจ"><b>สำหรับธุรกิจ</b><a href="/th/compete/">งานแข่งออนไลน์</a><a href="mailto:vivchar.vitaliy+fitmer@gmail.com?subject=Fitmer%20for%20gyms">ยิมและโค้ช</a></nav><nav aria-label="ช่วยเหลือ"><b>ช่วยเหลือ</b><a href="mailto:vivchar.vitaliy+fitmer@gmail.com">ติดต่อเรา</a><a href="/privacy.html">ความเป็นส่วนตัว</a><a href="/terms.html">ข้อกำหนด</a></nav></div><div class="foot-low"><span>© 2026 Fitmer</span><div><a href="https://www.instagram.com/fitmer.app/" rel="noopener">Instagram</a><a href="https://www.youtube.com/@fitmerapp" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@fitmerapp" rel="noopener">TikTok</a><a href="https://www.instagram.com/fitmerapp/" rel="noopener">Instagram <i>RU</i></a><a href="https://t.me/fitmer_app" rel="noopener">Telegram <i>RU</i></a></div></div></div></footer>
+</body>
+</html>
