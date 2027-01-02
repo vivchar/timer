@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <script>/* fitmer.web.app → fitmer.app, website/tools/redirect.js */
+(function () {
+  var l = location;
+  if ((l.hostname !== 'fitmer.web.app' && l.hostname !== 'fitmer.tom.ru') || /^\/\.well-known(\/|$)/.test(l.pathname)) return;
+  var late = false, ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(function () { late = true; if (ctl) ctl.abort(); }, 1500);
+  fetch('https://fitmer.app/landing/ok.txt', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) {
+      if (!late && t.trim() === 'ok') l.replace('https://fitmer.app' + l.pathname + l.search + l.hash);
+    })
+    .catch(function () {});
+})();
+</script>
+  <script>/* тема, website/tools/theme.js */
+(function () {
+  var d = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)');
+  function saved() { try { return localStorage.getItem('fitmer-theme'); } catch (e) { return null; } }
+  function put() { d.dataset.theme = saved() || (dark.matches ? 'dark' : 'light'); dispatchEvent(new Event('fitmer-theme')); }
+  put();
+  dark.addEventListener('change', put);
+  addEventListener('storage', put);
+  // Страница из кэша «Назад» помнит старую тему.
+  addEventListener('pageshow', function (e) { if (e.persisted) put(); });
+  window.FITMER_THEME = function (t) { try { localStorage.setItem('fitmer-theme', t); } catch (e) {} d.dataset.theme = t; dispatchEvent(new Event('fitmer-theme')); };
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#1f242b">
+  <title>Fitmer Pro</title>
+  <!-- Подарок Pro по личной ссылке из директа (docs/features/pro-gifts.md): /pro/?t=<билет>.
+       Билет проверяет и код магазина выдаёт Worker fitmer (server/worker/src/gifts/). Код выдаётся только по
+       нажатию: ссылку открывают и роботы, которые строят превью. Билет в статистику не отправляем. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="Fitmer Pro">
+  <meta property="og:description" content="3 months of Fitmer Pro. Open it on your phone.">
+  <meta property="og:image" content="https://fitmer.app/og/code.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/landing/site.css?v=56d54e4a9a">
+  <link rel="stylesheet" href="/landing/service.css?v=2efe0fcbeb">
+  <script src="/landing/chrome.js?v=ac7c46306c" defer></script>
+  <script src="/landing/service.js?v=5b79035482" defer></script>
+  <script src="/landing/ui.js?v=9f3e47a2da" defer></script>
+  <style>
+    .gf .terms { margin-top: 18px; color: var(--on2); }
+    .gf .qr { width: min(240px, 70vw); margin: 28px 0 0; padding: 14px; border-radius: 20px; background: #fff; }
+    .gf .qr svg { display: block; width: 100%; height: auto; }
+    .gf .btn[aria-busy=true] { opacity: .6; pointer-events: none; }
+  </style>
+</head>
+<body data-chrome="mini">
+<div class="site">
+  <main><section class="stage sv gf on-dark"><div class="col">
+    <div aria-live="polite" style="display:contents">
+      <h1 id="title"></h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="tk" id="gift" hidden><b id="giftName"></b><p id="giftUntil"></p></div>
+    <p class="terms" id="terms" hidden></p>
+    <div class="qr" id="qr" hidden></div>
+    <div class="act">
+      <a class="btn lit big" id="main" href="#" hidden></a>
+      <p class="hint" id="hint" hidden></p>
+      <a class="ln" id="getRow" href="#" hidden><span id="noApp"></span><b id="get"></b></a>
+    </div>
+  </div></section></main>
+</div>
+
+  <script>
+  (function () {
+    // Те же адреса и метки, что у /go (website/site/go/index.html): менять в обоих местах сразу.
+    var APPLE = 'https://apps.apple.com/app/apple-store/id1509055701?pt=121440697&mt=8&ct=';
+    var PLAY  = 'https://play.google.com/store/apps/details?id=com.vivchar.fitmer&referrer=';
+    var GC    = 'https://fitmer.goatcounter.com/count';
+    var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    var API   = LOCAL ? '' : 'https://fitmer.vivchar.workers.dev';
+
+    var p = new URLSearchParams(location.search);
+    // Метки ставит личка (server/worker/src/gifts/texts.js): ch — канал, c — pro-gift-<id кампании>.
+    function label(name, fallback) {
+      var v = (p.get(name) || '').toLowerCase();
+      return /^[a-z0-9_-]{1,40}$/.test(v) ? v : fallback;
+    }
+    var CH = label('ch', 'ig-dm'), CAMP = label('c', 'pro-gift');
+    var ticket = p.get('t') || '';
+    if (!/^[\w-]{22}$/.test(ticket)) ticket = '';
+
+    var ua = navigator.userAgent || '';
+    var isAndroid = /android/i.test(ua);
+    // Android проверяем первым: эмуляторы и часть устройств отдают platform MacIntel с тачем.
+    var isIOS = !isAndroid && (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+    var device = isIOS ? 'ios' : isAndroid ? 'android' : 'web';
+
+    // ?lang=ru|en — принудительно (проверка вёрстки), иначе по языку браузера.
+    var lang = /^(ru|en)$/.test(p.get('lang') || '') ? p.get('lang') : /^(ru|uk|be|kk)\b/i.test(navigator.language || '') ? 'ru' : 'en';
+    var T = {
+      ru: { loading: 'Проверяем подарок…',
+        ready: 'Твой подарок готов', name: { ios: '3 месяца Fitmer Pro', android: '90 дней Fitmer Pro', web: '3 месяца Fitmer Pro' },
+        until: 'Забери до ', terms: 'Сейчас платить не нужно. Потом подписка стоит $2.99 в месяц (в твоей стране цена может отличаться) и продлевается сама. Отменить можно в любой момент в настройках магазина.',
+        take: { ios: 'Забрать в App Store', android: 'Забрать в Google Play' }, takeHint: 'Код впишется сам, останется подтвердить', leaveHint: 'Instagram спросит, открыть ли другое приложение. Нажми «Продолжить»: код впишется сам.',
+        again: { ios: 'Открыть App Store', android: 'Открыть Google Play' },
+        web: 'Открой на телефоне', webSub: 'Наведи камеру телефона на код. Или открой эту же ссылку из лички в Instagram.',
+        claimed: 'Подарок уже твой', claimedSub: { ios: 'Если не закончил, открой App Store ещё раз. Pro не включился? В Fitmer открой Настройки → Fitmer Pro → «Восстановить покупки».',
+          android: 'Если Google Play пишет, что код уже использован, открой Fitmer → Настройки → Fitmer Pro и выбери «Месяц»: 90 дней сохранились за твоим аккаунтом Google.' },
+        other: { ios: 'Этот подарок забрали на iPhone. Открой ссылку на нём.', android: 'Этот подарок забрали на Android. Открой ссылку на нём.' },
+        expired: 'Время вышло', expiredSub: 'Ссылка больше не действует. Напиши слово под рилсом ещё раз: если подарки остались, пришлём новую.',
+        already: 'Подарок у тебя уже есть', alreadySub: 'На один аккаунт — один подарок. Открой ссылку, по которой его забирал.',
+        unknown: 'Подарки раздаём в Instagram', unknownSub: 'Напиши кодовое слово под рилсом, и личная ссылка придёт в директ. Слово называем в самом ролике.',
+        empty: 'Коды временно закончились', emptySub: 'Подарок остаётся за тобой, мы уже знаем о проблеме. Загляни по этой же ссылке чуть позже.',
+        error: 'Не получилось проверить', errorSub: 'Проверь интернет и попробуй ещё раз. Подарок никуда не денется.', retry: 'Попробовать ещё раз',
+        insta: 'Открыть Instagram', noApp: 'Ещё нет Fitmer?', get: 'Скачать', locale: 'ru-RU' },
+      en: { loading: 'Checking your gift…',
+        ready: 'Your gift is ready', name: { ios: '3 months of Fitmer Pro', android: '90 days of Fitmer Pro', web: '3 months of Fitmer Pro' },
+        until: 'Claim it by ', terms: 'You pay nothing today. After that the subscription is $2.99 a month (the price may differ in your country) and renews automatically. Cancel anytime in your store settings.',
+        take: { ios: 'Claim in the App Store', android: 'Claim in Google Play' }, takeHint: 'The code fills in by itself, you just confirm', leaveHint: 'Instagram will ask about opening another app. Tap “Continue”: the code fills in by itself.',
+        again: { ios: 'Open the App Store', android: 'Open Google Play' },
+        web: 'Open it on your phone', webSub: 'Point your phone camera at the code. Or open the same link from your Instagram DMs.',
+        claimed: 'The gift is yours', claimedSub: { ios: 'Didn’t finish? Open the App Store again. Pro didn’t turn on? In Fitmer, go to Settings → Fitmer Pro → “Restore purchases”.',
+          android: 'If Google Play says the code was already used, open Fitmer → Settings → Fitmer Pro and pick “Month”: the 90 days are saved to your Google account.' },
+        other: { ios: 'This gift was claimed on an iPhone. Open the link there.', android: 'This gift was claimed on Android. Open the link there.' },
+        expired: 'Time’s up', expiredSub: 'This link no longer works. Comment the word under the reel again: if there are gifts left, we’ll send a new one.',
+        already: 'You already have your gift', alreadySub: 'It’s one gift per account. Open the link you claimed it with.',
+        unknown: 'Gifts come from Instagram', unknownSub: 'Comment the code word under the reel and a personal link lands in your DMs. We say the word in the video.',
+        empty: 'Codes ran out for a moment', emptySub: 'Your gift is still yours, and we already know about the problem. Come back to this same link a bit later.',
+        error: 'Couldn’t check your gift', errorSub: 'Check your connection and try again. Your gift is safe.', retry: 'Try again',
+        insta: 'Open Instagram', noApp: 'No Fitmer yet?', get: 'Get it', locale: 'en-GB' }
+    }[lang];
+    document.documentElement.lang = lang;
+    var $ = function (id) { return document.getElementById(id); };
+    var main = $('main'), onMain = null;
+    var hint = isAndroid && /instagram/i.test(ua) ? T.leaveHint : T.takeHint;
+
+    var stores = { ios: APPLE + CH, android: PLAY + encodeURIComponent('utm_source=' + CH + '&utm_medium=social&utm_campaign=' + CAMP) };
+    if (stores[device]) $('getRow').href = storeUrl(stores[device]);
+    $('noApp').textContent = T.noApp; $('get').textContent = T.get;
+
+    // ---- экраны ----
+    // o: title, sub, gift, terms, qr, button, href, click, hint, getApp — чего нет, то скрыто.
+    function show(o) {
+      $('title').textContent = o.title;
+      $('sub').textContent = o.sub || ''; $('sub').hidden = !o.sub;
+      $('gift').hidden = !o.gift; $('terms').hidden = !o.terms; $('qr').hidden = !o.qr;
+      main.hidden = !o.button; main.textContent = o.button || ''; main.href = o.href || '#';
+      main.removeAttribute('aria-busy');
+      onMain = o.click || null;
+      $('hint').textContent = o.hint || ''; $('hint').hidden = !o.hint;
+      $('getRow').hidden = !(o.getApp && stores[device]);
+    }
+    // Встроенный браузер Instagram на Android открывает https-ссылку Google Play у себя, без входа в аккаунт.
+    // intent:// ведёт в приложение, но Instagram переспрашивает; market://redeem он не открывает вовсе.
+    function storeUrl(url) {
+      if (device !== 'android') return url;
+      return 'intent://' + url.replace(/^https:\/\//, '') + '#Intent;scheme=https;package=com.android.vending;S.browser_fallback_url=' +
+        encodeURIComponent(url) + ';end';
+    }
+    main.addEventListener('click', function (e) { if (onMain) { e.preventDefault(); onMain(); } });
+
+    function render(d) {
+      var s = d && d.state;
+      count('view-' + (s || 'error') + '-' + device);
+      if (s === 'ready') {
+        $('giftName').textContent = T.name[device];
+        $('giftUntil').textContent = T.until + new Date(d.expires_at).toLocaleString(T.locale, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+        $('terms').textContent = T.terms;
+        if (device === 'web') {
+          $('qr').innerHTML = qrSvg(location.origin + '/pro/?t=' + ticket);
+          show({ title: T.web, sub: T.webSub, qr: true, gift: true, terms: true });
+        } else show({ title: T.ready, gift: true, terms: true, button: T.take[device], click: claim, hint: hint, getApp: true });
+      } else if (s === 'claimed') {
+        // Ссылку магазина отдаёт только POST, поэтому кнопка снова просит её у Worker.
+        if (d.device !== device) show({ title: T.claimed, sub: T.other[d.device] });
+        else show({ title: T.claimed, sub: T.claimedSub[device], button: T.again[device], href: d.url && storeUrl(d.url), click: d.url ? null : claim, hint: hint === T.leaveHint ? hint : '', getApp: true });
+      } else if (s === 'unknown') show({ title: T.unknown, sub: T.unknownSub, button: T.insta, href: 'https://www.instagram.com/' + (lang === 'ru' ? 'fitmerapp' : 'fitmer.app') + '/' });
+      else if (s === 'expired' || s === 'already' || s === 'empty') show({ title: T[s], sub: T[s + 'Sub'] });
+      else show({ title: T.error, sub: T.errorSub, button: T.retry, click: load });
+    }
+
+    function ask(url, init) {
+      var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 15000);
+      return fetch(url, Object.assign({ signal: ctl.signal, credentials: 'omit' }, init)).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }).finally(function () { clearTimeout(timer); });
+    }
+
+    function load() {
+      if (!ticket) { render({ state: 'unknown' }); return; }
+      show({ title: T.loading });
+      ask(API + '/gift?t=' + ticket).then(render, function () { render(null); });
+    }
+
+    // Строка без Content-Type уходит как text/plain — браузер не шлёт OPTIONS.
+    function claim() {
+      main.setAttribute('aria-busy', 'true');
+      count('claim-' + device);
+      ask(API + '/gift/claim', { method: 'POST', body: JSON.stringify({ t: ticket, device: device }) }).then(function (d) {
+        render(d);
+        // Встроенный браузер может не пустить в магазин без нажатия: тогда остаётся кнопка с готовой ссылкой.
+        if (d.url && d.device === device) location.href = storeUrl(d.url);
+      }, function () { render(null); });
+    }
+
+    // ---- QR: версия 4, коррекция M, байты (до 62), маска 0. Без библиотек: ссылка всегда одной длины. ----
+    function qrSvg(text) {
+      var N = 33, m = [], fixed = [], i, j, x, y;
+      for (i = 0; i < N; i++) { m.push(new Array(N).fill(0)); fixed.push(new Array(N).fill(0)); }
+      function set(r, c, v) { if (r >= 0 && c >= 0 && r < N && c < N) { m[r][c] = v ? 1 : 0; fixed[r][c] = 1; } }
+      function finder(r, c) {
+        for (var a = -1; a < 8; a++) for (var b = -1; b < 8; b++) {
+          var d = Math.max(Math.abs(a - 3), Math.abs(b - 3));
+          set(r + a, c + b, d !== 2 && d < 4);
+        }
+      }
+      finder(0, 0); finder(0, N - 7); finder(N - 7, 0);
+      for (i = -2; i < 3; i++) for (j = -2; j < 3; j++) set(26 + i, 26 + j, Math.max(Math.abs(i), Math.abs(j)) !== 1);
+      for (i = 8; i < N - 8; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+      // Формат «M, маска 0» с уже посчитанной коррекцией, дважды; рядом — всегда тёмная точка.
+      var F = 0x5412;
+      for (i = 0; i < 15; i++) {
+        var bit = (F >> i) & 1;
+        if (i < 6) set(i, 8, bit); else if (i < 8) set(i + 1, 8, bit); else if (i === 8) set(8, 7, bit); else set(8, 14 - i, bit);
+        if (i < 8) set(8, N - 1 - i, bit); else set(N - 15 + i, 8, bit);
+      }
+      set(N - 8, 8, 1);
+
+      // Данные: 64 байта двумя блоками, к каждому 18 байт коррекции.
+      var bytes = new TextEncoder().encode(text), bits = '0100' + bin(bytes.length), data = [];
+      function bin(n) { return ('0000000' + n.toString(2)).slice(-8); }
+      if (bytes.length > 62) throw new Error('qr: too long');
+      bytes.forEach(function (b) { bits += bin(b); });
+      bits += '0000';
+      for (i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8), 2));
+      for (i = 0; data.length < 64; i++) data.push(i % 2 ? 17 : 236);
+      var exp = [], log = [];
+      for (i = 0, x = 1; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x > 255) x ^= 285; }
+      function mul(a, b) { return a && b ? exp[(log[a] + log[b]) % 255] : 0; }
+      var gen = [1];
+      for (i = 0; i < 18; i++) {
+        var g = gen.concat(0);
+        for (j = 0; j < gen.length; j++) g[j + 1] ^= mul(gen[j], exp[i]);
+        gen = g;
+      }
+      function ecc(block) {
+        var r = block.concat(new Array(18).fill(0));
+        for (var a = 0; a < block.length; a++) for (var b = 1, k = r[a]; b < 19; b++) r[a + b] ^= mul(gen[b], k);
+        return r.slice(block.length);
+      }
+      var A = data.slice(0, 32), B = data.slice(32), Ea = ecc(A), Eb = ecc(B), out = '';
+      for (i = 0; i < 32; i++) out += bin(A[i]) + bin(B[i]);
+      for (i = 0; i < 18; i++) out += bin(Ea[i]) + bin(Eb[i]);
+
+      // Змейкой снизу вверх парами столбцов, столбец 6 пропускаем.
+      var n = 0, up = true;
+      for (x = N - 1; x > 0; x -= 2) {
+        if (x === 6) x--;
+        for (i = 0; i < N; i++) for (j = 0; j < 2; j++) {
+          y = up ? N - 1 - i : i;
+          if (!fixed[y][x - j]) m[y][x - j] = (out[n++] === '1' ? 1 : 0) ^ ((y + x - j) % 2 === 0 ? 1 : 0);
+        }
+        up = !up;
+      }
+      var d = '';
+      for (y = 0; y < N; y++) for (x = 0; x < N; x++) if (m[y][x]) d += 'M' + (x + 2) + ' ' + (y + 2) + 'h1v1h-1z';
+      return '<svg viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR"><path fill="#1a1f26" d="' + d + '"/></svg>';
+    }
+
+    // ---- запись в GoatCounter: /pro/<канал>/<кампания>/<событие>, без билета ----
+    function count(ev) {
+      if (LOCAL) return;
+      try { fetch(GC + '?p=' + encodeURIComponent('/pro/' + CH + '/' + CAMP + '/' + ev) + '&r=' + encodeURIComponent(document.referrer.indexOf(location.origin + '/') ? document.referrer.split(/[?#]/)[0] : '') + '&rnd=' + Math.random().toString(36).slice(2), { mode: 'no-cors', keepalive: true, credentials: 'omit' }).catch(function () {}); } catch (e) {}
+    }
+    $('getRow').addEventListener('click', function () { count('store-' + device); });
+
+    load();
+  })();
+  </script>
+</body>
+</html>

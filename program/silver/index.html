@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>/* fitmer.web.app → fitmer.app, website/tools/redirect.js */
+(function () {
+  var l = location;
+  if ((l.hostname !== 'fitmer.web.app' && l.hostname !== 'fitmer.tom.ru') || /^\/\.well-known(\/|$)/.test(l.pathname)) return;
+  var late = false, ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(function () { late = true; if (ctl) ctl.abort(); }, 1500);
+  fetch('https://fitmer.app/landing/ok.txt', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) {
+      if (!late && t.trim() === 'ok') l.replace('https://fitmer.app' + l.pathname + l.search + l.hash);
+    })
+    .catch(function () {});
+})();
+</script>
+  <script>/* тема, website/tools/theme.js */
+(function () {
+  var d = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)');
+  function saved() { try { return localStorage.getItem('fitmer-theme'); } catch (e) { return null; } }
+  function put() { d.dataset.theme = saved() || (dark.matches ? 'dark' : 'light'); dispatchEvent(new Event('fitmer-theme')); }
+  put();
+  dark.addEventListener('change', put);
+  addEventListener('storage', put);
+  // Страница из кэша «Назад» помнит старую тему.
+  addEventListener('pageshow', function (e) { if (e.persisted) put(); });
+  window.FITMER_THEME = function (t) { try { localStorage.setItem('fitmer-theme', t); } catch (e) {} d.dataset.theme = t; dispatchEvent(new Event('fitmer-theme')); };
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f242b">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark light">
+  <title>Training program in Fitmer</title>
+  <!-- Страница ссылки на программу тренировок (docs/features/training-programs.md),
+       по образцу /workout. Данные программы — во фрагменте (#…), сервер их не
+       видит, поэтому превью в мессенджерах общее. Таймера здесь нет намеренно:
+       только название, дни, «Открыть в Fitmer» и сторы. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="A training program for you in Fitmer">
+  <meta property="og:description" content="Open this day-by-day training program in Fitmer, the interval timer for HIIT.">
+  <meta property="og:image" content="https://fitmer.app/og/program-silver.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fitmer.app/og/program-silver.jpg">
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/landing/site.css?v=56d54e4a9a">
+  <link rel="stylesheet" href="/landing/service.css?v=2efe0fcbeb">
+  <script src="/landing/chrome.js?v=ac7c46306c" defer></script>
+  <script src="/landing/service.js?v=5b79035482" defer></script>
+  <script src="/landing/ui.js?v=9f3e47a2da" defer></script>
+</head>
+<body data-chrome="mini">
+<div class="site">
+  <main><section class="stage sv wk on-dark"><div class="col">
+    <h1 id="name" data-t="genericTitle"></h1>
+    <p class="sum" id="params"></p>
+    <p class="sub" id="lead" data-t="lead"></p>
+    <ol class="days" id="days" hidden></ol>
+    <div class="act">
+      <a class="btn lit big" id="open" href="#" hidden data-t="open"></a>
+      <p class="hint" id="hint" hidden></p>
+      <div class="stores" id="stores">
+        <a class="store" id="appstore" href="/go?ch=program"><img src="/landing/badges/app-store-en.svg?v=a26fc5b383" alt="Download Fitmer on the App Store" data-ru-alt="Скачать Fitmer в App Store" width="156" height="52"></a>
+        <a class="store" id="play" href="/go?ch=program"><img src="/landing/badges/google-play-en.png?v=f73f1ba79f" alt="Get Fitmer on Google Play" data-ru-alt="Установить Fitmer из Google Play" width="175" height="52"></a>
+      </div>
+    </div>
+  </div></section></main>
+</div>
+
+  <script>
+  (function () {
+    function ruPlural(n, one, few, many) {
+      var m10 = n % 10, m100 = n % 100;
+      return m10 === 1 && m100 !== 11 ? one
+        : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many;
+    }
+    var T = {
+      en: {
+        genericTitle: 'Training program in Fitmer',
+        lead: 'Fitmer is an interval timer for HIIT. Open this program in the app — it will lead you day by day.',
+        open: 'Open in Fitmer',
+        hintIos: 'Just installed Fitmer? Tap the link in your message again to open the program.',
+        hintDesktop: 'Open this link on your phone to start the program in Fitmer.',
+        workouts: function (n) { return n + (n === 1 ? ' workout' : ' workouts'); },
+        restDays: function (n) { return n + (n === 1 ? ' rest day' : ' rest days'); },
+        day: function (n) { return 'Day ' + n; },
+        rest: 'Rest'
+      },
+      ru: {
+        genericTitle: 'Программа тренировок в Fitmer',
+        lead: 'Fitmer — интервальный таймер для тренировок. Открой программу в приложении, оно поведёт тебя по дням.',
+        open: 'Открыть в Fitmer',
+        hintIos: 'Только что поставил Fitmer? Нажми ссылку в сообщении ещё раз, чтобы открыть программу.',
+        hintDesktop: 'Открой эту ссылку на телефоне, чтобы начать программу в Fitmer.',
+        workouts: function (n) { return n + ' ' + ruPlural(n, 'тренировка', 'тренировки', 'тренировок'); },
+        restDays: function (n) { return n + ' ' + ruPlural(n, 'день', 'дня', 'дней') + ' отдыха'; },
+        day: function (n) { return 'День ' + n; },
+        rest: 'Отдых'
+      }
+    };
+    var want = new URLSearchParams(location.search).get('lang');
+    var lang = /^(ru|en)$/.test(want || '') ? want : /^(ru|uk|be|kk)\b/i.test(navigator.language || '') ? 'ru' : 'en';
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      el.textContent = t[el.getAttribute('data-t')];
+    });
+
+    // Цвета и имена режимов — как в приложении (DS fm-hue-*) и на /workout.
+    var MODES = {
+      tabata: { name: 'Tabata', hue: '#4BDE7F' },
+      emom: { name: 'EMOM', hue: '#5AB8FF' },
+      amrap: { name: 'AMRAP', hue: '#FFB547' },
+      fortime: { name: 'AFAP', hue: '#A98BFF' },
+      rounds: { name: 'Intervals', hue: '#3FD1C2' }
+    };
+
+    function mmss(s) {
+      var m = Math.floor(s / 60), r = s % 60;
+      return m + ':' + (r < 10 ? '0' : '') + r;
+    }
+
+    // Payload: фрагмент ссылки (…/program#<payload>) или ?d=<payload>.
+    var payload = new URLSearchParams(location.search).get('d') ||
+      location.hash.replace(/^#/, '');
+    // Тот же предел, что в приложении (kSharePayloadMaxLength): длиннее —
+    // не наша ссылка, не распаковываем и не передаём в приложение.
+    if (payload.length > 4096) payload = '';
+
+    var ua = navigator.userAgent || '';
+    var isAndroid = /android/i.test(ua);
+    // iPadOS притворяется Mac'ом с сенсором; Android — никогда не iOS.
+    var isIOS = !isAndroid && (/iphone|ipad|ipod/i.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+
+    // /go выбирает магазин по платформе. Без query — канал program.
+    var p = new URLSearchParams(location.search);
+    var ch = (p.get('ch') || 'program').toLowerCase();
+    if (!/^[a-z0-9_-]{1,40}$/.test(ch)) ch = 'other';
+    var camp = (p.get('c') || '').toLowerCase();
+    if (camp && !/^[a-z0-9_-]{1,40}$/.test(camp)) camp = 'social';
+    var storeUrl = '/go?ch=' + encodeURIComponent(ch);
+    if (camp) storeUrl += '&c=' + encodeURIComponent(camp);
+
+    // «Открыть в Fitmer». Universal Link внутри того же домена iOS не
+    // перехватывает, поэтому здесь не https, а схема/intent. Без приложения
+    // Android уходит в Play через /go (там же клик считается в GoatCounter).
+    var open = document.getElementById('open');
+    var playFallback = location.origin + storeUrl;
+    if (payload && /^[A-Za-z0-9_-]+$/.test(payload)) {
+      if (isIOS) {
+        open.href = 'fitmer://program?d=' + payload;
+        open.hidden = false;
+      } else if (isAndroid) {
+        open.href = 'intent://program?d=' + payload +
+          '#Intent;scheme=fitmer;package=com.vivchar.fitmer;S.browser_fallback_url=' +
+          encodeURIComponent(playFallback) + ';end';
+        open.hidden = false;
+      }
+    }
+
+    // Сторы: на телефоне — только свой, на десктопе — оба.
+    var appstore = document.getElementById('appstore');
+    var play = document.getElementById('play');
+    appstore.href = play.href = storeUrl;
+    if (isIOS) { play.hidden = true; }
+    if (isAndroid) { appstore.hidden = true; }
+
+    var hint = document.getElementById('hint');
+    if (isIOS) { hint.textContent = t.hintIos; hint.hidden = false; }
+    else if (!isAndroid) { hint.textContent = t.hintDesktop; hint.hidden = false; }
+
+    if (!payload) return;
+
+    function b64urlToBytes(s) {
+      s = s.replace(/-/g, '+').replace(/_/g, '/');
+      while (s.length % 4) s += '=';
+      var bin = atob(s), out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function inflate(bytes) {
+      if (typeof DecompressionStream === 'undefined') return Promise.reject();
+      var stream = new Blob([bytes]).stream()
+        .pipeThrough(new DecompressionStream('deflate-raw'));
+      return new Response(stream).text();
+    }
+
+    // Длительность тренировки пула, секунды; не посчитать — null.
+    // interval — та же арифметика, что plannedSeconds в приложении и на /workout;
+    // customInterval — сумма блоков с повторами циклов.
+    function seconds(c) {
+      if (!c) return null;
+      if (c.type === 'interval') {
+        var cycles = c.cycles || 1;
+        return (c.work + c.rest) * c.rounds * cycles +
+          (cycles - 1) * (c.restBetweenCycles || 0);
+      }
+      if (c.type === 'amrap' || c.type === 'fortime') return c.capSeconds;
+      if (c.type === 'customInterval') {
+        var sum = 0;
+        (c.items || []).forEach(function (it) {
+          if (it.type === 'block') sum += (it.block && it.block.duration) || 0;
+          else if (it.type === 'cycle') {
+            var one = 0;
+            (it.blocks || []).forEach(function (b) { one += b.duration || 0; });
+            sum += one * Math.max(1, it.rounds || 1);
+          }
+        });
+        return sum;
+      }
+      return null;
+    }
+
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+
+    // Те же пределы, что разбор в приложении (program_codec.dart): чужое —
+    // остаётся общий заголовок.
+    function valid(env) {
+      if (!env || env.v !== 1 || typeof env.i !== 'string') return false;
+      if (!/^[a-z0-9-]{1,32}$/.test(env.i)) return false;
+      if (!Array.isArray(env.w) || !env.w.length || env.w.length > 30) return false;
+      if (!Array.isArray(env.d) || !env.d.length || env.d.length > 90) return false;
+      var any = false;
+      for (var i = 0; i < env.d.length; i++) {
+        var d = env.d[i];
+        if (!Array.isArray(d) || d.length > 1) return false;
+        if (d.length) {
+          if (typeof d[0] !== 'number' || d[0] < 0 || d[0] >= env.w.length ||
+              !env.w[d[0]] || !MODES[env.w[d[0]].k]) return false;
+          any = true;
+        }
+      }
+      return any;
+    }
+
+    function render(env) {
+      if (!valid(env)) return;
+      var name = typeof env.n === 'string' ? env.n.trim() : '';
+      if (name) {
+        document.getElementById('name').textContent = name;
+        document.title = name + ' · Fitmer';
+      }
+      var work = 0;
+      env.d.forEach(function (d) { if (d.length) work++; });
+      var rest = env.d.length - work;
+      var parts = [t.workouts(work)];
+      if (rest) parts.push(t.restDays(rest));
+      document.getElementById('params').textContent = parts.join(' · ');
+
+      var list = document.getElementById('days');
+      env.d.forEach(function (d, i) {
+        var li = el('li');
+        li.appendChild(el('span', 'd', t.day(i + 1)));
+        if (!d.length) {
+          li.className = 'rest';
+          li.appendChild(el('span', 'w', t.rest));
+        } else {
+          var w = env.w[d[0]], m = MODES[w.k];
+          var box = el('span', 'w');
+          var k = el('span', 'k', m.name);
+          k.style.color = m.hue;
+          box.appendChild(k);
+          var wn = typeof w.n === 'string' ? w.n.trim() : '';
+          if (wn && wn !== m.name) box.appendChild(el('span', 'wn', ' · ' + wn));
+          li.appendChild(box);
+          var s = seconds(w.c);
+          if (s) li.appendChild(el('span', 't', mmss(s)));
+        }
+        list.appendChild(li);
+      });
+      list.hidden = false;
+    }
+
+    try {
+      inflate(b64urlToBytes(payload))
+        .then(function (json) {
+          if (json.length > 65536) return;  // как kShareJsonMaxLength
+          render(JSON.parse(json));
+        })
+        .catch(function () {});
+    } catch (e) {}
+  })();
+  </script>
+</body>
+</html>

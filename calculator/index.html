@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>/* fitmer.web.app → fitmer.app, website/tools/redirect.js */
+(function () {
+  var l = location;
+  if ((l.hostname !== 'fitmer.web.app' && l.hostname !== 'fitmer.tom.ru') || /^\/\.well-known(\/|$)/.test(l.pathname)) return;
+  var late = false, ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(function () { late = true; if (ctl) ctl.abort(); }, 1500);
+  fetch('https://fitmer.app/landing/ok.txt', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) {
+      if (!late && t.trim() === 'ok') l.replace('https://fitmer.app' + l.pathname + l.search + l.hash);
+    })
+    .catch(function () {});
+})();
+</script>
+  <script>/* тема, website/tools/theme.js */
+(function () {
+  var d = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)');
+  function saved() { try { return localStorage.getItem('fitmer-theme'); } catch (e) { return null; } }
+  function put() { d.dataset.theme = saved() || (dark.matches ? 'dark' : 'light'); dispatchEvent(new Event('fitmer-theme')); }
+  put();
+  dark.addEventListener('change', put);
+  addEventListener('storage', put);
+  // Страница из кэша «Назад» помнит старую тему.
+  addEventListener('pageshow', function (e) { if (e.persisted) put(); });
+  window.FITMER_THEME = function (t) { try { localStorage.setItem('fitmer-theme', t); } catch (e) {} d.dataset.theme = t; dispatchEvent(new Event('fitmer-theme')); };
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f242b">
+  <meta name="color-scheme" content="dark light">
+  <title>Strength calculator: 1RM, Sinclair, DOTS, Wilks · Fitmer</title>
+  <meta name="description" content="Compare lifts across bodyweights, get Sinclair, IPF GL, DOTS and Wilks points, estimate your one-rep max and load the bar by percentage. For CrossFit and weightlifting.">
+  <link rel="canonical" href="https://fitmer.app/calculator/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fitmer strength calculator", "url": "https://fitmer.app/calculator/", "description": "Compare lifts across bodyweights, get Sinclair, IPF GL, DOTS and Wilks points, estimate your one-rep max and load the bar by percentage. For CrossFit and weightlifting.", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "ru"]}</script>
+  <!-- Калькулятор силы: «ты и друг» (рилсы 77 и 97 ведут сюда без параметров, поэтому режим по умолчанию — этот),
+       «мои очки» (?m=score) и «максимум и проценты» (?m=max). Всё считается в браузере, данные только в адресе
+       (?y=90,130&f=60,100&e=bench), чтобы ссылку можно было переслать. Источники констант — в SOURCES ниже. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="Who is stronger — you or your friend?">
+  <meta property="og:description" content="Compare lifts across bodyweights, count Sinclair, IPF GL, DOTS and Wilks points, find your one-rep max and percentages.">
+  <meta property="og:image" content="https://fitmer.app/og/calculator.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fitmer.app/og/calculator.jpg">
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/landing/site.css?v=56d54e4a9a">
+  <link rel="stylesheet" href="/landing/service.css?v=2efe0fcbeb">
+  <script src="/landing/chrome.js?v=ac7c46306c" defer></script>
+  <script src="/landing/service.js?v=5b79035482" defer></script>
+  <script src="/landing/ui.js?v=9f3e47a2da" defer></script>
+</head>
+<body data-chrome="full" data-ch="calculator">
+<div class="site">
+  <main>
+  <section class="stage ch on-dark"><div class="col">
+    <h1 data-t="title"></h1><p class="sub" data-t="lead"></p>
+    <div class="ctop"><div class="seg" id="mode" role="group"><i></i><button type="button" data-v="cmp" data-t="mCmp" aria-pressed="false"></button><button type="button" data-v="score" data-t="mScore" aria-pressed="false"></button><button type="button" data-v="max" data-t="mMax" aria-pressed="false"></button></div><div class="seg" id="unit" role="group"><i></i><button type="button" data-v="kg" data-t="kg" aria-pressed="false"></button><button type="button" data-v="lb" data-t="lb" aria-pressed="false"></button></div></div>
+    <div class="cg">
+      <div>
+        <div data-in="cmp score"><div class="sg"><div class="seg" id="sport" role="group"><i></i><button type="button" data-v="cf" data-t="cf" aria-pressed="false"></button><button type="button" data-v="pl" data-t="pl" aria-pressed="false"></button><button type="button" data-v="wl" data-t="wl" aria-pressed="false"></button></div><div class="seg" id="sex" role="group"><i></i><button type="button" data-v="m" data-t="men" aria-pressed="false"></button><button type="button" data-v="f" data-t="women" aria-pressed="false"></button></div></div>
+          <div class="lifts"><div class="seg" id="lift-cf" role="group"><i></i><button type="button" data-v="cft" data-t="cftShort" aria-pressed="false"></button><button type="button" data-v="squat" data-t="squat" aria-pressed="false"></button><button type="button" data-v="press" data-t="press" aria-pressed="false"></button><button type="button" data-v="dead" data-t="dead" aria-pressed="false"></button></div><div class="seg" id="lift-pl" role="group"><i></i><button type="button" data-v="bench" data-t="bench" aria-pressed="false"></button><button type="button" data-v="squat" data-t="squat" aria-pressed="false"></button><button type="button" data-v="dead" data-t="dead" aria-pressed="false"></button><button type="button" data-v="total" data-t="totalShort" aria-pressed="false"></button></div><div class="seg" id="lift-wl" role="group"><i></i><button type="button" data-v="snatch" data-t="snatch" aria-pressed="false"></button><button type="button" data-v="cj" data-t="cj" aria-pressed="false"></button><button type="button" data-v="oly" data-t="oly" aria-pressed="false"></button></div></div>
+          <p class="sum"></p>
+          <div class="ppl"><fieldset><legend data-t="you"></legend><label><span class="fl"><span data-t="bw"></span>, <span class="u"></span></span><input id="yb" inputmode="decimal" autocomplete="off"></label><label><span class="fl"><span class="liftName"></span>, <span class="u"></span></span><input id="yl" inputmode="decimal" autocomplete="off"></label></fieldset><fieldset data-in="cmp"><legend data-t="friend"></legend><label><span class="fl"><span data-t="bw"></span>, <span class="u"></span></span><input id="fb" inputmode="decimal" autocomplete="off"></label><label><span class="fl"><span class="liftName"></span>, <span class="u"></span></span><input id="fl" inputmode="decimal" autocomplete="off"></label></fieldset></div></div>
+        <div data-in="max"><div class="ppl"><fieldset><label><span class="fl"><span data-t="lifted"></span>, <span class="u"></span></span><input id="w" inputmode="decimal" autocomplete="off"></label></fieldset><fieldset><label><span class="fl"><span data-t="reps"></span></span><input id="n" inputmode="numeric" autocomplete="off"></label></fieldset></div>
+          <div class="sg barsel"><span data-t="bar"></span><div class="seg" id="bar" role="group"><i></i><button type="button" data-v="20" aria-pressed="false"></button><button type="button" data-v="15" aria-pressed="false"></button></div></div></div>
+      </div>
+      <div><div id="verdict" aria-live="polite"><p class="vd"></p>
+        <div class="duo" data-in="cmp" aria-hidden="true"><div><span data-t="you"></span><i><s></s></i></div><div><span data-t="friend"></span><i><s></s></i></div></div><p class="nt"></p></div>
+        <button class="btn lit big" id="share" type="button"></button><p class="toast" id="toast" role="status"></p></div>
+    </div>
+  </div></section>
+  <section class="sec"><div class="col">
+    <h2 id="tblTitle"></h2>
+    <div data-in="cmp score"><ul class="tb" data-in="cmp"><li class="hdr"><span data-t="method"></span><span data-t="you"></span><span data-t="friend"></span><span class="need" data-t="needCol"></span></li></ul>
+    <ul class="tb" id="rows"></ul></div>
+    <div data-in="max"><p class="pcn" data-t="pctNote"></p><ul class="pc" id="pct"></ul></div>
+  </div></section>
+  <section class="sec wh"><div class="col two">
+    <h2 id="whyTitle"></h2>
+    <div class="prose"><p id="why1"></p><p id="why2"></p><p id="why3"></p>
+      <details class="q"><summary><span data-t="srcTitle"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><ol class="src" id="src"></ol></details></div>
+  </div></section>
+  </main>
+</div>
+
+  <script>
+  (function () {
+    // ── Формулы ────────────────────────────────────────────────────────────
+    // IPF GL: очки = результат × 100 / (A − B·e^(−C·вес)). IPF GL Coefficients 2020, таблица 1.
+    var GL = {
+      m: { bench: [320.98041, 281.40258, 0.01008], total: [1199.72839, 1025.18162, 0.00921] },
+      f: { bench: [142.40398, 442.52671, 0.04724], total: [610.32796, 1045.59282, 0.03048] }
+    };
+    function glCoef(sex, lift, bw) {
+      var p = GL[sex][lift];
+      return 100 / (p[0] - p[1] * Math.exp(-p[2] * bw));
+    }
+    // DOTS: 500 / (a·x⁴ + b·x³ + c·x² + d·x + e), вес зажат 40–210 (м) / 40–150 (ж). OpenPowerlifting dots.rs.
+    var DOTS = {
+      m: [-0.0000010930, 0.0007391293, -0.1918759221, 24.0900756, -307.75076, 40, 210],
+      f: [-0.0000010706, 0.0005158568, -0.1126655495, 13.6175032, -57.96288, 40, 150]
+    };
+    function dotsCoef(sex, bw) {
+      var k = DOTS[sex], x = Math.min(Math.max(bw, k[5]), k[6]);
+      return 500 / (k[0] * Math.pow(x, 4) + k[1] * Math.pow(x, 3) + k[2] * x * x + k[3] * x + k[4]);
+    }
+    // Wilks (исходный): 500 / (A + Bx + Cx² + Dx³ + Ex⁴ + Fx⁵). OpenPowerlifting wilks.rs.
+    var WILKS = {
+      m: [-216.0475144, 16.2606339, -0.002388645, -0.00113732, 7.01863e-06, -1.291e-08, 40, 201.9],
+      f: [594.31747775582, -27.23842536447, 0.82112226871, -0.00930733913, 0.00004731582, -0.00000009054, 26.51, 154.53]
+    };
+    function wilksCoef(sex, bw, table, top) {
+      var k = table[sex], x = Math.min(Math.max(bw, k[6]), k[7]), s = 0;
+      for (var i = 5; i >= 0; i--) s = s * x + k[i];
+      return top / s;
+    }
+    // Wilks 2: 600 / (A + Bx + Cx² + Dx³ + Ex⁴ + Fx⁵). OpenPowerlifting wilks2020.rs.
+    var WILKS2 = {
+      m: [47.4617885411949, 8.47206137941125, 0.073694103462609, -0.00139583381094385, 0.00000707665973070743, -0.0000000120804336482315, 40, 200.95],
+      f: [-125.425539779509, 13.7121941940668, -0.0330725063103405, -0.0010504000506583, 0.00000938773881462799, -0.000000023334613884954, 40, 150.95]
+    };
+    // Sinclair 2025–2028: 10^(A·lg(вес/b)²), тяжелее b — 1. Сверено с таблицами федерации (SOURCES).
+    var SINC = { m: [0.700767819, 201.159], f: [0.674107991, 163.918] };
+    function sincCoef(sex, bw) {
+      var k = SINC[sex], x = Math.log(bw / k[1]) / Math.LN10;
+      return bw >= k[1] ? 1 : Math.pow(10, k[0] * x * x);
+    }
+    // Коэффициент метода: очки = результат × coef(вес).
+    var M = {
+      ratio: { coef: function (o, bw) { return 1 / bw; }, dp: 2 },
+      allo: { coef: function (o, bw) { return 1 / Math.pow(bw, 0.67); }, dp: 2 },
+      gl: { coef: function (o, bw) { return glCoef(o.sex, o.lift, bw); }, dp: 1 },
+      dots: { coef: function (o, bw) { return dotsCoef(o.sex, bw); }, dp: 1 },
+      wilks: { coef: function (o, bw) { return wilksCoef(o.sex, bw, WILKS, 500); }, dp: 1 },
+      wilks2: { coef: function (o, bw) { return wilksCoef(o.sex, bw, WILKS2, 600); }, dp: 1 },
+      sinc: { coef: function (o, bw) { return sincCoef(o.sex, bw); }, dp: 1 }
+    };
+    // У GL есть константы только для жима лёжа и суммы, Sinclair — только для рывка и толчка.
+    function methods(lift) {
+      if (/^(snatch|cj|oly)$/.test(lift)) return ['ratio', 'allo', 'sinc'];
+      return ['ratio', 'allo'].concat(lift === 'bench' || lift === 'total' ? ['gl'] : [], ['dots', 'wilks', 'wilks2']);
+    }
+    var SPORTS = { cf: ['cft', 'squat', 'press', 'dead'], pl: ['bench', 'squat', 'dead', 'total'], wl: ['snatch', 'cj', 'oly'] };
+    var TIE = 0.01; // разница меньше 1 % — ничья
+
+    // ── Тексты ─────────────────────────────────────────────────────────────
+    var T = {
+      en: {
+        title: 'Strength calculator',
+        lead: 'Who is stronger once bodyweight counts, how many points your lift is worth, and what to load for today’s percentages.',
+        mCmp: 'You vs friend', mScore: 'My points', mMax: '1RM and %',
+        cf: 'CrossFit', pl: 'Powerlifting', wl: 'Weightlifting',
+        cft: 'CrossFit Total', cftShort: 'Total', squat: 'Squat', press: 'Strict press', dead: 'Deadlift',
+        bench: 'Bench press', total: 'Powerlifting total', totalShort: 'Total', snatch: 'Snatch', cj: 'Clean & jerk', oly: 'Total',
+        sum_cft: 'Back squat + strict press + deadlift', sum_total: 'Squat + bench press + deadlift', sum_oly: 'Snatch + clean & jerk',
+        kg: 'kg', lb: 'lb', men: 'Men', women: 'Women',
+        you: 'You', friend: 'Friend', bw: 'Bodyweight', method: 'Method', needCol: 'Need', fairBy: 'By allometric scaling',
+        lifted: 'Weight on the bar', reps: 'Reps to failure', bar: 'Barbell',
+        tblCmp: 'Method by method', tblScore: 'Your points', tblMax: 'Percentages and plates',
+        pctNote: 'Weights are rounded to what you can load. Plates are per side.', empty: 'Empty bar', under: 'Lighter than the bar',
+        shareCmp: 'Send to your friend', shareOwn: 'Copy or send the link', copied: 'Link copied',
+        m_ratio: 'Lift ÷ bodyweight', s_ratio: 'how many of your own bodyweights',
+        m_allo: 'Allometric', s_allo: 'lift ÷ bodyweight^0.67',
+        m_gl: 'IPF GL', s_gl_bench: 'classic bench, IPF', s_gl_total: 'classic total, IPF',
+        m_dots: 'DOTS', m_wilks: 'Wilks', m_wilks2: 'Wilks 2', m_sinc: 'Sinclair',
+        s_own: 'made for the powerlifting total', s_guide: 'made for the powerlifting total, a rough guide here',
+        s_sinc_oly: 'weightlifting total, 2025–2028', s_sinc: 'made for the total, a rough guide here',
+        youBy: function (p) { return 'You are ' + p + '% stronger'; },
+        friendBy: function (p) { return 'Friend is ' + p + '% stronger'; },
+        tie: 'It’s a draw',
+        score: function (n, a, b, c) { return 'Out of ' + n + ' methods you win ' + a + ', your friend wins ' + b + ', draws ' + c + '.'; },
+        fairNote: function (need, u, have) { return 'You need about ' + need + ' ' + u + ' to match your friend. You have ' + have + ' ' + u + '.'; },
+        gain: function (kg, u, a, bw, b) { return 'Add ' + kg + ' ' + u + ' to the lift: +' + a + '. Lose ' + bw + ' ' + u + ' of bodyweight with the same lift: ' + b + '.'; },
+        fill: 'Enter bodyweight and lift for both of you', fillOwn: 'Enter your bodyweight and lift', fillMax: 'Enter the weight and from 1 to 20 reps',
+        maxNote: function (a, b, c) { return 'Your estimated one-rep max. Epley gives ' + a + ', Brzycki ' + b + ', Lombardi ' + c + '; this is the average.'; },
+        maxOne: 'One rep is your max, nothing to estimate.', maxRough: ' Above 10 reps the estimate is rough.',
+        why: {
+          cmp: ['Why lift ÷ bodyweight is unfair',
+            'Muscle strength grows roughly with the cross-sectional area of the muscle, and bodyweight grows with the whole volume. Volume grows faster than area: a box twice as heavy has faces only about 60% bigger.',
+            'So dividing by bodyweight gives the lighter person a head start even when you are equally strong. A fairer way is to divide by bodyweight to the power of 0.67. World records across weight classes grow in almost the same way.',
+            'The other methods are formulas fitted to competition results. For a person carrying extra fat the scaling flatters them.'],
+          score: ['Which points to look at',
+            'Weightlifting uses Sinclair: it answers what your total would be in the heaviest class at the same level. The constants change every Olympic cycle, these are for 2025–2028.',
+            'Powerlifting has several. IPF GL is the federation’s own, with separate constants for the bench and the total. DOTS and Wilks are common outside the IPF. Wilks 2 is scaled to 600, so do not compare it with the old Wilks.',
+            'CrossFit has no bodyweight formula of its own. For the CrossFit Total and single lifts use DOTS to track yourself over time, not to compare with powerlifters.'],
+          max: ['How accurate this is',
+            'The formulas work from a set taken close to failure. They agree best at 10 reps or fewer, and the fewer reps, the closer the estimate.',
+            'In a study of 67 students all seven tested equations underestimated the deadlift, so your real pull may be higher.',
+            'For the snatch and the clean & jerk do not estimate from reps: technique fails before strength. Enter your real max with 1 rep and use the percentages.']
+        },
+        srcTitle: 'Sources',
+        app: 'Fitmer is an interval timer for HIIT, Tabata, EMOM and strength work. Rest between sets, rounds and cues in one app.'
+      },
+      ru: {
+        title: 'Калькулятор силы',
+        lead: 'Кто сильнее с поправкой на вес тела, сколько очков даёт твой результат и сколько вешать на штангу по процентам.',
+        mCmp: 'Ты и друг', mScore: 'Мои очки', mMax: 'Максимум и %',
+        cf: 'Кроссфит', pl: 'Пауэрлифтинг', wl: 'Тяж. атлетика',
+        cft: 'CrossFit Total', cftShort: 'Total', squat: 'Присед', press: 'Жим стоя', dead: 'Становая',
+        bench: 'Жим лёжа', total: 'Сумма троеборья', totalShort: 'Сумма', snatch: 'Рывок', cj: 'Толчок', oly: 'Сумма',
+        sum_cft: 'Присед + жим стоя + становая', sum_total: 'Присед + жим лёжа + становая', sum_oly: 'Рывок + толчок',
+        kg: 'кг', lb: 'фунты', men: 'Мужчины', women: 'Женщины',
+        you: 'Ты', friend: 'Друг', bw: 'Вес тела', method: 'Способ', needCol: 'Нужно', fairBy: 'По масштабу Ярича',
+        lifted: 'Вес на штанге', reps: 'Повторы до отказа', bar: 'Гриф',
+        tblCmp: 'По каждому способу', tblScore: 'Твои очки', tblMax: 'Проценты и блины',
+        pctNote: 'Вес округлён до того, что можно собрать. Блины указаны на одну сторону.', empty: 'Пустой гриф', under: 'Легче грифа',
+        shareCmp: 'Отправить другу', shareOwn: 'Поделиться ссылкой', copied: 'Ссылка скопирована',
+        m_ratio: 'Результат ÷ вес', s_ratio: 'сколько своих весов поднимаешь',
+        m_allo: 'Масштаб Ярича', s_allo: 'результат ÷ вес^0,67',
+        m_gl: 'IPF GL', s_gl_bench: 'жим без экипировки, IPF', s_gl_total: 'сумма без экипировки, IPF',
+        m_dots: 'DOTS', m_wilks: 'Wilks', m_wilks2: 'Wilks 2', m_sinc: 'Sinclair',
+        s_own: 'сделан для суммы троеборья', s_guide: 'сделан для суммы троеборья, здесь ориентир',
+        s_sinc_oly: 'сумма двоеборья, 2025–2028', s_sinc: 'сделан для суммы, здесь ориентир',
+        youBy: function (p) { return 'Ты сильнее на ' + p + ' %'; },
+        friendBy: function (p) { return 'Друг сильнее на ' + p + ' %'; },
+        tie: 'Ничья',
+        score: function (n, a, b, c) { return 'Способов ' + n + ': за тебя ' + a + ', за друга ' + b + ', ничья ' + c + '.'; },
+        fairNote: function (need, u, have) { return 'Чтобы сравняться с другом, тебе нужно около ' + need + ' ' + u + '. Сейчас у тебя ' + have + ' ' + u + '.'; },
+        gain: function (kg, u, a, bw, b) { return 'Прибавишь ' + kg + ' ' + u + ' к результату: +' + a + '. Сбросишь ' + bw + ' ' + u + ' веса с тем же результатом: ' + b + '.'; },
+        fill: 'Введи вес тела и результат для обоих', fillOwn: 'Введи вес тела и результат', fillMax: 'Введи вес и от 1 до 20 повторов',
+        maxNote: function (a, b, c) { return 'Примерный максимум на один повтор. По Эпли ' + a + ', по Бжицки ' + b + ', по Ломбарди ' + c + ', здесь среднее.'; },
+        maxOne: 'Один повтор и есть твой максимум, считать нечего.', maxRough: ' Больше 10 повторов: оценка грубая.',
+        why: {
+          cmp: ['Почему делить на вес нечестно',
+            'Сила мышцы растёт примерно с площадью её сечения, а вес тела — со всем объёмом. Объём растёт быстрее площади: коробка вдвое тяжелее, а грань у неё больше всего примерно на 60 %.',
+            'Поэтому при делении на вес лёгкий впереди, даже когда сила у вас равная. Честнее делить на вес в степени 0,67. Почти так же растут и мировые рекорды по весовым категориям.',
+            'Остальные способы — формулы, подогнанные под результаты соревнований. Если человек тяжелее за счёт жира, масштаб ему льстит.'],
+          score: ['На какие очки смотреть',
+            'В тяжёлой атлетике считают Sinclair: какой была бы твоя сумма в самой тяжёлой категории при том же уровне. Константы меняют каждый олимпийский цикл, здесь набор на 2025–2028 годы.',
+            'В пауэрлифтинге формул несколько. IPF GL — формула самой федерации, у жима и у суммы свои константы. DOTS и Wilks в ходу за пределами IPF. Wilks 2 считает по шкале до 600, поэтому со старым Wilks его не сравнивай.',
+            'У кроссфита своей формулы с весом тела нет. Для CrossFit Total и отдельных движений следи по DOTS за собой, а с пауэрлифтерами не сравнивай.'],
+          max: ['Насколько это точно',
+            'Формулы считают по подходу почти до отказа. Лучше всего они сходятся до 10 повторов, и чем меньше повторов, тем ближе оценка.',
+            'В исследовании на 67 студентах все семь проверенных формул занизили становую, так что настоящий максимум в тяге может быть выше.',
+            'Для рывка и толчка по повторам не считай: техника ломается раньше силы. Введи свой настоящий максимум с 1 повтором и бери проценты.']
+        },
+        srcTitle: 'Источники',
+        app: 'Fitmer — интервальный таймер для HIIT, табаты, EMOM и силовых. Отдых между подходами, раунды и сигналы в одном приложении.'
+      }
+    };
+    var SOURCES = [
+      ['Jaric S. Muscle strength testing: use of normalisation for body size. Sports Med 2002;32(10):615–31', 'https://pubmed.ncbi.nlm.nih.gov/12141882/'],
+      ['Challis JH. The appropriate scaling of weightlifting performance. J Strength Cond Res 1999;13(4):367–71', 'https://journals.lww.com/nsca-jscr/abstract/1999/11000/the_appropriate_scaling_of_weightlifting.13.aspx'],
+      ['IPF GL Coefficients for relative scoring, 2020', 'https://powerlifting.sport/fileadmin/ipf/data/ipf-formula/IPF_GL_Coefficients-2020.pdf'],
+      ['Sinclair Coefficients 2025–2028, men', 'https://www.pzpc.pl/public/system/files/site_content/185/7343-2025_2028-Sinclair_coefficients-Men.pdf'],
+      ['Sinclair Coefficients 2025–2028, women', 'https://www.pzpc.pl/public/system/files/site_content/185/7344-2025_2028-Sinclair_coefficients-Women.pdf'],
+      ['CrossFit Total, crossfit.com', 'https://www.crossfit.com/benchmark/crossfit-total'],
+      ['LeSuer DA et al. The accuracy of prediction equations for estimating 1-RM performance. J Strength Cond Res 1997;11(4)', 'https://doi.org/10.1519/00124278-199711000-00001'],
+      ['DOTS, Wilks and Wilks 2: OpenPowerlifting, crates/coefficients', 'https://gitlab.com/openpowerlifting/opl-data/-/tree/main/crates/coefficients/src']
+    ];
+
+    var q = new URLSearchParams(location.search);
+    var lang = q.get('lang') === 'ru' || q.get('lang') === 'en' ? q.get('lang')
+      : /^(ru|uk|be|kk)\b/i.test(navigator.language || '') ? 'ru' : 'en';
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      el.textContent = t[el.getAttribute('data-t')];
+    });
+    if (lang === 'ru') document.title = 'Калькулятор силы: максимум на раз, проценты, Sinclair, DOTS, Wilks · Fitmer';
+    var src = document.getElementById('src');
+    SOURCES.forEach(function (s) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = s[1]; a.textContent = s[0]; a.target = '_blank'; a.rel = 'noopener';
+      li.appendChild(a); src.appendChild(li);
+    });
+
+    // ── Состояние ──────────────────────────────────────────────────────────
+    var LB = 0.45359237;
+    function pair(s) {
+      var m = /^(\d+(?:\.\d+)?),(\d+(?:\.\d+)?)$/.exec(s || '');
+      return m ? [m[1], m[2]] : null;
+    }
+    function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+    var lift = q.get('e'), sport = has(SPORTS, q.get('g')) ? q.get('g') : null;
+    if (!sport || SPORTS[sport].indexOf(lift) < 0) sport = ['pl', 'cf', 'wl'].filter(function (k) { return SPORTS[k].indexOf(lift) >= 0; })[0] || 'pl';
+    if (SPORTS[sport].indexOf(lift) < 0) lift = 'bench';
+    var st = {
+      mode: /^(score|max)$/.test(q.get('m')) ? q.get('m') : 'cmp',
+      sport: sport, lift: lift, bar: q.get('b') === '15' ? '15' : '20',
+      sex: q.get('s') === 'f' ? 'f' : 'm',
+      unit: q.get('u') === 'lb' ? 'lb' : (q.get('u') ? 'kg' : (lang === 'en' && /^en-US\b/i.test(navigator.language || '') ? 'lb' : 'kg'))
+    };
+    var y = pair(q.get('y')), f = pair(q.get('f'));
+    var ids = { yb: y ? y[0] : '', yl: y ? y[1] : '', fb: f ? f[0] : '', fl: f ? f[1] : '' };
+    if (!y && !f) {
+      // Пример из рилса: друг 60 кг и жим 100, ты 90 кг и жим 130.
+      ids = st.unit === 'lb' ? { yb: '198', yl: '287', fb: '132', fl: '220' }
+                             : { yb: '90', yl: '130', fb: '60', fl: '100' };
+    }
+    var w = pair(q.get('w'));
+    ids.w = w ? w[0] : st.unit === 'lb' ? '225' : '100'; ids.n = w ? w[1] : '5';
+    Object.keys(ids).forEach(function (k) { document.getElementById(k).value = ids[k]; });
+
+    function num(id) {
+      var v = parseFloat(String(document.getElementById(id).value).replace(',', '.'));
+      return isFinite(v) && v > 0 ? v : null;
+    }
+    function fmt(v, dp) {
+      var s = v.toFixed(dp);
+      return lang === 'ru' ? s.replace('.', ',') : s;
+    }
+
+    var FIELDS = ['yb', 'yl', 'fb', 'fl', 'w'];
+    function $(id) { return document.getElementById(id); }
+    function press(box, v) {
+      box.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); });
+      if (window.FITMER_UI) window.FITMER_UI.slide(box);
+    }
+    function paint() {
+      document.querySelectorAll('[data-in]').forEach(function (e) { e.hidden = e.getAttribute('data-in').split(' ').indexOf(st.mode) < 0; });
+      ['mode', 'unit', 'sport', 'sex', 'bar'].forEach(function (id) { press($(id), st[id]); });
+      Object.keys(SPORTS).forEach(function (k) { var box = $('lift-' + k); box.hidden = k !== st.sport; press(box, st.lift); });
+      $('bar').querySelectorAll('button').forEach(function (b) { b.textContent = barWeight(b.getAttribute('data-v')) + ' ' + unitName(); });
+      if (window.FITMER_UI) window.FITMER_UI.slide($('bar'));
+    }
+    function pick(id, fn) {
+      $(id).addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        var v = b.getAttribute('data-v'), key = id.split('-')[0];
+        if (st[key] === v) return;
+        if (fn) fn(v);
+        st[key] = v; paint(); render(); keep();
+      });
+    }
+    pick('mode', function (v) { count('mode-' + v); }); pick('sex'); pick('bar');
+    pick('unit', function (v) {
+      // Переводим уже введённые числа в новые единицы.
+      var k = v === 'kg' ? LB : 1 / LB;
+      FIELDS.forEach(function (i) { var n = num(i); if (n) $(i).value = String(Math.round(n * k * 10) / 10); });
+    });
+    pick('sport', function (v) { if (SPORTS[v].indexOf(st.lift) < 0) st.lift = SPORTS[v][0]; });
+    Object.keys(SPORTS).forEach(function (k) { pick('lift-' + k); });
+    FIELDS.concat('n').forEach(function (id) { $(id).addEventListener('input', function () { render(); keep(); }); });
+
+    function unitName() { return st.unit === 'kg' ? t.kg : lang === 'ru' ? 'фунтов' : 'lb'; }
+    function barWeight(v) { return st.unit === 'kg' ? +v : v === '20' ? 45 : 35; }
+    function short(v) { return fmt(v, Math.round(v * 100) % 100 ? (Math.round(v * 100) % 10 ? 2 : 1) : 0); }
+
+    var big = $('verdict').querySelector('.vd'), note = $('verdict').querySelector('.nt'), duo = $('verdict').querySelectorAll('.duo > div');
+    function render() {
+      document.querySelectorAll('.u').forEach(function (el) { el.textContent = st.unit === 'kg' ? t.kg : t.lb; });
+      document.querySelectorAll('.liftName').forEach(function (el) { el.textContent = st.lift === 'oly' ? t.sum_oly : t[st.lift]; });
+      document.querySelector('.sum').textContent = t['sum_' + st.lift] || '';
+      $('tblTitle').textContent = t[{ cmp: 'tblCmp', score: 'tblScore', max: 'tblMax' }[st.mode]];
+      $('share').textContent = st.mode === 'cmp' ? t.shareCmp : t.shareOwn;
+      t.why[st.mode].forEach(function (x, i) { $(i ? 'why' + i : 'whyTitle').textContent = x; });
+      document.querySelector('.ch').dataset.mode = st.mode;
+      $('rows').className = 'tb' + (st.mode === 'score' ? ' own' : '');
+      $('rows').innerHTML = ''; $('pct').innerHTML = '';
+      ({ cmp: compare, score: points, max: oneRep })[st.mode]();
+    }
+    function sub(id) {
+      if (id === 'gl') return t['s_gl_' + st.lift];
+      if (id === 'sinc') return st.lift === 'oly' ? t.s_sinc_oly : t.s_sinc;
+      if (id === 'ratio' || id === 'allo') return t['s_' + id];
+      return st.lift === 'total' ? t.s_own : t.s_guide;
+    }
+    function row(id, cells) {
+      var li = document.createElement('li');
+      li.innerHTML = '<div><h3></h3><p></p></div>' + cells;
+      li.querySelector('h3').textContent = t['m_' + id]; li.querySelector('p').textContent = sub(id);
+      $('rows').appendChild(li);
+    }
+
+    // Ты и друг.
+    function compare() {
+      var k = st.unit === 'kg' ? 1 : LB, yb = num('yb'), yl = num('yl'), fb = num('fb'), fl = num('fl'), list = methods(st.lift);
+      if (!(yb && yl && fb && fl)) { big.textContent = ''; note.textContent = t.fill; duo.forEach(function (d) { d.classList.remove('win'); d.querySelector('s').style.transform = 'scaleX(0)'; }); return; }
+      var you = 0, fr = 0, need = {}, diff = {};
+      list.forEach(function (id) {
+        var m = M[id], cy = m.coef(st, yb * k), sy = yl * k * cy, sf = fl * k * m.coef(st, fb * k), top = Math.max(sy, sf);
+        var d = diff[id] = (sy - sf) / top, win = Math.abs(d) < TIE ? 0 : d > 0 ? 1 : -1;
+        if (win > 0) you++; else if (win < 0) fr++;
+        need[id] = sf / cy / k;   // сколько тебе поднять для ничьей, в выбранных единицах
+        var bar = function (cls, v, on) { return '<div class="' + cls + (on ? ' win' : '') + '"><b>' + fmt(v, m.dp) + '</b><s style="transform:scaleX(' + (v / top).toFixed(3) + ')"></s></div>'; };
+        row(id, bar('y', sy, win > 0) + bar('fr', sf, win < 0) + '<b class="need">' + Math.round(need[id]) + '</b>');
+        if (id === 'allo') duo.forEach(function (line, i) {
+          line.querySelector('s').style.transform = 'scaleX(' + ((i ? sf : sy) / top).toFixed(3) + ')';
+          line.classList.toggle('win', win === (i ? -1 : 1));
+        });
+      });
+      // Главный вердикт — по масштабу Ярича (вес^0,67), остальные способы — счётом.
+      var a = diff.allo, pct = Math.round(Math.abs(a) * 100);
+      big.textContent = Math.abs(a) < TIE ? t.tie : a > 0 ? t.youBy(pct) : t.friendBy(pct);
+      note.textContent = t.fairBy + '. ' + t.fairNote(Math.round(need.allo), unitName(), short(yl)) + ' ' + t.score(list.length, you, fr, list.length - you - fr);
+    }
+
+    // Мои очки.
+    function points() {
+      var k = st.unit === 'kg' ? 1 : LB, bw = num('yb'), l = num('yl'), list = methods(st.lift);
+      if (!(bw && l)) { big.textContent = ''; note.textContent = t.fillOwn; return; }
+      function pts(id, l, bw) { return l * k * M[id].coef(st, bw * k); }
+      list.forEach(function (id) { row(id, '<b>' + fmt(pts(id, l, bw), M[id].dp) + '</b>'); });
+      var main = ['sinc', 'gl', 'dots'].filter(function (id) { return list.indexOf(id) >= 0; })[0], now = pts(main, l, bw);
+      var up = st.unit === 'kg' ? 5 : 10, off = st.unit === 'kg' ? 1 : 2, d = pts(main, l, bw - off) - now;
+      big.textContent = t['m_' + main] + ' ' + fmt(now, 1);
+      note.textContent = sub(main).charAt(0).toUpperCase() + sub(main).slice(1) + '. ' + (bw > off ? t.gain(up, unitName(), fmt(pts(main, l + up, bw) - now, 1), off, (d < 0 ? '−' : '+') + fmt(Math.abs(d), 1)) : '');
+    }
+
+    // Максимум и проценты. Один повтор — это уже максимум: Эпли на нём завышает на 3 %.
+    var PLATES = { kg: [25, 20, 15, 10, 5, 2.5, 1.25], lb: [45, 35, 25, 10, 5, 2.5] };
+    function plates(side) {
+      var out = [];
+      PLATES[st.unit].forEach(function (p) { while (side >= p - 1e-6) { out.push(p); side -= p; } });
+      return out;
+    }
+    function oneRep() {
+      var w = num('w'), n = Math.round(num('n') || 0);
+      if (!w || n < 1 || n > 20) { big.textContent = ''; note.textContent = t.fillMax; return; }
+      var f = n === 1 ? [w, w, w] : [w * (1 + n / 30), w * 36 / (37 - n), w * Math.pow(n, 0.1)], max = (f[0] + f[1] + f[2]) / 3;
+      big.textContent = (n === 1 ? '' : '≈ ') + (n === 1 ? short(max) : Math.round(max)) + ' ' + unitName();
+      note.textContent = n === 1 ? t.maxOne : t.maxNote(Math.round(f[0]), Math.round(f[1]), Math.round(f[2])) + (n > 10 ? t.maxRough : '');
+      var bar = barWeight(st.bar), by = st.unit === 'kg' ? 2.5 : 5;
+      for (var p = 95; p >= 40; p -= 5) {
+        var raw = max * p / 100, load = Math.round(raw / by) * by, li = document.createElement('li');
+        var set = load > bar ? plates((load - bar) / 2) : [];
+        li.innerHTML = '<span class="p">' + p + '%</span><b>' + short(load) + '</b><span class="pl" aria-hidden="true">' +
+          set.map(function (x) { return '<i class="p' + (st.unit === 'kg' ? '' : 'l') + String(x).replace('.', '_') + '"></i>'; }).join('') + '</span><span class="pt"></span>';
+        li.lastChild.textContent = load < bar ? t.under : set.length ? set.map(short).join(' + ') : t.empty;
+        $('pct').appendChild(li);
+      }
+    }
+
+    // Числа держим в адресе: обновление страницы и смена языка их не теряют.
+    var late = 0;
+    function params(p, swap, all) {
+      function two(a, b) { return [num(a) || '', num(b) || ''].join(','); }
+      ['m', 'g', 'b', 'w', 'y', 'f', 'e', 's'].forEach(function (k) { p.delete(k); });
+      if (st.mode !== 'cmp') p.set('m', st.mode);
+      if (all || st.mode === 'max') { p.set('w', two('w', 'n')); if (st.bar === '15') p.set('b', '15'); }
+      if (all || st.mode !== 'max') { p.set('y', swap ? two('fb', 'fl') : two('yb', 'yl')); p.set('g', st.sport); p.set('e', st.lift); p.set('s', st.sex); }
+      if (all || st.mode === 'cmp') p.set('f', swap ? two('yb', 'yl') : two('fb', 'fl'));
+      p.set('u', st.unit);
+      return p;
+    }
+    function keep() {
+      clearTimeout(late);
+      late = setTimeout(function () { history.replaceState(null, '', location.pathname + '?' + params(new URLSearchParams(location.search), false, true)); }, 300);
+    }
+
+    // ── Ссылка другу ───────────────────────────────────────────────────────
+    // Друг откроет ссылку и окажется «ты»: пары меняем местами.
+    function link() {
+      var p = params(new URLSearchParams(), st.mode === 'cmp'); p.set('ch', 'share');
+      return location.origin + location.pathname + '?' + p;
+    }
+    function ready() {
+      var need = { cmp: ['yb', 'yl', 'fb', 'fl'], score: ['yb', 'yl'], max: ['w', 'n'] }[st.mode];
+      return need.every(num);
+    }
+    var toast = document.getElementById('toast');
+    document.getElementById('share').addEventListener('click', function () {
+      if (!ready()) return;
+      var url = link();
+      count('share');
+      if (navigator.share) {
+        navigator.share({ title: t.title, url: url }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () { toast.textContent = t.copied; });
+      } else {
+        prompt('', url);
+      }
+    });
+
+    // ── GoatCounter: /calculator/<ch>/<событие>, как у /code ────────────────
+    var ch = (q.get('ch') || 'direct').toLowerCase();
+    if (!/^[a-z0-9_-]{1,40}$/.test(ch)) ch = 'other';
+    function count(ev) {
+      if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
+      try {
+        var url = 'https://fitmer.goatcounter.com/count?p=' + encodeURIComponent('/calculator/' + ch + '/' + ev) +
+          '&r=' + encodeURIComponent(document.referrer.indexOf(location.origin + '/') ? document.referrer.split(/[?#]/)[0] : '') + '&rnd=' + Math.random().toString(36).slice(2);
+        if (window.fetch) fetch(url, { mode: 'no-cors', keepalive: true, credentials: 'omit' }).catch(function () {});
+      } catch (e) {}
+    }
+    count('open');
+
+    paint(); render();
+
+    window.FITMER_GET = t.app; // текст полосы над подвалом (service.js)
+  })();
+  </script>
+</body>
+</html>

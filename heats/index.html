@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>/* fitmer.web.app → fitmer.app, website/tools/redirect.js */
+(function () {
+  var l = location;
+  if ((l.hostname !== 'fitmer.web.app' && l.hostname !== 'fitmer.tom.ru') || /^\/\.well-known(\/|$)/.test(l.pathname)) return;
+  var late = false, ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(function () { late = true; if (ctl) ctl.abort(); }, 1500);
+  fetch('https://fitmer.app/landing/ok.txt', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) {
+      if (!late && t.trim() === 'ok') l.replace('https://fitmer.app' + l.pathname + l.search + l.hash);
+    })
+    .catch(function () {});
+})();
+</script>
+  <script>/* тема, website/tools/theme.js */
+(function () {
+  var d = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)');
+  function saved() { try { return localStorage.getItem('fitmer-theme'); } catch (e) { return null; } }
+  function put() { d.dataset.theme = saved() || (dark.matches ? 'dark' : 'light'); dispatchEvent(new Event('fitmer-theme')); }
+  put();
+  dark.addEventListener('change', put);
+  addEventListener('storage', put);
+  // Страница из кэша «Назад» помнит старую тему.
+  addEventListener('pageshow', function (e) { if (e.persisted) put(); });
+  window.FITMER_THEME = function (t) { try { localStorage.setItem('fitmer-theme', t); } catch (e) {} d.dataset.theme = t; dispatchEvent(new Event('fitmer-theme')); };
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f242b">
+  <meta name="color-scheme" content="dark light">
+  <title>Heat planner for CrossFit gyms: schedule and judges · Fitmer</title>
+  <meta name="description" content="Paste your athletes, set lanes and the time cap, and get heats with start times and judges. Print the schedule, send it by link or run it on the gym screen.">
+  <link rel="canonical" href="https://fitmer.app/heats/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fitmer heat planner", "url": "https://fitmer.app/heats/", "description": "Paste your athletes, set lanes and the time cap, and get heats with start times and judges. Print the schedule, send it by link or run it on the gym screen.", "applicationCategory": "SportsApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "ru"]}</script>
+  <!-- Планировщик заходов: список людей → заходы со временем и судьями, печать, ссылка, часы на экран зала.
+       Сервера нет: план лежит в localStorage, в ссылке — после # (имена на сервер не уходят). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="Heat planner for CrossFit gyms">
+  <meta property="og:description" content="Groups, start times and judges from a list of names.">
+  <meta property="og:image" content="https://fitmer.app/og/heats.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fitmer.app/og/heats.jpg">
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/landing/site.css?v=56d54e4a9a">
+  <link rel="stylesheet" href="/landing/service.css?v=2efe0fcbeb">
+  <script src="/landing/chrome.js?v=ac7c46306c" defer></script>
+  <script src="/landing/service.js?v=5b79035482" defer></script>
+  <script src="/landing/ui.js?v=9f3e47a2da" defer></script>
+  <style>
+    .intro { padding-block: 128px 44px; }
+    .intro h1 { font-size: clamp(30px, 3.7vw, 53px); }
+    .intro .sub { margin-top: 16px; }
+    /* План по ссылке: вместо заголовка остаётся только полоса под шапкой. */
+    .intro.bare { padding-block: 72px 0; } .intro.bare .col { display: none; }
+    .cols { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 56px; align-items: start; padding-block: 48px 88px; }
+    .cols.view { grid-template-columns: minmax(0, 1fr); }
+
+    .form { background: var(--surf); border-radius: 28px; box-shadow: var(--sh2); padding: 24px 28px 14px; }
+    .names-top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin-bottom: 8px; }
+    .names-top label { font-weight: 650; font-size: 20px; }
+    .names-top output { color: var(--ink3); font-weight: 600; margin-inline-start: 8px; font-variant-numeric: tabular-nums; }
+    .site .link { min-height: 44px; padding: 0 10px; margin-inline-end: -10px; border-radius: 10px; color: var(--link); font-weight: 600; font-size: 16px; }
+    /* Обычное поле ввода, а номера и ручки лежат поверх построчно: печать, вставка и выделение остаются родными. */
+    .list { --row: 40px; position: relative; max-height: calc(var(--row) * 8.5); overflow-y: auto; overscroll-behavior: contain; border-radius: 16px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); scrollbar-width: thin; }
+    .list textarea { display: block; width: 100%; min-height: calc(var(--row) * 6); margin: 0; resize: none; overflow: hidden; white-space: pre; border: 0; background: none; color: var(--ink); caret-color: var(--act); font: 500 18px/var(--row) var(--text); padding: 0 48px 0 48px; }
+    .hrows { position: absolute; inset: 0 0 auto; pointer-events: none; }
+    .hrow { height: var(--row); display: flex; align-items: center; justify-content: space-between; border-top: 1px solid transparent; }
+    .hrow.cut { border-top-color: color-mix(in oklab, var(--ink3) 50%, transparent); }
+    .hrow span { width: 36px; text-align: right; font-size: 16px; color: var(--ink3); font-variant-numeric: tabular-nums; }
+    .hrow i { width: 44px; height: var(--row); display: grid; place-items: center; color: var(--ink3); cursor: grab; pointer-events: auto; touch-action: none; -webkit-user-select: none; user-select: none; }
+    .hrow i:hover, .hrow.drag i { color: var(--ink); }
+    .hrow.blank > * { visibility: hidden; }
+    .hrow.drag { background: color-mix(in oklab, var(--act) 14%, transparent); border-radius: 10px; }
+    .dragging, .dragging * { cursor: grabbing !important; }
+    .form .hint { margin: 10px 0 8px; font-size: 16px; line-height: 1.4; min-height: 2.8em; color: var(--ink2); }
+    .hset { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 66px; border-top: 1px solid var(--line); font-weight: 500; }
+    .hset > label { flex: 1; }
+    .hstep { display: flex; align-items: center; gap: 6px; }
+    .site .hstep button { width: 44px; height: 44px; border-radius: 50%; background: var(--ctl); box-shadow: var(--rimc); display: grid; place-items: center; touch-action: manipulation; transition: transform .14s var(--out), opacity .2s; }
+    .hstep button:active { transform: scale(.9); }
+    .site .hstep button:disabled { opacity: .4; cursor: default; }
+    .hset input:not([type=checkbox]) { border: 0; margin: 0; height: 44px; border-radius: 12px; background: none; color: var(--ink); caret-color: var(--act); font: 600 26px/1 var(--num); font-variant-numeric: tabular-nums; }
+    .hstep input { width: 56px; text-align: center; -moz-appearance: textfield; appearance: textfield; padding: 0; }
+    .hstep input::-webkit-inner-spin-button, .hstep input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    /* Системный список часов и минут не стилизуется: на компьютере время печатают или листают кнопками, на телефоне открывается барабан. */
+    .hstep #start { width: auto; min-width: 56px; }
+    #start::-webkit-calendar-picker-indicator { display: none; } #start::-webkit-datetime-edit { padding: 0; } #start::-webkit-date-and-time-value { margin: 0; text-align: center; }
+    #start::-webkit-datetime-edit-fields-wrapper { padding: 0; } #start::-webkit-datetime-edit-hour-field, #start::-webkit-datetime-edit-minute-field { border-radius: 6px; padding: 2px 1px; }
+    #start::-webkit-datetime-edit-hour-field:focus, #start::-webkit-datetime-edit-minute-field:focus { background: var(--act); color: var(--act-ink); }
+    #judge { appearance: none; -webkit-appearance: none; flex: none; width: 58px; height: 34px; margin: 0; border-radius: 17px; background: var(--ctl-hi); cursor: pointer; position: relative; transition: background .25s; }
+    #judge::after { content: ""; position: absolute; left: 4px; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .3s var(--swap); }
+    #judge:checked { background: var(--act); }
+    #judge:checked::after { transform: translateX(24px); }
+
+    .plan-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px 24px; }
+    .plan-name { flex: 1; min-width: 0; }
+    .title { display: inline-flex; max-width: calc(100% + 12px); align-items: center; margin-inline-start: -12px; border-radius: 12px; transition: background .2s; }
+    .title:hover, .title:focus-within { background: color-mix(in oklab, var(--act) 9%, transparent); }
+    .title input { field-sizing: content; flex: 0 1 auto; min-width: 80px; max-width: 100%; margin: 0; border: 0; background: none; padding: 4px 12px; font: 900 34px/1.2 var(--head); color: var(--ink); caret-color: var(--act); text-overflow: ellipsis; }
+    .title svg { flex: none; margin-inline-end: 12px; color: var(--ink3); }
+    .view .title { pointer-events: none; } .view .title svg { display: none; }
+    .sum { margin-top: 6px !important; color: var(--ink2); font-size: 19px; font-variant-numeric: tabular-nums; }
+    .plan-acts { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0 -14px; }
+    .site .pact { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 14px; border-radius: 12px; color: var(--link); font-weight: 600; font-size: 17px; transition: background .2s; }
+    .site .pact:hover { background: color-mix(in oklab, var(--act) 9%, transparent); }
+    #toScreen { flex: none; }
+    #planBox .toast { color: var(--ink2); min-height: 0; margin-top: 4px !important; }
+    .toast:empty { display: none; }
+
+    /* В Oswald нет цифр одной ширины: 18:17 уже, чем 18:00. Каждой цифре — своя ячейка (digits() в коде). */
+    .num { font-family: var(--num); white-space: pre; }
+    .num i { display: inline-block; width: .5em; text-align: center; font-style: normal; }
+    .num i.c { width: .26em; }
+
+    #plan { margin-top: 22px; display: grid; gap: 14px; }
+    .heat { display: grid; grid-template-columns: 172px minmax(0, 1fr); column-gap: 24px; background: var(--surf); border-radius: 24px; padding: 20px 28px; box-shadow: var(--sh1); break-inside: avoid; }
+    .heat-top { grid-row: span 2; }
+    .heat time { display: block; font-weight: 600; font-size: 50px; line-height: 1; letter-spacing: -.02em; }
+    .heat .no { display: block; margin-top: 8px; color: var(--ink2); }
+    .lane { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: baseline; min-height: 42px; padding: 7px 0; border-top: 1px solid var(--line); }
+    .no-judge .lane { grid-template-columns: 26px minmax(0, 1fr); }
+    .no-judge .j { display: none; }
+    .lane.cap { min-height: 0; border: 0; padding: 0 0 6px; font-size: 16px; }
+    .lane.cap span { color: var(--ink3); }
+    .lane .n { color: var(--ink3); font-variant-numeric: tabular-nums; }
+    .lane b { font-weight: 650; font-size: 19px; overflow-wrap: anywhere; }
+    .lane .j { color: var(--ink2); overflow-wrap: anywhere; }
+    .lane .need { color: var(--bad); }
+    .empty { padding: 56px 24px !important; border: 1px dashed var(--ink3); border-radius: 24px; text-align: center; color: var(--ink2); }
+    .print-foot, .peek { display: none; }
+
+    /* Фокус обводит элемент целиком: у названия вместе с карандашом. */
+    .site .list:has(textarea:focus-visible), .title:focus-within { box-shadow: inset 0 0 0 2px var(--act); }
+    .site .list textarea:focus-visible, .site .title input:focus-visible { outline: none; }
+    .view .title:focus-within { box-shadow: none; background: none; }
+
+    @media (max-width: 1100px) { .cols { grid-template-columns: 360px minmax(0, 1fr); gap: 36px; } .plan-top { flex-direction: column; } .heat { grid-template-columns: 1fr; padding: 20px 24px 12px; } .heat-top { grid-row: auto; display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px; } .heat time { font-size: 44px; } .heat .no { margin: 0; } }
+    @media (max-width: 900px) {
+      .cols { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 24px 64px; }
+      #planBox { scroll-margin-top: 92px; }
+      /* Итог всегда под рукой, пока расписание ниже экрана. */
+      .site .peek { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 15; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 0 8px 0 20px; border-radius: 18px; background: var(--surf); color: var(--ink); font-weight: 500; text-align: start; box-shadow: var(--shp); }
+      .peek b { padding: 12px 16px; border-radius: 999px; background: var(--act); color: var(--act-ink); font-weight: 800; }
+    }
+    @media (max-width: 700px) {
+      .intro { padding-block: 92px 28px; }
+      .form { margin-inline: -8px; padding: 18px 20px 8px; }
+      .title input { font-size: 27px; }
+      .plan-top > *, #toScreen { width: 100%; }
+      .plan-acts { gap: 0; margin-inline-start: -10px; } .site .pact { padding: 0 10px; font-size: 16px; }
+      .heat { padding: 18px 20px 10px; }
+    }
+
+    /* Экран зала. Смотрят с десяти метров: часы, имена, очередь заходов внизу. */
+    .screen { --tone: var(--ready); position: fixed; inset: 0; z-index: 200; color: #fff; background: color-mix(in oklab, var(--tone) 10%, var(--ground)); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; padding: clamp(16px, 2.2vw, 44px); gap: clamp(16px, 2.2vw, 44px); overflow-y: auto; }
+    .site .screen:focus { outline: none; }
+    .screen.run { --tone: #4bde7f; }
+    .screen.done { --tone: #4bde7f; }
+    .scr-top { display: flex; align-items: center; gap: 24px; min-height: 52px; font-size: clamp(16px, 1.6vw, 32px); }
+    #scrTitle { flex: 1; min-width: 0; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #scrNow { font-size: 1.3em; font-weight: 600; }
+    /* Управление прячется, когда мышь не трогают. */
+    .scr-ctl { display: flex; flex-wrap: wrap; gap: 8px; transition: opacity .3s; }
+    .scr-ctl .btn:disabled { opacity: .4; cursor: default; }
+    .screen.idle { cursor: none; } .screen.idle .scr-ctl:not(:focus-within) { opacity: 0; }
+
+    .scr-mid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(32px, 5vw, 100px); align-items: center; min-height: 0; }
+    .scr-heat { font: 900 clamp(24px, 3vw, 60px)/1.16 var(--head); text-transform: uppercase; }
+    .scr-phase { margin-top: .35em; font-size: clamp(18px, 2vw, 40px); line-height: 1.3; font-weight: 600; color: color-mix(in oklab, var(--tone) 60%, #fff); }
+    .scr-clock { color: var(--tone); font-weight: 700; font-size: min(21vw, 50vh); line-height: 1.12; margin-left: -.03em; }
+    .scr-clock.long { font-size: min(15vw, 50vh); }
+    .screen.done .scr-mid { grid-template-columns: 1fr; }
+    .scr-lists { --k: 1; }
+    .scr-lists p { color: var(--on2); }
+    .screen .lane { grid-template-columns: 1.2em minmax(0, 1.1fr) minmax(0, 1fr); gap: .5em; min-height: 0; padding: .3em 0; line-height: 1.2; border-color: var(--onl); font-size: calc(clamp(20px, min(2.4vw, 4.6vh), 52px) * var(--k)); }
+    .screen .lane b { font: 800 1.25em/1.1 var(--head); }
+    .screen .lane-top { padding: 0 0 .5em; border: 0; }
+    .screen .lane-top p { font-size: clamp(15px, 1.5vw, 30px); }
+    .screen .lane-top p:first-child { grid-column: 1 / 3; }
+    .screen .lane :is(.n, .j) { color: var(--on2); }
+    .screen .lane .need { color: var(--ready); }
+
+    /* Низ: полоса вечера (сегмент — заход) и кто дальше. Всё расписание — в карточках и по ссылке. */
+    .scr-next { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(12px, 1.5vw, 32px); }
+    .queue { display: flex; gap: clamp(4px, .5vw, 10px); }
+    .queue li { flex: 1 1 0; height: clamp(5px, .5vw, 10px); border-radius: 99px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+    .queue span { display: block; height: 100%; background: rgba(255, 255, 255, .45); transform-origin: left; transform: scaleX(0); }
+    .queue .past span { transform: none; }
+    .queue .now span { background: var(--tone); }
+    .next { display: flex; align-items: baseline; gap: .7em; min-height: 1.4em; font-size: clamp(18px, 2vw, 40px); line-height: 1.4; }
+    .next #nextH { color: var(--on2); }
+    .next .num { font-size: 1.2em; font-weight: 600; }
+    .next .crew { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+    .screen.done .scr-next { visibility: hidden; }
+
+    @media (max-width: 760px), (orientation: portrait) {
+      .screen { grid-template-rows: auto auto auto 1fr; gap: 20px; }
+      .scr-top { display: contents; }
+      #scrTitle { grid-row: 1; grid-column: 1; padding-inline-end: 90px; line-height: 32px; } #scrNow { grid-row: 1; grid-column: 1; justify-self: end; }
+      .scr-mid { grid-row: 2; min-height: auto; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 24px; } .scr-next { grid-row: 3; } .scr-ctl { grid-row: 4; align-self: end; }
+      .scr-clock { font-size: 38vw; } .scr-clock.long { font-size: 28vw; }
+      .next { flex-wrap: wrap; } .next .crew { flex-basis: 100%; }
+      .scr-ctl .btn { flex: 1 1 40%; padding-inline: 12px; }
+    }
+
+    @media print {
+      @page { margin: 14mm; }
+      html, body, .site { background: #fff !important; }
+      .hd, .intro, .form, .plan-acts, .toast, .get, .ft, .screen, .peek, #toScreen, .title svg { display: none !important; }
+      .cols { display: block; padding: 0; max-width: none; }
+      #plan { grid-template-columns: 1fr 1fr; }
+      .heat { grid-template-columns: 1fr; box-shadow: none; border: 1px solid #ccc; border-radius: 12px; padding: 14px 16px 8px; }
+      .heat-top { grid-row: auto; display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+      .heat time { font-size: 34px; } .lane { min-height: 0; padding: 4px 0; }
+      .lane .j, .heat .no, .sum, .lane .n { color: #333; }
+      .print-foot { display: block; margin-top: 16px !important; font-size: 12px; color: #555; }
+    }
+  </style>
+</head>
+<body data-chrome="full" data-ch="heats">
+<div class="site">
+  <main class="heats" id="page">
+    <section class="stage intro on-dark"><div class="col"><h1 data-t="h1"></h1><p class="sub" data-t="lead"></p></div></section>
+
+    <div class="col cols" id="cols">
+      <form class="form" id="form" onsubmit="return false">
+        <div class="names-top"><span><label for="names" data-t="names"></label><output id="total" for="names"></output></span><button class="link" type="button" id="clear" data-t="clear"></button></div>
+        <div class="list" id="list"><textarea id="names" rows="1" wrap="off" spellcheck="false" autocomplete="off" aria-describedby="namesHint"></textarea><div class="hrows" id="rows" aria-hidden="true"></div></div>
+        <p class="hint" id="namesHint"></p>
+        <div class="hset"><label for="start" data-t="start"></label><div class="hstep"><button type="button" data-step="-5" data-for="start"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input id="start" type="time" required><button type="button" data-step="5" data-for="start"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
+        <div class="hset"><label for="lanes" data-t="lanes"></label><div class="hstep"><button type="button" data-step="-1" data-for="lanes"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input id="lanes" type="number" min="1" max="30" inputmode="numeric"><button type="button" data-step="1" data-for="lanes"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
+        <div class="hset"><label for="cap" data-t="cap"></label><div class="hstep"><button type="button" data-step="-1" data-for="cap"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input id="cap" type="number" min="1" max="120" inputmode="numeric"><button type="button" data-step="1" data-for="cap"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
+        <div class="hset"><label for="brk" data-t="brk"></label><div class="hstep"><button type="button" data-step="-1" data-for="brk"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input id="brk" type="number" min="0" max="60" inputmode="numeric"><button type="button" data-step="1" data-for="brk"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
+        <div class="hset"><label for="judge" data-t="judges"></label><input id="judge" type="checkbox" role="switch"></div>
+      </form>
+
+      <section id="planBox" aria-labelledby="title">
+        <div class="plan-top">
+          <div class="plan-name">
+            <label class="title"><input id="title" maxlength="60" autocomplete="off" spellcheck="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></label>
+            <p class="sum" id="sum" aria-live="polite"></p>
+          </div>
+          <button class="btn" type="button" id="toScreen"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span data-t="toScreen"></span></button>
+        </div>
+        <div class="plan-acts" id="acts">
+          <button class="pact" type="button" id="share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span data-t="share"></span></button>
+          <button class="pact" type="button" id="copy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span data-t="copy"></span></button>
+          <button class="pact" type="button" id="print"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg><span data-t="print"></span></button>
+          <button class="pact" type="button" id="edit" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span data-t="edit"></span></button>
+        </div>
+        <div class="toast" id="toast" role="status"></div>
+        <h2 class="sr" data-t="peek"></h2>
+        <div id="plan"></div>
+        <p class="print-foot">fitmer.app/heats</p>
+      </section>
+    </div>
+    <button class="peek" type="button" id="peek" hidden><span id="peekSum"></span><b data-t="peek"></b></button>
+
+  </main>
+
+  <div class="screen on-dark night" id="screen" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="scrHeat" hidden>
+    <div class="scr-top">
+      <span id="scrTitle"></span>
+      <div class="scr-ctl">
+        <button class="btn lit" type="button" id="go"></button>
+        <button class="btn soft" type="button" id="minus"></button>
+        <button class="btn soft" type="button" id="plus"></button>
+        <button class="btn soft" type="button" id="close" data-t="close"></button>
+      </div>
+      <span class="num" id="scrNow"></span>
+    </div>
+    <div class="scr-mid">
+      <div>
+        <div class="scr-heat" id="scrHeat"></div>
+        <div class="scr-phase" id="scrPhase"></div>
+        <div class="scr-clock num" id="scrClock"></div>
+      </div>
+      <div class="scr-lists" id="scrLists">
+        <div class="lane lane-top"><p id="scrCurH"></p><p id="scrJudgeH" data-t="judgeCol"></p></div>
+        <ul class="lanes" id="scrCur"></ul>
+      </div>
+    </div>
+    <div class="scr-next">
+      <ol class="queue" id="queue" aria-hidden="true"></ol>
+      <p class="next"><span id="nextH"></span><span class="num" id="nextAt"></span><span class="crew" id="nextCrew"></span></p>
+    </div>
+  </div>
+</div>
+
+  <script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var lang = /^(ru|en)$/.test(q.get('lang') || '') ? q.get('lang') : /^(ru|uk|be|kk)\b/i.test(navigator.language || '') ? 'ru' : 'en';
+    var $ = function (id) { return document.getElementById(id); };
+    var T = {
+      en: {
+        doc: 'Heat planner for CrossFit gyms: schedule and judges · Fitmer',
+        h1: 'Heat planner',
+        lead: 'Paste your athletes and get the groups, start times and judges.',
+        title: 'Name of the plan', names: 'Athletes', namesHint: 'One per line, in starting order. Drag a row by its handle to move it.', demoHint: 'This is an example. Paste your own list.', clear: 'Clear',
+        start: 'First heat', lanes: 'Lanes', cap: 'Time cap, min', brk: 'Break, min', less: 'less', more: 'more',
+        judges: 'Athletes judge each other', who: 'Athlete', judgeCol: 'Judge', peek: 'Schedule',
+        toScreen: 'Run heats', share: 'Send link', copy: 'Copy text', print: 'Print', edit: 'Edit a copy',
+        copiedLink: 'Link copied', copiedText: 'Copied', copyFail: 'The browser blocked copying',
+        empty: 'Add names to see the heats.', heat: 'Heat', judge: 'judge: ', needJudge: 'judge needed',
+        short: function (h, end) { return h + (h === 1 ? ' heat, ' : ' heats, ') + 'done by ' + end; },
+        sum: function (p, h, end) { return p + (p === 1 ? ' athlete, ' : ' athletes, ') + h + (h === 1 ? ' heat, ' : ' heats, ') + 'done by ' + end; },
+        app: 'Training on your own? Fitmer runs AMRAP, EMOM, For Time and Tabata on your phone and calls every phase out loud.',
+        of: function (a, b) { return 'Heat ' + a + ' of ' + b; }, untilStart: 'Until start', working: function (cap) { return 'Work, cap ' + cap; }, finished: 'All heats done', thanks: 'Finish',
+        onFloor: 'On the floor', getReady: 'Get ready', next: 'Next', last: 'Last heat',
+        goStart: 'Start in 10 s', goEnd: 'End this heat', goSure: 'Tap again to end', goAgain: 'Run from the start', minus: ['Start −1 min', 'Next −1 min'], plus: ['Start +1 min', 'Next +1 min'], close: 'Close',
+        defTitle: 'Friday heats',
+        demo: ['Alex', 'Maria', 'Tom', 'Kate', 'Ben', 'Olivia', 'Jack', 'Nina', 'Sam', 'Laura', 'Max', 'Emma', 'Leo', 'Anna']
+      },
+      ru: {
+        doc: 'Планировщик заходов для кроссфит-зала: расписание и судьи · Fitmer',
+        h1: 'Планировщик заходов',
+        lead: 'Вставь список людей и получи группы, время старта и судей.',
+        title: 'Название плана', names: 'Участники', namesHint: 'По одному в строке, в порядке старта. Строку можно перетащить за ручку справа.', demoHint: 'Это пример. Вставь свой список.', clear: 'Очистить',
+        start: 'Первый заход', lanes: 'Мест на площадке', cap: 'Лимит, мин', brk: 'Перерыв, мин', less: 'меньше', more: 'больше',
+        judges: 'Судят друг друга', who: 'Участник', judgeCol: 'Судья', peek: 'Расписание',
+        toScreen: 'Запустить заходы', share: 'Ссылка', copy: 'Скопировать', print: 'Печать', edit: 'Изменить копию',
+        copiedLink: 'Скопировано', copiedText: 'Скопировано', copyFail: 'Браузер не дал скопировать',
+        empty: 'Добавь имена, и здесь появятся заходы.', heat: 'Заход', judge: 'судит ', needJudge: 'нужен судья',
+        short: function (h, end) { return h + ' ' + plural(h, 'заход', 'захода', 'заходов') + ', до ' + end; },
+        sum: function (p, h, end) { return p + ' ' + plural(p, 'участник', 'участника', 'участников') + ', ' + h + ' ' + plural(h, 'заход', 'захода', 'заходов') + ', закончим в ' + end; },
+        app: 'Тренируешься сам? Fitmer ведёт AMRAP, EMOM, For Time и табату на телефоне и вслух объявляет каждую фазу.',
+        of: function (a, b) { return 'Заход ' + a + ' из ' + b; }, untilStart: 'До старта', working: function (cap) { return 'Работа, лимит ' + cap; }, finished: 'Все заходы прошли', thanks: 'Финиш',
+        onFloor: 'На площадке', getReady: 'Готовятся', next: 'Дальше', last: 'Последний заход',
+        goStart: 'Старт через 10 с', goEnd: 'Закончить заход', goSure: 'Нажми ещё раз', goAgain: 'Запустить с начала', minus: ['Старт −1 мин', 'Следующий −1 мин'], plus: ['Старт +1 мин', 'Следующий +1 мин'], close: 'Закрыть',
+        defTitle: 'Заходы в пятницу',
+        demo: ['Саша', 'Маша', 'Дима', 'Катя', 'Лёша', 'Оля', 'Женя', 'Ника', 'Паша', 'Лена', 'Макс', 'Аня', 'Игорь', 'Юля']
+      }
+    };
+    function plural(n, a, b, c) { var d = n % 10, h = n % 100; return d === 1 && h !== 11 ? a : d > 1 && d < 5 && (h < 12 || h > 14) ? b : c; }
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.title = t.doc;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.getAttribute('data-t')]; });
+
+    // ── План ──────────────────────────────────────────────────────────────
+    // delay[h] — сдвиг старта захода, dur[h] — фактическая длина (сек), если закончили раньше.
+    // Оба действуют только в день day: на следующей неделе план снова ровный.
+    var KEY = 'fitmer-heats';
+    function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+    function int(v, lo, hi, def) { v = parseInt(v, 10); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : def; }
+    function clean(o) { // ссылка — чужие данные
+      o = o && typeof o === 'object' ? o : {};
+      var live = o.day === today();
+      function secs(a, lo) { return live && Array.isArray(a) ? a.slice(0, 300).map(function (x) { return x === null ? null : int(x, lo, 86400, null); }) : []; }
+      return {
+        title: typeof o.title === 'string' ? o.title.slice(0, 60) : t.defTitle,
+        names: Array.isArray(o.names) ? o.names.filter(function (x) { return typeof x === 'string' && x.trim(); }).slice(0, 300).map(function (x) { return x.trim().slice(0, 40); }) : t.demo.slice(),
+        start: /^([01]\d|2[0-3]):[0-5]\d$/.test(o.start) ? o.start : '18:00',
+        lanes: int(o.lanes, 1, 30, 6), cap: int(o.cap, 1, 120, 12), brk: int(o.brk, 0, 60, 5),
+        judge: o.judge === false ? false : true,
+        day: today(), delay: secs(o.delay, -86400), dur: secs(o.dur, 0)
+      };
+    }
+    function encode(o) {
+      var bytes = new TextEncoder().encode(JSON.stringify(o)), s = '';
+      bytes.forEach(function (b) { s += String.fromCharCode(b); });
+      return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function decode(s) {
+      var bin = atob(s.replace(/-/g, '+').replace(/_/g, '/'));
+      return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, function (c) { return c.charCodeAt(0); })));
+    }
+    var S, view = false;
+    function load() {
+      S = null; view = false;
+      if (location.hash.length > 1 && location.hash.length < 40000) {
+        try { S = clean(decode(location.hash.slice(1))); view = true; } catch (e) {}
+      }
+      if (!S) { var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} S = clean(saved); }
+    }
+    function save() { if (!view) try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+    // Поровну: 14 человек на 6 мест — 5+5+4, а не 6+6+2.
+    function build() {
+      var n = S.names.length, count = Math.ceil(n / S.lanes), heats = [], i = 0;
+      for (var h = 0; h < count; h++) {
+        var size = Math.floor(n / count) + (h < n % count ? 1 : 0);
+        heats.push({ people: S.names.slice(i, i + size), judges: [], from: i });
+        i += size;
+      }
+      // Судят те, кто только что отработал; первый заход — последние. Не хватает — у кого меньше судейств.
+      if (S.judge) {
+        var duty = S.names.map(function () { return 0; });
+        heats.forEach(function (heat, h) {
+          var pool = [];
+          for (var k = 1; k < count; k++) {
+            var g = heats[(h - k + count) % count];
+            g.people.forEach(function (name, j) { pool.push({ id: g.from + j, name: name, k: k }); });
+          }
+          pool.sort(function (a, b) { return duty[a.id] - duty[b.id] || a.k - b.k || a.id - b.id; });
+          heat.people.forEach(function (_, j) { if (pool[j]) { duty[pool[j].id]++; heat.judges.push(pool[j].name); } else heat.judges.push(null); });
+        });
+      }
+      var hm = S.start.split(':'), at = hm[0] * 3600 + hm[1] * 60;
+      heats.forEach(function (heat, h) {
+        heat.s = at + (S.delay[h] || 0);
+        heat.e = heat.s + (S.dur[h] == null ? S.cap * 60 : S.dur[h]);
+        at = heat.e + S.brk * 60;
+      });
+      return heats;
+    }
+    var clockFmt = new Intl.DateTimeFormat(lang === 'ru' ? 'ru' : (/^en/i.test(navigator.language || '') ? navigator.language : 'en-GB'), { hour: 'numeric', minute: '2-digit' });
+    function clock(sec) { var d = new Date(2026, 0, 1); d.setSeconds(Math.round(sec / 60) * 60); return clockFmt.format(d); }
+
+    function digits(el, text) {
+      if (el.dataset.v === text) return;
+      el.dataset.v = text; el.textContent = '';
+      text.split('').forEach(function (c) {
+        if (!/[\d:]/.test(c)) { el.append(c); return; }
+        var i = document.createElement('i'); if (c === ':') i.className = 'c'; i.textContent = c; el.append(i);
+      });
+    }
+    function lane(tag, n, name, judge, need) {
+      var el = document.createElement(tag); el.className = 'lane';
+      [['span', 'n', n], [tag === 'li' ? 'b' : 'span', '', name], ['span', need ? 'j need' : 'j', S.judge ? judge : '']].forEach(function (c) {
+        var x = document.createElement(c[0]); x.className = c[1]; x.textContent = c[2]; el.appendChild(x);
+      });
+      return el;
+    }
+    function laneList(ul, heat) {
+      ul.textContent = '';
+      heat.people.forEach(function (name, i) {
+        var j = heat.judges[i];
+        ul.appendChild(lane('li', i + 1, name, j === null ? t.needJudge : j, j === null));
+      });
+    }
+    function render() {
+      var heats = build(), plan = $('plan');
+      plan.textContent = '';
+      $('acts').hidden = $('toScreen').hidden = !heats.length;
+      $('total').textContent = S.names.length || '';
+      $('clear').hidden = !S.names.length;
+      paintRows();
+      $('namesHint').textContent = isDemo() ? t.demoHint : t.namesHint;
+      document.querySelectorAll('[data-step]').forEach(function (b) {
+        if (b.dataset.for === 'start') return; var i = $(b.dataset.for), v = S[b.dataset.for] + +b.dataset.step; b.disabled = v < +i.min || v > +i.max;
+      });
+      $('sum').textContent = heats.length ? t.sum(S.names.length, heats.length, clock(heats[heats.length - 1].e)) : '';
+      $('peekSum').textContent = heats.length ? t.short(heats.length, clock(heats[heats.length - 1].e)) : '';
+      peek();
+      if (!heats.length) { var p = document.createElement('p'); p.className = 'empty'; p.textContent = t.empty; plan.appendChild(p); return; }
+      plan.className = S.judge ? '' : 'no-judge';
+      heats.forEach(function (heat, h) {
+        var card = document.createElement('article'); card.className = 'heat';
+        card.innerHTML = '<div class="heat-top"><time class="num"></time><span class="no"></span></div><ul class="lanes"></ul>';
+        digits(card.querySelector('time'), clock(heat.s));
+        card.querySelector('.no').textContent = t.heat + ' ' + (h + 1);
+        var cap = lane('div', '', t.who, t.judgeCol); cap.className = 'lane cap';
+        card.insertBefore(cap, card.lastChild);
+        laneList(card.lastChild, heat);
+        plan.appendChild(card);
+      });
+    }
+
+    // ── Форма ─────────────────────────────────────────────────────────────
+    function fill() {
+      $('title').value = S.title; $('names').value = S.names.join('\n');
+      ['start', 'lanes', 'cap', 'brk'].forEach(function (k) { $(k).value = S[k]; });
+      $('judge').checked = S.judge; $('title').readOnly = view; $('title').setAttribute('aria-label', t.title);
+      $('form').hidden = view; $('edit').hidden = !view; $('cols').classList.toggle('view', view); document.querySelector('.intro').classList.toggle('bare', view); $('share').hidden = $('copy').hidden = view;
+    }
+    function read() {
+      var before = [S.start, S.lanes, S.cap, S.brk].join();
+      var next = clean({ title: $('title').value, names: $('names').value.split('\n'), start: $('start').value || S.start,
+        lanes: $('lanes').value || S.lanes, cap: $('cap').value || S.cap, brk: $('brk').value === '' ? S.brk : $('brk').value,
+        judge: $('judge').checked, day: today(), delay: S.delay, dur: S.dur });
+      if ([next.start, next.lanes, next.cap, next.brk].join() !== before) { next.delay = []; next.dur = []; }
+      S = next; save(); render();
+    }
+    $('form').addEventListener('input', read);
+    $('title').addEventListener('input', read);
+    $('title').addEventListener('keydown', function (e) { if (e.key === 'Enter') e.target.blur(); });
+    // Пример выделяем целиком: вставка сразу заменяет его своим списком.
+    function isDemo() { return S.names.slice().sort().join() === t.demo.slice().sort().join(); }
+    $('names').addEventListener('focus', function () { if (isDemo()) setTimeout(function () { $('names').select(); }, 0); });
+    // До ближайших пяти минут: 18:02 → 18:05, после 23:55 — 00:00.
+    function toFive(hm, by) {
+      var a = hm.split(':'), m = +a[0] * 60 + +a[1], n = by > 0 ? Math.floor(m / by) * by + by : Math.ceil(m / -by) * -by + by;
+      n = (n + 1440) % 1440;
+      return ('0' + Math.floor(n / 60)).slice(-2) + ':' + ('0' + n % 60).slice(-2);
+    }
+    document.querySelectorAll('[data-step]').forEach(function (b) {
+      var id = b.dataset.for;
+      b.setAttribute('aria-label', t[id] + ': ' + (b.dataset.step > 0 ? t.more : t.less));
+      b.addEventListener('click', function () { $(id).value = id === 'start' ? toFive(S.start, +b.dataset.step) : S[id] + +b.dataset.step; read(); $(id).value = S[id]; });
+    });
+    // Номера и ручки поверх поля: одна строка .row на строку текста. Черта — граница захода.
+    var GRIP = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3.5" r="1.4"/><circle cx="10.5" cy="3.5" r="1.4"/><circle cx="5.5" cy="8" r="1.4"/><circle cx="10.5" cy="8" r="1.4"/><circle cx="5.5" cy="12.5" r="1.4"/><circle cx="10.5" cy="12.5" r="1.4"/></svg>';
+    function lines() { return $('names').value.split('\n'); }
+    function paintRows() {
+      var rows = $('rows'), list = lines(), n = 0, cuts = {};
+      build().forEach(function (heat) { if (heat.from) cuts[heat.from] = 1; });
+      while (rows.children.length > list.length) rows.lastChild.remove();
+      while (rows.children.length < list.length) { var el = document.createElement('div'); el.innerHTML = '<span></span><i>' + GRIP + '</i>'; rows.append(el); }
+      list.forEach(function (line, i) {
+        var el = rows.children[i], blank = !line.trim();
+        el.className = 'hrow' + (blank ? ' blank' : cuts[n] ? ' cut' : '') + (drag && drag.at === i ? ' drag' : '');
+        el.firstChild.textContent = blank ? '' : ++n;
+      });
+      $('names').style.height = 'calc(var(--row) * ' + Math.max(6, list.length) + ')';
+    }
+    function move(from, to) {
+      var list = lines();
+      list.splice(to, 0, list.splice(from, 1)[0]);
+      $('names').value = list.join('\n'); read();
+    }
+    var drag = null;
+    $('rows').addEventListener('pointerdown', function (e) {
+      var row = e.target.closest('.hrow'); if (!row || !e.target.closest('i') || e.button) return;
+      e.preventDefault();
+      var at = [].indexOf.call($('rows').children, row);
+      drag = { at: at, y: e.clientY, was: $('names').value, id: e.pointerId };
+      document.documentElement.classList.add('dragging'); paintRows(); requestAnimationFrame(follow);
+    });
+    // Каждый кадр, а не только по движению: у края список прокручивается под неподвижным пальцем.
+    function follow() {
+      if (!drag) return;
+      var box = $('list'), r = box.getBoundingClientRect(), edge = 28;
+      if (drag.y < r.top + edge) box.scrollTop -= 6; else if (drag.y > r.bottom - edge) box.scrollTop += 6;
+      var h = $('rows').firstChild.offsetHeight, last = lines().length - 1;
+      while (last > 0 && !lines()[last].trim()) last--;
+      var to = Math.max(0, Math.min(last, Math.floor((Math.max(r.top, Math.min(r.bottom - 1, drag.y)) - r.top + box.scrollTop) / h)));
+      if (to !== drag.at) { var from = drag.at; drag.at = to; move(from, to); }
+      requestAnimationFrame(follow);
+    }
+    function drop(back) {
+      if (!drag) return;
+      var was = drag.was; drag = null; document.documentElement.classList.remove('dragging');
+      if (back) { $('names').value = was; read(); } else paintRows();
+    }
+    addEventListener('pointermove', function (e) { if (drag && e.pointerId === drag.id) drag.y = e.clientY; });
+    addEventListener('pointerup', function () { drop(); });
+    addEventListener('pointercancel', function () { drop(true); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') drop(true); });
+    // С клавиатуры: Alt+↑ и Alt+↓ двигают строку с курсором.
+    $('names').addEventListener('keydown', function (e) {
+      if (!e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+      e.preventDefault();
+      var el = e.target, pos = el.selectionStart, list = lines(), i = el.value.slice(0, pos).split('\n').length - 1, to = i + (e.key === 'ArrowUp' ? -1 : 1);
+      if (to < 0 || to >= list.length) return;
+      var col = pos - (i ? list.slice(0, i).join('\n').length + 1 : 0);
+      move(i, to);
+      pos = (to ? lines().slice(0, to).join('\n').length + 1 : 0) + col;
+      el.setSelectionRange(pos, pos);
+    });
+    // Телефон: плашка с итогом, пока расписание не на экране.
+    function peek() { $('peek').hidden = view || !S.names.length || $('planBox').getBoundingClientRect().top < innerHeight - 160; }
+    addEventListener('scroll', peek, { passive: true }); addEventListener('resize', peek);
+    $('peek').addEventListener('click', function () { $('planBox').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+    ['lanes', 'cap', 'brk', 'start'].forEach(function (id) { $(id).addEventListener('change', function () { $(id).value = S[id]; }); });
+    $('clear').addEventListener('click', function () { $('names').value = ''; read(); $('names').focus(); });
+    $('edit').addEventListener('click', function () {
+      history.replaceState(null, '', location.pathname + location.search); view = false; save(); fill(); render(); $('names').focus();
+    });
+
+    function toast(s) { $('toast').textContent = s; setTimeout(function () { $('toast').textContent = ''; }, 4000); }
+    function copy(id, text, ok) {
+      if (!navigator.clipboard) { toast(t.copyFail); return; }
+      navigator.clipboard.writeText(text).then(function () {
+        var b = $(id), label = b.querySelector('span'); label.textContent = ok; b.classList.add('ok');
+        clearTimeout(b.timer); b.timer = setTimeout(function () { label.textContent = t[id]; b.classList.remove('ok'); }, 2000);
+      }, function () { toast(t.copyFail); });
+    }
+    $('share').addEventListener('click', function () {
+      var url = location.origin + location.pathname + '?ch=share#' + encode(S);
+      count('share');
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ title: S.title, url: url }).catch(function () {});
+      else copy('share', url, t.copiedLink);
+    });
+    $('copy').addEventListener('click', function () {
+      count('copy');
+      copy('copy', [S.title].concat(build().map(function (heat, h) {
+        return '\n' + clock(heat.s) + ' · ' + t.heat + ' ' + (h + 1) + '\n' + heat.people.map(function (n, i) {
+          return (i + 1) + '. ' + n + (S.judge ? ' (' + (heat.judges[i] === null ? t.needJudge : t.judge + heat.judges[i]) + ')' : '');
+        }).join('\n');
+      })).join('\n'), t.copiedText);
+    });
+    $('print').addEventListener('click', function () { count('print'); window.print(); });
+
+    // ── Экран зала ────────────────────────────────────────────────────────
+    var tick, lock, audio, lastSeg = '', lastLeft = 0, sure = 0, shown = '';
+    function now() {
+      var d = new Date(), s = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds() + d.getMilliseconds() / 1000;
+      var hm = S.start.split(':'), start = hm[0] * 3600 + hm[1] * 60;
+      return s < start - 43200 ? s + 86400 : s; // вечер, перешедший за полночь
+    }
+    function phase() {
+      var heats = build(), n = now();
+      for (var h = 0; h < heats.length; h++) {
+        // Следующий мог стартовать раньше конца лимита, поэтому идём до первого незаконченного.
+        if (n < heats[h].s) return { k: 'wait', h: h, n: n, heats: heats };
+        if (n < heats[h].e) return { k: 'run', h: h, n: n, heats: heats };
+      }
+      return { k: 'done', h: heats.length, n: n, heats: heats };
+    }
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    function pad(s) { return s.length < 5 ? '0' + s : s; } // 09:59 → 10:00 без скачка ширины
+    function mmss(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + ':' + two(m) + ':' + two(s % 60) : m + ':' + two(s % 60); }
+    function beep(freq, len) {
+      if (!audio) return;
+      var o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime;
+      o.type = 'square'; o.frequency.value = freq; g.gain.setValueAtTime(.18, at); g.gain.exponentialRampToValueAtTime(.001, at + len);
+      o.connect(g); g.connect(audio.destination); o.start(at); o.stop(at + len);
+    }
+    function paint() {
+      var p = phase(), cur = p.heats[p.h], el = $('screen');
+      el.className = 'screen on-dark night ' + p.k + (Date.now() - moved > 4000 ? ' idle' : '');
+      $('scrJudgeH').hidden = !S.judge;
+      $('scrTitle').textContent = S.title || t.defTitle;
+      digits($('scrNow'), clockFmt.format(new Date()));
+      var left = p.k === 'wait' ? Math.ceil(cur.s - p.n) : p.k === 'run' ? Math.ceil(cur.e - p.n) : 0;
+      var text = p.k === 'wait' ? pad(mmss(left)) : p.k === 'run' ? pad(mmss(Math.floor(p.n - cur.s))) : t.thanks;
+      digits($('scrClock'), text);
+      $('scrClock').classList.toggle('long', text.length > 5 && p.k !== 'done');
+      var fill = $('queue').querySelector('.now span');
+      if (fill) fill.style.transform = 'scaleX(' + (p.k === 'run' ? Math.min(1, (p.n - cur.s) / (cur.e - cur.s)) : 0) + ')';
+      // 3-2-1 перед стартом и перед концом лимита, длинный — в момент смены.
+      var seg = p.k + p.h, last = p.k !== 'done' && left <= 3 ? left : 0;
+      if (seg !== lastSeg) { if (lastSeg) beep(880, 1); lastSeg = seg; lastLeft = 0; }
+      if (last && last !== lastLeft) beep(440, .25);
+      lastLeft = last;
+      $('go').textContent = p.k === 'wait' ? t.goStart : p.k === 'done' ? t.goAgain : sure > Date.now() ? t.goSure : t.goEnd;
+      var hasNext = p.k === 'wait' || p.h + 1 < p.heats.length;
+      $('minus').hidden = $('plus').hidden = p.k === 'done' || !hasNext;
+      $('minus').disabled = !canEarlier(p);
+      $('minus').textContent = t.minus[p.k === 'run' ? 1 : 0]; $('plus').textContent = t.plus[p.k === 'run' ? 1 : 0];
+      var key = JSON.stringify([p.k, p.h, S]);
+      if (key === shown) return;
+      shown = key;
+      $('scrHeat').textContent = p.k === 'done' ? t.finished : t.of(p.h + 1, p.heats.length);
+      $('scrPhase').textContent = p.k === 'wait' ? t.untilStart : p.k === 'run' ? t.working(mmss(S.cap * 60)) : '';
+      $('scrLists').hidden = p.k === 'done';
+      if (cur) {
+        $('scrCurH').textContent = p.k === 'run' ? t.onFloor : t.getReady;
+        laneList($('scrCur'), cur);
+        $('scrLists').style.setProperty('--k', Math.max(.5, Math.min(1.3, 7 / cur.people.length)));
+      }
+      $('queue').innerHTML = p.heats.map(function (heat, h) { return '<li class="' + (h < p.h ? 'past' : h === p.h ? 'now' : '') + '"><span></span></li>'; }).join('');
+      var next = p.heats[p.h + 1];
+      $('nextH').textContent = next ? t.next : t.last;
+      digits($('nextAt'), next ? clock(next.s) : '');
+      $('nextCrew').textContent = next ? next.people.join(', ') : '';
+    }
+    function commit() { S.day = today(); save(); render(); paint(); }
+    // Двигаем ближайший старт: до него — текущий заход, во время работы — следующий.
+    function target(p) { return p.k === 'run' ? p.h + 1 : p.h; }
+    // «−1» оставляет минимум минуту до старта и минуту перерыва после предыдущего захода.
+    function canEarlier(p) {
+      var h = target(p), heat = p.heats[h];
+      return !!heat && heat.s - 60 >= Math.max(p.n, h ? p.heats[h - 1].e : 0) + 60;
+    }
+    function shift(sec) {
+      var p = phase(), h = target(p);
+      if (!p.heats[h] || (sec < 0 && !canEarlier(p))) return;
+      S.delay[h] = (S.delay[h] || 0) + sec; commit();
+    }
+    $('plus').addEventListener('click', function () { shift(60); });
+    $('minus').addEventListener('click', function () { shift(-60); });
+    $('go').addEventListener('click', function () {
+      var p = phase();
+      if (p.k === 'run') {
+        if (sure < Date.now()) { sure = Date.now() + 3000; paint(); return; }
+        sure = 0; S.dur[p.h] = Math.max(0, Math.floor(p.n - p.heats[p.h].s));
+      } else if (p.k === 'wait') {
+        S.delay[p.h] = Math.round((S.delay[p.h] || 0) + p.n + 10 - p.heats[p.h].s);
+      } else {
+        var d = new Date(); S.start = two(d.getHours()) + ':' + two(d.getMinutes()); S.dur = []; S.delay = [d.getSeconds() + 10]; $('start').value = S.start;
+      }
+      commit();
+    });
+    function wake() { if (navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').then(function (l) { lock = l; if ($('screen').hidden) l.release(); }, function () {}); }
+    var moved = 0;
+    ['pointermove', 'pointerdown', 'keydown'].forEach(function (e) { $('screen').addEventListener(e, function () { moved = Date.now(); $('screen').classList.remove('idle'); }); });
+    function open() {
+      moved = Date.now();
+      count('screen');
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!audio && AC) audio = new AC();
+      if (audio) audio.resume();
+      lastSeg = shown = ''; $('screen').hidden = false; $('page').inert = true; document.documentElement.style.overflow = 'hidden';
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+      wake(); paint(); tick = setInterval(paint, 100); $('screen').focus();
+    }
+    function close() {
+      if ($('screen').hidden) return;
+      clearInterval(tick); $('screen').hidden = true; $('page').inert = false; document.documentElement.style.overflow = '';
+      if (lock) { lock.release(); lock = null; }
+      if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+      $('toScreen').focus();
+    }
+    $('toScreen').addEventListener('click', open);
+    $('close').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) close(); });
+    document.addEventListener('visibilitychange', function () { if (!$('screen').hidden) wake(); });
+
+    // ── GoatCounter: /heats/<ch>/<событие>, как у /calculator ─────────────
+    var ch = (q.get('ch') || 'direct').toLowerCase();
+    if (!/^[a-z0-9_-]{1,40}$/.test(ch)) ch = 'other';
+    function count(ev) {
+      if (!/(^|\.)fitmer\./.test(location.hostname)) return;
+      try { fetch('https://fitmer.goatcounter.com/count?p=' + encodeURIComponent('/heats/' + ch + '/' + ev) + '&r=' + encodeURIComponent(document.referrer.indexOf(location.origin + '/') ? document.referrer.split(/[?#]/)[0] : '') + '&rnd=' + Math.random().toString(36).slice(2), { mode: 'no-cors', keepalive: true, credentials: 'omit' }); } catch (e) {}
+    }
+
+    function init() { load(); fill(); render(); }
+    window.addEventListener('hashchange', init);
+    init(); count('open');
+
+    window.FITMER_GET = t.app; // текст полосы над подвалом (service.js)
+  })();
+  </script>
+</body>
+</html>

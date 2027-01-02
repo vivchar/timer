@@ -1,0 +1,167 @@
+/* Организаторам (/compete), календарь (/tournaments) и кубки (/cup, /cup-2). Общее — site.css.
+   Разметка — website/tools/{compete,tournaments,cup}.html. */
+
+/* ---------- верх: заголовок и разделы страницы ---------- */
+.oh { padding-block: 148px 60px; }
+.oh .col { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 72px; align-items: end; }
+.oh h1 { font-size: clamp(29px, 3.5vw, 50px); overflow-wrap: break-word; }
+.oh .sub { margin-top: 22px; }
+.oh .btn { margin-top: 32px; }
+.facts-l { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 22px; font-weight: 600; color: var(--ink2); }
+
+/* ---------- кадр судьи ---------- */
+.jd { background: var(--surf); }
+.jg { display: grid; grid-template-columns: minmax(0,460px) minmax(0,1fr); gap: 88px; align-items: center; }
+.jg .shot { aspect-ratio: 544/736; box-shadow: var(--sh2); }
+.jg .pin { position: absolute; z-index: 3; width: 32px; height: 32px; margin: -16px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #1a1f26; font: 700 16px/1 var(--text); box-shadow: 0 0 0 5px rgba(255,255,255,.28), 0 4px 12px rgba(0,0,0,.4); }
+.jg .sub { margin-top: 18px; }
+.nums { margin-top: 30px; }
+.nums li { display: grid; grid-template-columns: 32px minmax(0,1fr); gap: 18px; padding: 16px 0; border-top: 1px solid var(--line); }
+.nums i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--act); color: var(--act-ink); font: 700 16px/1 var(--text); }
+
+/* ---------- время из сети и проверка по номеру ---------- */
+.net { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; }
+.net > div { display: flex; flex-direction: column; gap: 14px; padding: 40px 44px; border-radius: 26px; background: var(--tint); }
+.net > div + div { background: var(--surf); box-shadow: var(--sh1); }
+.net h3 { font-size: 26px; }
+.net p { color: var(--ink2); max-width: 34em; }
+.net .ph { align-self: center; width: 240px; height: 300px; overflow: hidden; margin: auto 0 -40px; border-radius: 34px 34px 0 0; border: 7px solid #14181e; border-bottom: 0; }
+.net .ph img { width: 100%; }
+.net form { margin-top: auto; display: flex; align-items: end; gap: 12px; opacity: .6; }
+.net form .fld { flex: 1; min-width: 0; }
+.net .soon { font-weight: 700; color: var(--link); }
+
+/* ---------- как атлет снимает ---------- */
+.how4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 48px 32px; margin-top: 44px; }
+.how4 .ph, .fmt .ph { border-radius: 34px; overflow: hidden; border: 7px solid #14181e; box-shadow: var(--sh2); }
+.how4 .ph { margin-bottom: 24px; }
+.how4 .ph img, .fmt .ph img { width: 100%; }
+/* Ролик в окне камеры, поверх — интерфейс приложения с прозрачностью. Проценты — места на снимке 780×1688 (лёжа 1688×780), см. compete_over.py. */
+.ph.live { position: relative; background: #000; }
+.ph.live .cl { position: absolute; left: 0; top: 6.87%; height: 82.17%; }
+.ph.live.land .cl { left: 8.95%; top: 0; width: 82.1%; height: 100%; }
+.ph.live img { position: relative; display: block; height: auto; }
+.tick { position: absolute; background-repeat: no-repeat; animation: 7s steps(var(--n), jump-none) infinite tick; animation-play-state: var(--play, paused); }
+@keyframes tick { from { background-position-x: 0; } to { background-position-x: 100%; } }
+.live.on { --play: running; }
+.tick.prep, .tick.run { left: 1.54%; top: 11.85%; width: 32.82%; height: 5.69%; }
+.tick.prep { --n: 7; background-image: url(/compete/img/tick-prep.webp?v=0c33deeb26); background-size: 700% 100%; }
+.tick.run { --n: 10; animation-duration: 10s; background-image: url(/compete/img/tick-run.webp?v=c0251f651f); background-size: 1000% 100%; }
+.tick.big { --n: 7; left: 23.08%; top: 33.77%; width: 53.85%; height: 24.88%; background-image: url(/compete/img/tick-big.webp?v=2c2090783d); background-size: 700% 100%; }
+.tick.lie { --n: 10; animation-duration: 10s; left: 9.72%; top: 10.77%; width: 15.17%; height: 12.31%; background-image: url(/compete/img/tick-land.webp?v=8a1fb05fc0); background-size: 1000% 100%; }
+@media (prefers-reduced-motion: reduce) { .tick { animation: none; } }
+.how4 h3 { margin-bottom: 10px; }
+.how4 p, .how4 li { color: var(--ink2); }
+.ticks { margin-top: 12px !important; display: grid; gap: 8px; }
+.ticks li { display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 10px; }
+.ticks .ic { color: var(--link); margin-top: 4px; }
+
+/* ---------- форматы ---------- */
+.fmt { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 72px; margin-top: 40px; }
+.fmt p { color: var(--ink2); margin-top: 10px; }
+.fmt ul { margin-top: 24px; }
+.fmt li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding: 15px 0; border-top: 1px solid var(--line); }
+.fmt li b { font: 700 15px/1.6 Archivo, sans-serif; letter-spacing: .02em; }
+.fmt li .rest { color: var(--rest); }
+.fmt li span { color: var(--ink2); }
+.fmt .land { margin-top: 24px; }
+
+/* ---------- турнир в приложении ---------- */
+.need li { display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 14px; padding: 15px 0; border-top: 1px solid var(--line); }
+.need .ic { color: var(--link); margin-top: 4px; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+.yrs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; }
+.yrs b { display: block; font: 600 clamp(36px, 4vw, 54px)/1.15 var(--num); }
+.yrs span { color: var(--ink2); }
+.site .talk { background: var(--surf); }
+
+/* ---------- календарь турниров ---------- */
+.t-list { display: grid; }
+.t-card { display: grid; grid-template-columns: 132px minmax(0,1fr) auto; gap: 8px 40px; align-items: center; padding: 34px 0; border-top: 1px solid var(--line); }
+.t-card:last-child { border-bottom: 1px solid var(--line); }
+.t-logo { display: grid; place-items: center; width: 132px; height: 132px; border-radius: 28px; background: var(--g-deep); color: #9aa5b3; overflow: hidden; }
+.t-logo img { width: 84%; }
+.t-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-weight: 600; color: var(--ink2); }
+.t-status { color: var(--link); }
+.t-status:empty { display: none; }
+.t-card h2 { font-size: clamp(22px, 2.3vw, 32px); margin-block: 6px 8px; }
+.t-card p:not(.t-meta) { color: var(--ink2); max-width: 44em; }
+.t-tasks { margin-top: 12px !important; }
+.t-tasks b { font-weight: 700; }
+.t-tasks span { margin-inline-start: 8px; font: 700 14px/1 Archivo, sans-serif; color: var(--ink2); }
+.t-card.past { opacity: .62; }
+.t-card.now { grid-template-columns: 220px minmax(0,1fr); padding: 40px 48px; margin-bottom: 40px; border: 0; border-radius: 26px; background: var(--surf); box-shadow: var(--sh2); }
+.t-card.now .t-logo { width: 220px; height: 220px; }
+.t-card.now h2 { font-size: clamp(26px, 3.1vw, 44px); }
+.t-card.now .t-rules { grid-column: 2; justify-self: start; margin-top: 12px; }
+.own { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+.own .sub { margin-top: 14px; }
+
+/* ---------- страница кубка: тексты в tools/cup*, разметка их простая ---------- */
+.cup > .hero { position: relative; isolation: isolate; color: var(--on0); }
+.cup-top .hero { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px 48px; align-items: end; }
+.cup-top .kicker { display: none; }
+.cup-top h1 span { color: var(--link); }
+.cup-top .sub { font-size: 20px; margin-top: 14px; }
+.site .cup-top .clock { display: block; height: auto; letter-spacing: -.02em; font: 600 20px/1 var(--num); text-align: end; }
+.cup-top .clock b { display: block; font-size: clamp(110px, 15vw, 210px); font-weight: 600; line-height: .95; }
+.cup-top .clock span { display: none; }
+.site .cup-top .facts { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 18px 64px; margin-top: 12px; padding-top: 22px; border-top: 1px solid var(--onl); }
+.cup-top dt { color: var(--on2); }
+.cup-top dd { font-weight: 700; font-size: 20px; }
+.cup { max-width: 860px !important; padding-block: 24px 96px; }
+.cup h2 { font-size: clamp(23px, 2.5vw, 32px); margin: 56px 0 18px; }
+.cup :is(p, li) { color: var(--ink2); }
+.cup p { margin-bottom: 14px; }
+.cup b { color: var(--ink); font-weight: 700; }
+.cup ol { counter-reset: s; }
+.cup ol li { counter-increment: s; display: block; position: relative; padding: 16px 0; padding-inline-start: 50px; border-top: 1px solid var(--line); }
+.cup ol li::before { content: counter(s); position: absolute; inset-inline-start: 0; top: 15px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--act); color: var(--act-ink); font: 700 16px/1 var(--text); }
+.cup ul li { padding: 13px 0; border-top: 1px solid var(--line); }
+.cup .card { padding: 22px 0; border-top: 1px solid var(--line); }
+.cup .card h3 { margin-bottom: 8px; }
+.cup .card p { margin: 0; }
+.cup .send { display: grid; gap: 22px; padding: 40px 44px; border-radius: 26px; background: var(--surf); box-shadow: var(--sh1); }
+.cup .send > label:not(.check), .cup .send legend { display: block; font-weight: 600; padding: 0; }
+.cup .send small { display: block; font-weight: 400; font-size: 16px; color: var(--ink3); margin-bottom: 8px; }
+.cup .send input:not([type=radio]):not([type=checkbox]):not(.hp) { width: 100%; min-height: 54px; padding: 0 17px; border: 0; border-radius: 18px; font: 500 17px/1.3 var(--text); color: var(--ink); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .2s; }
+.cup .send input:not([type=radio]):not([type=checkbox]):not(.hp):focus { outline: none; box-shadow: inset 0 0 0 2px var(--act), 0 0 0 4px color-mix(in oklab, var(--act) 18%, transparent); }
+.cup .send input.bad:not(.hp) { box-shadow: inset 0 0 0 2px var(--bad) !important; }
+.cup .send fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.cup .send legend { margin-bottom: 6px; }
+.cup .send :is(.opt, .check) { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--ink2); }
+.cup .send :is(.opt, .check) input { width: 22px; height: 22px; margin: 0; accent-color: var(--act); flex: none; }
+.cup .send :is(.bad-box, .bad-box legend) { color: var(--bad); }
+.cup .send .hp { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.cup .send button { justify-self: start; }
+.cup .send .status { margin: 0; min-height: 1.5em; }
+.cup .send .status.ok { color: var(--link); font-weight: 700; }
+.cup .send .status.err { color: var(--bad); }
+
+@media (max-width: 1040px) {
+  .oh .col, .jg, .fmt { grid-template-columns: minmax(0,1fr); gap: 44px; }
+  .jg .shot { width: 100%; max-width: 460px; }
+  .how4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .oh { padding-top: 104px; }
+  .net { grid-template-columns: minmax(0,1fr); }
+  .net > div { padding: 28px 24px; }
+  .net .ph { margin-bottom: -28px; }
+  .net form { flex-direction: column; align-items: stretch; }
+  .how4 { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(74vw, 280px); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scroll-padding-inline: var(--pad); padding-bottom: 12px; }
+  .how4 > li { scroll-snap-align: start; }
+  .yrs { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .t-card, .t-card.now { grid-template-columns: 72px minmax(0,1fr); gap: 14px 18px; align-items: start; }
+  .t-card .t-logo, .t-card.now .t-logo { width: 72px; height: 72px; border-radius: 18px; }
+  .t-logo svg { width: 30px; }
+  .t-card.now { padding: 26px 22px; border-radius: 26px; }
+  .t-card .t-rules { grid-column: 1/-1; justify-self: start; }
+  .t-card.now .t-rules { grid-column: 1/-1; }
+  .t-body { display: contents; }
+  .t-head { align-self: center; }
+  .t-text { grid-column: 1/-1; }
+  .cup-top .hero { grid-template-columns: minmax(0,1fr); }
+  .site .cup-top .clock { order: -1; text-align: start; }
+  .cup .send { padding: 26px 20px; border-radius: 26px; }
+}

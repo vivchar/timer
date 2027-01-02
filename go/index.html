@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1a1f26">
+  <link rel="icon" href="/favicon.png">
+  <title>Opening Fitmer…</title>
+  <!-- Превью ссылки в мессенджерах (Instagram, Telegram): без этих тегов карточка
+       показывает «Opening Fitmer…» без картинки. Значения — как на главной (website/tools/landing.html). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="Fitmer: interval timer for WODs, HIIT and boxing">
+  <meta property="og:description" content="Interval timer for WODs, HIIT and boxing. Counts out loud over your music and films your workout with the clock in frame.">
+  <meta property="og:image" content="https://fitmer.app/og/landing.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fitmer — interval fitness timer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fitmer.app/og/landing.jpg">
+  <!-- Страница живёт меньше секунды, поэтому всё вшито: внешний файл стилей или шрифт не успел бы. Вид один у /go и /rate. -->
+  <style>
+    html{height:100%;background:#1a1f26}
+    body{min-height:100vh;min-height:100svh;margin:0;color:#eef1f4;font:600 20px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      background:radial-gradient(120% 90% at 12% 118%,rgba(75,222,127,.44),rgba(75,222,127,.28) 34%,rgba(75,222,127,.09) 68%,transparent) #1a1f26;
+      display:grid;place-items:center;-webkit-font-smoothing:antialiased}
+    main{width:min(300px,100vw - 48px);text-align:center}
+    svg{display:block;width:100%;height:auto;fill:#fff}
+    svg .m{fill:#4bde7f}
+    .bar{display:flex;gap:5px;margin:30px 0 22px}
+    .bar i{flex:1;height:12px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}
+    .bar i::before{content:"";display:block;height:100%;border-radius:4px;background:linear-gradient(180deg,#7ceaa2,#4bde7f);opacity:0;animation:on .16s ease-out forwards;animation-delay:calc(var(--n)*.1s)}
+    @keyframes on{to{opacity:1}}
+    p{margin:0}
+    /* Кнопка появляется, только если магазин не открылся сам или человек вернулся назад. */
+    a{display:grid;place-items:center;min-height:56px;margin-top:26px;padding:0 20px;border-radius:14px;color:#fff;font-weight:650;font-size:18px;text-decoration:none;
+      background:linear-gradient(180deg,#258b56,#1b7c48 72%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 24px -10px rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:opacity .3s}
+    a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    .late a{opacity:1;visibility:visible}
+    @media (prefers-reduced-motion:reduce){.bar i::before{animation:none;opacity:1}a{transition:none}}
+  </style>
+</head>
+<body>
+  <main>
+    <svg viewBox="0 0 4627 686" aria-hidden="true"><path d="M74 686V-2H697V166H307V283H646V447H307V686ZM808 686V-2H1041V686ZM1396 686V180H1138V-2H1886V180H1629V686Z"/><path class="m" d="M1985 686V-2H2331L2405 245Q2411 262 2419 290Q2426 319 2434 351Q2442 382 2448 407H2456Q2461 387 2468 358Q2476 330 2484 300Q2492 269 2499 245L2573 -2H2908V686H2680V413Q2680 380 2680 344Q2681 307 2681 274Q2682 240 2682 217H2674Q2669 238 2662 267Q2654 296 2647 324Q2639 351 2632 372L2534 686H2343L2244 372Q2236 346 2228 317Q2220 288 2213 262Q2207 235 2202 217H2194Q2195 238 2196 270Q2197 303 2197 340Q2198 377 2198 413V686ZM3058 686V-2H3720V166H3292V258H3660V418H3292V518H3727V686ZM3844 686V-2H4354Q4431 -2 4483 29Q4534 61 4560 112Q4586 163 4586 222Q4586 289 4555 342Q4525 394 4469 426L4604 686H4341L4237 463H4077V686ZM4077 301H4284Q4311 301 4329 282Q4348 263 4348 230Q4348 209 4339 194Q4331 179 4317 170Q4302 162 4284 162H4077Z"/></svg>
+    <div class="bar" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i></div>
+    <p id="t" role="status">Opening Fitmer</p>
+    <a id="manual" href="/">Open Fitmer</a>
+  </main>
+  <script>
+  // Smart store-redirect with per-channel attribution.
+  // Usage in posts: https://fitmer.app/go?ch=<channel>[&c=<campaign>]
+  // ch ∈ canonical vocabulary (docs/publishing/install-attribution.md)
+  (function () {
+    var APPLE = 'https://apps.apple.com/app/apple-store/id1509055701?pt=121440697&mt=8&ct=';
+    var PLAY  = 'https://play.google.com/store/apps/details?id=com.vivchar.fitmer&referrer=';
+    var WEB   = location.origin + '/';
+    // GoatCounter endpoint. ПУСТО по умолчанию → клик-beacon НЕ шлётся.
+    // Заполнить ТОЛЬКО после регистрации сайта в GoatCounter, иначе beacon уйдёт на
+    // незаклеймленный поддомен — его может занять кто угодно и собирать твою
+    // клик-телеметрию. После регистрации: 'https://<твой-код>.goatcounter.com/count'
+    var GC    = 'https://fitmer.goatcounter.com/count';
+
+    var p = new URLSearchParams(location.search);
+    var ch = (p.get('ch') || 'direct').toLowerCase();
+    if (!/^[a-z0-9_-]{1,40}$/.test(ch)) ch = 'other';
+    var camp = (p.get('c') || 'social').toLowerCase();
+    if (!/^[a-z0-9_-]{1,40}$/.test(camp)) camp = 'social';
+
+    var ua = navigator.userAgent || '';
+    var isAndroid = /android/i.test(ua);
+    // Android первым: эмуляторы и часть устройств отдают platform MacIntel с тачем.
+    var isIOS = !isAndroid && (/iphone|ipad|ipod/i.test(ua) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)); // iPadOS
+    var platform = isIOS ? 'ios' : isAndroid ? 'android' : 'web';
+
+    // Обычную ссылку Google Play браузер Instagram открывает у себя, без входа в аккаунт. intent:// ведёт в приложение
+    // (через вопрос Instagram «Продолжить»). В других встроенных браузерах не проверено, там ссылка прежняя.
+    var inInstagram = isAndroid && /instagram/i.test(ua);
+    function playLink(url) {
+      return inInstagram ? url.replace(/^https:/, 'intent:') +
+        '#Intent;scheme=https;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(url) + ';end' : url;
+    }
+
+    var target;
+    if (platform === 'ios') {
+      target = APPLE + encodeURIComponent(ch);
+    } else if (platform === 'android') {
+      target = playLink(PLAY + encodeURIComponent('utm_source=' + ch + '&utm_medium=social&utm_campaign=' + camp));
+    } else {
+      target = WEB + '?utm_source=' + encodeURIComponent(ch) + '&utm_medium=social';
+    }
+    document.getElementById('manual').href = target;
+
+    // Подписи на языке телефона; магазин по-английски, как он и называется.
+    (function () {
+      var T = {"en":["Opening {s}","Open {s}"],"ru":["Открываем {s}","Открыть {s}"],"uk":["Відкриваємо {s}","Відкрити {s}"],"de":["{s} wird geöffnet","{s} öffnen"],"es":["Abriendo {s}","Abrir {s}"],"fr":["Ouverture de {s}","Ouvrir {s}"],"pt":["Abrindo {s}","Abrir {s}"],"it":["Apertura di {s}","Apri {s}"],"nl":["{s} wordt geopend","{s} openen"],"da":["Åbner {s}","Åbn {s}"],"nb":["Åpner {s}","Åpne {s}"],"cs":["Otevíráme {s}","Otevřít {s}"],"hr":["Otvaramo {s}","Otvori {s}"],"hu":["{s} megnyitása","{s} megnyitása"],"tr":["{s} açılıyor","{s} aç"],"id":["Membuka {s}","Buka {s}"],"ja":["{s}を開いています","{s}を開く"],"ko":["{s} 여는 중","{s} 열기"],"th":["กำลังเปิด {s}","เปิด {s}"],"ar":["جارٍ فتح {s}","افتح {s}"]};
+      var l = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').slice(0, 2).toLowerCase(), a = document.getElementById('manual');
+      if (l === 'no' || l === 'nn') l = 'nb';
+      if (!T[l]) l = 'en';
+      var s = platform === 'ios' ? 'App Store' : platform === 'android' ? 'Google Play' : 'Fitmer';
+      document.documentElement.lang = l; if (l === 'ar') document.documentElement.dir = 'rtl';
+      document.getElementById('t').textContent = document.title = T[l][0].replace('{s}', s);
+      a.textContent = T[l][1].replace('{s}', s);
+      setTimeout(function () { document.body.className = 'late'; }, 2000);
+    })();
+
+    // Top of funnel: count click as a virtual path /go/<ch>/<platform> in GoatCounter.
+    // Skipped entirely while GC is unset (no beacon to an unclaimed endpoint).
+
+    // ---- запись в GoatCounter ----
+    // fetch с keepalive переживает уход со страницы, и по нему видно, что запись дошла.
+    // Встроенный браузер Instagram на iOS гасит страницу при переходе в App Store, и
+    // sendBeacon за 250 мс до перехода часто не успевал: показов в сторе было в 1,5–1,8 раза
+    // больше, чем кликов. Поэтому в стор уводим после ответа (но не дольше 800 мс).
+    function hit(path, done) {
+      var fired = false;
+      function fin() { if (!fired) { fired = true; if (done) done(); } }
+      if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) { fin(); return; }
+      var url = GC + '?p=' + encodeURIComponent(path) + '&r=' + encodeURIComponent(document.referrer.indexOf(location.origin + '/') ? document.referrer.split(/[?#]/)[0] : '') + '&rnd=' + Math.random().toString(36).slice(2);
+      try {
+        if (window.fetch) fetch(url, { mode: 'no-cors', keepalive: true, credentials: 'omit' }).then(fin, fin);
+        else { var i = new Image(); i.onload = i.onerror = fin; i.src = url; window.__gc = i; }
+      } catch (e) { fin(); }
+      setTimeout(fin, 800);
+    }
+
+    var gone = false;
+    function go() { if (!gone) { gone = true; location.replace(target); } }
+    if (GC) hit('/go/' + ch + '/' + platform, go); else go();
+  })();
+  </script>
+</body>
+</html>

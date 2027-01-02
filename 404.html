@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>/* fitmer.web.app → fitmer.app, website/tools/redirect.js */
+(function () {
+  var l = location;
+  if ((l.hostname !== 'fitmer.web.app' && l.hostname !== 'fitmer.tom.ru') || /^\/\.well-known(\/|$)/.test(l.pathname)) return;
+  var late = false, ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(function () { late = true; if (ctl) ctl.abort(); }, 1500);
+  fetch('https://fitmer.app/landing/ok.txt', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) {
+      if (!late && t.trim() === 'ok') l.replace('https://fitmer.app' + l.pathname + l.search + l.hash);
+    })
+    .catch(function () {});
+})();
+</script>
+  <script>/* тема, website/tools/theme.js */
+(function () {
+  var d = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)');
+  function saved() { try { return localStorage.getItem('fitmer-theme'); } catch (e) { return null; } }
+  function put() { d.dataset.theme = saved() || (dark.matches ? 'dark' : 'light'); dispatchEvent(new Event('fitmer-theme')); }
+  put();
+  dark.addEventListener('change', put);
+  addEventListener('storage', put);
+  // Страница из кэша «Назад» помнит старую тему.
+  addEventListener('pageshow', function (e) { if (e.persisted) put(); });
+  window.FITMER_THEME = function (t) { try { localStorage.setItem('fitmer-theme', t); } catch (e) {} d.dataset.theme = t; dispatchEvent(new Event('fitmer-theme')); };
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f242b">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark light">
+  <title>Fitmer — page not found</title>
+  <!-- Нужен зеркалу fitmer.tom.ru: у GitHub Pages нет rewrites и redirects, на любой
+       неизвестный путь он отдаёт этот файл. Firebase делает то же правилами в
+       firebase.json и сюда попадает только на настоящий 404.
+       - /online/… и старые адреса экранов в корне (/settings, /rewards…) — веб-версии на Flutter
+         больше нет, таймер на главной;
+       - /strength — старый адрес калькулятора (на Firebase это 301 в firebase.json);
+       - мусор в конце ссылки (звёздочки разметки, точка, скобка из текста сообщения:
+         /calculator**, /workout).) — отрезаем и открываем страницу, если она есть. -->
+  <script>
+    (function () {
+      var path = location.pathname, tail = location.search + location.hash;
+      var APP = /^\/(online|setup|run|results|settings|about|rewards|stats|famous|reminders|paywall|dev)(\/|$)/;
+      var PAGES = /^\/(calculator|workout|program|code|go|start|rate|heats|ru|([a-z]{2}\/)?(compete|tournaments|cup|cup-2)|([a-z]{2}\/)?(tabata|emom|amrap|crossfit)-timer|(ru\/)?workouts(\/[a-z-]+)?)\/?$/;
+      var clean = decodeURIComponent(path).replace(/[*_.,;:!?)\]»"'’`~\s]+$/, '');
+      var LEGAL = /^\/online\/(privacy|terms)\/?$/.exec(path);
+      if (LEGAL) {
+        location.replace('/' + LEGAL[1] + '.html');
+      } else if (APP.test(path)) {
+        location.replace('/' + location.search);
+      } else if (/^\/strength(\/|$)/.test(clean)) {
+        location.replace('/calculator/' + tail);
+      } else if (clean !== path && (clean === '' || PAGES.test(clean))) {
+        location.replace((clean || '/') + tail);
+      }
+    })();
+  </script>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/landing/site.css?v=56d54e4a9a">
+  <link rel="stylesheet" href="/landing/service.css?v=2efe0fcbeb">
+  <script src="/landing/chrome.js?v=ac7c46306c" defer></script>
+  <script src="/landing/service.js?v=5b79035482" defer></script>
+  <script src="/landing/ui.js?v=9f3e47a2da" defer></script>
+</head>
+<body data-chrome="full">
+<div class="site">
+  <main><section class="stage er on-dark"><div class="col">
+    <div><div class="clock" aria-hidden="true" dir="ltr"><div class="n"><span>4</span></div><div class="c">:</div><div class="n"><span>0</span></div><div class="n"><span>4</span></div></div>
+      <h1 data-t="title">This page doesn’t exist</h1><p class="sub" data-t="lead">The link may be broken or outdated. Here is where you can go instead.</p></div>
+    <nav class="jump"><a data-h="/" href="/"><b data-t="timer">Open the timer</b><span data-t="timerS">Tabata, EMOM, AMRAP and For Time</span><svg class="ic go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a data-h="/workouts/" href="/workouts/"><b data-t="wods">16 workouts</b><span data-t="wodsS">With the timer already set</span><svg class="ic go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a data-h="/tournaments/" href="/tournaments/"><b data-t="tour">Tournaments</b><span data-t="tourS">What is on now</span><svg class="ic go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/calculator/"><b data-t="calc">Who is stronger?</b><span data-t="calcS">Strength per bodyweight calculator</span><svg class="ic go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </nav>
+  </div></section></main>
+</div>
+  <script>
+    (function () {
+      var want = new URLSearchParams(location.search).get('lang');
+      if (want === 'en' || want !== 'ru' && !/^(ru|uk|be|kk)\b/i.test(navigator.language || '')) return;
+      var T = {
+        title: 'Такой страницы нет',
+        lead: 'Ссылка сломалась или устарела. Вот куда можно пойти.',
+        timer: 'Открыть таймер', timerS: 'Табата, EMOM, AMRAP и For Time',
+        wods: '16 комплексов', wodsS: 'С готовым таймером', tour: 'Турниры', tourS: 'Что идёт сейчас',
+        calc: 'Кто сильнее?', calcS: 'Калькулятор силы на килограмм веса'
+      };
+      document.documentElement.lang = 'ru';
+      document.title = 'Fitmer — страница не найдена';
+      document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[el.getAttribute('data-t')]; });
+      document.querySelectorAll('[data-h]').forEach(function (a) { a.href = '/ru' + a.getAttribute('data-h'); });
+    })();
+  </script>
+</body>
+</html>

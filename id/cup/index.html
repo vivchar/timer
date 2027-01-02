@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <script>/* fitmer.web.app → fitmer.app, website/tools/redirect.js */
+(function () {
+  var l = location;
+  if ((l.hostname !== 'fitmer.web.app' && l.hostname !== 'fitmer.tom.ru') || /^\/\.well-known(\/|$)/.test(l.pathname)) return;
+  var late = false, ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(function () { late = true; if (ctl) ctl.abort(); }, 1500);
+  fetch('https://fitmer.app/landing/ok.txt', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) {
+      if (!late && t.trim() === 'ok') l.replace('https://fitmer.app' + l.pathname + l.search + l.hash);
+    })
+    .catch(function () {});
+})();
+</script>
+  <script>/* тема, website/tools/theme.js */
+(function () {
+  var d = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)');
+  function saved() { try { return localStorage.getItem('fitmer-theme'); } catch (e) { return null; } }
+  function put() { d.dataset.theme = saved() || (dark.matches ? 'dark' : 'light'); dispatchEvent(new Event('fitmer-theme')); }
+  put();
+  dark.addEventListener('change', put);
+  addEventListener('storage', put);
+  // Страница из кэша «Назад» помнит старую тему.
+  addEventListener('pageshow', function (e) { if (e.persisted) put(); });
+  window.FITMER_THEME = function (t) { try { localStorage.setItem('fitmer-theme', t); } catch (e) {} d.dataset.theme = t; dispatchEvent(new Event('fitmer-theme')); };
+})();
+</script>
+  <script>window.FITMER_GA={"id": "G-P822WN6RB4", "text": "Kami memakai cookie untuk statistik situs anonim (Google Analytics).", "yes": "Izinkan", "no": "Tolak", "privacy": "Privasi"};</script>
+  <script src="/landing/ga.js?v=6bfa31637c" async></script>
+  <!-- Шаблон страницы Fitmer Cup: правила и таблица (docs/ideas.md, «Fitmer Cup»).
+       Собирается website/tools/build_landing.py: /cup (en) и /ru/cup/, второй кубок — /cup-2;
+       текст страницы — website/tools/cup/<lang>.html и cup-2/<lang>.html,
+       шапка и подвал — общие светлого сайта (/landing/site.css?v=56d54e4a9a).
+       Кубок в приложении — запись в website/site/events/events.json; таблицу правим руками по заявкам. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fitmer Cup #1 — 7 menit burpee</title>
+  <meta name="description" content="Turnamen online gratis di aplikasi Fitmer: 7 menit burpee, 22–29 Desember 2026. Aturan dan hadiah.">
+  <link rel="canonical" href="https://fitmer.app/id/cup/">
+  <link rel="alternate" hreflang="en" href="https://fitmer.app/cup/">
+  <link rel="alternate" hreflang="ru" href="https://fitmer.app/ru/cup/">
+  <link rel="alternate" hreflang="uk" href="https://fitmer.app/uk/cup/">
+  <link rel="alternate" hreflang="de" href="https://fitmer.app/de/cup/">
+  <link rel="alternate" hreflang="es" href="https://fitmer.app/es/cup/">
+  <link rel="alternate" hreflang="fr" href="https://fitmer.app/fr/cup/">
+  <link rel="alternate" hreflang="pt" href="https://fitmer.app/pt/cup/">
+  <link rel="alternate" hreflang="it" href="https://fitmer.app/it/cup/">
+  <link rel="alternate" hreflang="nl" href="https://fitmer.app/nl/cup/">
+  <link rel="alternate" hreflang="da" href="https://fitmer.app/da/cup/">
+  <link rel="alternate" hreflang="nb" href="https://fitmer.app/nb/cup/">
+  <link rel="alternate" hreflang="cs" href="https://fitmer.app/cs/cup/">
+  <link rel="alternate" hreflang="hr" href="https://fitmer.app/hr/cup/">
+  <link rel="alternate" hreflang="hu" href="https://fitmer.app/hu/cup/">
+  <link rel="alternate" hreflang="tr" href="https://fitmer.app/tr/cup/">
+  <link rel="alternate" hreflang="id" href="https://fitmer.app/id/cup/">
+  <link rel="alternate" hreflang="ja" href="https://fitmer.app/ja/cup/">
+  <link rel="alternate" hreflang="ko" href="https://fitmer.app/ko/cup/">
+  <link rel="alternate" hreflang="th" href="https://fitmer.app/th/cup/">
+  <link rel="alternate" hreflang="ar" href="https://fitmer.app/ar/cup/">
+  <link rel="alternate" hreflang="x-default" href="https://fitmer.app/cup/">
+  <meta property="og:url" content="https://fitmer.app/id/cup/">
+  <meta property="og:locale" content="id_ID">
+  <meta name="theme-color" content="#1f242b">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="Fitmer Cup #1 — 7 menit burpee">
+  <meta property="og:description" content="Turnamen online gratis di aplikasi Fitmer: 7 menit burpee, 22–29 Desember 2026. Aturan dan hadiah.">
+  <meta property="og:image" content="https://fitmer.app/og/cup.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preload" href="/landing/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/landing/site.css?v=56d54e4a9a">
+  <link rel="stylesheet" href="/landing/compete.css?v=9f7b88fb6e">
+  <script src="/landing/ui.js?v=9f3e47a2da" defer></script>
+  <script src="/landing/landing.js?v=1276b9a2e6" defer></script>
+</head>
+<body data-lang="id" data-ch="cup-id" data-own-view>
+<div class="site">
+<header class="hd over on-dark"><div class="col hd-in"><a class="logo" href="/id/" aria-label="Fitmer"><svg viewBox="0 0 4627 686" aria-hidden="true"><path d="M74 686V-2H697V166H307V283H646V447H307V686ZM808 686V-2H1041V686ZM1396 686V180H1138V-2H1886V180H1629V686Z"/><path class="m" d="M1985 686V-2H2331L2405 245Q2411 262 2419 290Q2426 319 2434 351Q2442 382 2448 407H2456Q2461 387 2468 358Q2476 330 2484 300Q2492 269 2499 245L2573 -2H2908V686H2680V413Q2680 380 2680 344Q2681 307 2681 274Q2682 240 2682 217H2674Q2669 238 2662 267Q2654 296 2647 324Q2639 351 2632 372L2534 686H2343L2244 372Q2236 346 2228 317Q2220 288 2213 262Q2207 235 2202 217H2194Q2195 238 2196 270Q2197 303 2197 340Q2198 377 2198 413V686ZM3058 686V-2H3720V166H3292V258H3660V418H3292V518H3727V686ZM3844 686V-2H4354Q4431 -2 4483 29Q4534 61 4560 112Q4586 163 4586 222Q4586 289 4555 342Q4525 394 4469 426L4604 686H4341L4237 463H4077V686ZM4077 301H4284Q4311 301 4329 282Q4348 263 4348 230Q4348 209 4339 194Q4331 179 4317 170Q4302 162 4284 162H4077Z"/></svg></a><nav class="nav" aria-label="Utama"><i></i><div><button type="button" data-pop="p-timers" aria-expanded="false" aria-controls="p-timers">Timer<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pop" id="p-timers"><a class="it" href="/id/tabata-timer/"><svg viewBox="0 0 74 28" aria-hidden="true"><rect x="0" y="0" width="8" height="28" rx="2.5" fill="#1fa863"/><rect x="10.4" y="12" width="4" height="16" rx="2.5" fill="#2f9fdc"/><rect x="16.8" y="0" width="8" height="28" rx="2.5" fill="#1fa863"/><rect x="27.2" y="12" width="4" height="16" rx="2.5" fill="#2f9fdc"/><rect x="33.6" y="0" width="8" height="28" rx="2.5" fill="#1fa863"/><rect x="44" y="12" width="4" height="16" rx="2.5" fill="#2f9fdc"/><rect x="50.4" y="0" width="8" height="28" rx="2.5" fill="#1fa863"/><rect x="60.8" y="12" width="4" height="16" rx="2.5" fill="#2f9fdc"/><rect x="67.2" y="0" width="8" height="28" rx="2.5" fill="#1fa863"/><rect x="77.6" y="12" width="4" height="16" rx="2.5" fill="#2f9fdc"/></svg><div><b>Tabata</b><span>20 detik kerja, 10 istirahat</span></div></a><a class="it" href="/id/emom-timer/"><svg viewBox="0 0 74 28" aria-hidden="true"><rect x="0" y="0" width="16" height="28" rx="2.5" fill="#1fa863"/><rect x="18.4" y="0" width="16" height="28" rx="2.5" fill="#1fa863"/><rect x="36.8" y="0" width="16" height="28" rx="2.5" fill="#1fa863"/><rect x="55.2" y="0" width="16" height="28" rx="2.5" fill="#1fa863"/></svg><div><b>EMOM</b><span>Set baru setiap menit</span></div></a><a class="it" href="/id/amrap-timer/"><svg viewBox="0 0 74 28" aria-hidden="true"><rect x="0" y="0" width="72" height="28" rx="2.5" fill="#1fa863"/></svg><div><b>AMRAP</b><span>Ronde sebanyak mungkin</span></div></a><a class="it" href="/id/crossfit-timer/"><svg viewBox="0 0 74 28" aria-hidden="true"><rect x="0" y="0" width="50" height="28" rx="2.5" fill="#1fa863"/><rect x="52.4" y="0" width="20" height="28" rx="2.5" fill="#dce5e0"/></svg><div><b>For Time</b><span>Secepat mungkin</span></div></a></div></div><div><button type="button" data-pop="p-training" aria-expanded="false" aria-controls="p-training">Latihan<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pop" id="p-training"><a class="it txt" href="/id/#workouts"><div><b>Latihan legendaris</b><span>Fran, Cindy, dan lainnya, timer sudah siap</span></div></a><a class="it txt" href="/calculator/"><div><b>Kalkulator kekuatan</b><span>1RM, %, Sinclair, DOTS, Wilks</span></div></a></div></div><a href="/id/tournaments/" aria-current="page">Turnamen</a><div><button type="button" data-pop="p-org" aria-expanded="false" aria-controls="p-org">Penyelenggara<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pop" id="p-org"><a class="it txt" href="/id/compete/#list"><div><b>Tambah turnamen</b><span>Acara Anda di aplikasi dan kalender</span></div></a><a class="it txt" href="/id/compete/"><div><b>Video untuk juri</b><span>Jam, nama, dan kata kode di dalam video</span></div></a><a class="it txt" href="/heats/?lang=en&amp;ch=site"><div><b>Perencana heat</b><span>Grup, waktu mulai, dan juri</span></div></a></div></div></nav><div class="hd-end"><button type="button" class="theme" data-theme-btn aria-label="Tema" data-dark="Tema: Gelap" data-light="Tema: Terang"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21q-3.775 0-6.387-2.613T3 12q0-3.45 2.25-5.988T11 3.05q.325-.05.575.088t.4.362t.163.525t-.188.575q-.425.65-.638 1.375T11.1 7.5q0 2.25 1.575 3.825T16.5 12.9q.775 0 1.538-.225t1.362-.625q.275-.175.563-.162t.512.137q.25.125.388.375t.087.6q-.35 3.45-2.937 5.725T12 21"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.463 15.538Q7 14.075 7 12t1.463-3.537T12 7t3.538 1.463T17 12t-1.463 3.538T12 17t-3.537-1.463M2 13q-.425 0-.712-.288T1 12t.288-.712T2 11h2q.425 0 .713.288T5 12t-.288.713T4 13zm18 0q-.425 0-.712-.288T19 12t.288-.712T20 11h2q.425 0 .713.288T23 12t-.288.713T22 13zm-8.712-8.287Q11 4.425 11 4V2q0-.425.288-.712T12 1t.713.288T13 2v2q0 .425-.288.713T12 5t-.712-.288m0 18Q11 22.426 11 22v-2q0-.425.288-.712T12 19t.713.288T13 20v2q0 .425-.288.713T12 23t-.712-.288M5.65 7.05L4.575 6q-.3-.275-.288-.7t.288-.725q.3-.3.725-.3t.7.3L7.05 5.65q.275.3.275.7t-.275.7t-.687.288t-.713-.288M18 19.425l-1.05-1.075q-.275-.3-.275-.712t.275-.688q.275-.3.688-.287t.712.287L19.425 18q.3.275.288.7t-.288.725q-.3.3-.725.3t-.7-.3M16.95 7.05q-.3-.275-.288-.687t.288-.713L18 4.575q.275-.3.7-.288t.725.288q.3.3.3.725t-.3.7L18.35 7.05q-.3.275-.7.275t-.7-.275M4.575 19.425q-.3-.3-.3-.725t.3-.7l1.075-1.05q.3-.275.712-.275t.688.275q.3.275.288.688t-.288.712L6 19.425q-.275.3-.7.288t-.725-.288"/></svg></button><div class="at"><button type="button" class="lang" data-pop="langs" aria-expanded="false" aria-controls="langs" aria-label="Bahasa: Bahasa Indonesia"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9S15 18 12 21c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg>ID</button><div class="pop langs" id="langs"><a href="/cup/" hreflang="en" lang="en">English</a><a href="/ru/cup/" hreflang="ru" lang="ru">Русский</a><a href="/uk/cup/" hreflang="uk" lang="uk">Українська</a><a href="/de/cup/" hreflang="de" lang="de">Deutsch</a><a href="/es/cup/" hreflang="es" lang="es">Español</a><a href="/fr/cup/" hreflang="fr" lang="fr">Français</a><a href="/pt/cup/" hreflang="pt" lang="pt">Português</a><a href="/it/cup/" hreflang="it" lang="it">Italiano</a><a href="/nl/cup/" hreflang="nl" lang="nl">Nederlands</a><a href="/da/cup/" hreflang="da" lang="da">Dansk</a><a href="/nb/cup/" hreflang="nb" lang="nb">Norsk</a><a href="/cs/cup/" hreflang="cs" lang="cs">Čeština</a><a href="/hr/cup/" hreflang="hr" lang="hr">Hrvatski</a><a href="/hu/cup/" hreflang="hu" lang="hu">Magyar</a><a href="/tr/cup/" hreflang="tr" lang="tr">Türkçe</a><a href="/id/cup/" hreflang="id" lang="id" aria-current=page>Bahasa Indonesia</a><a href="/ja/cup/" hreflang="ja" lang="ja">日本語</a><a href="/ko/cup/" hreflang="ko" lang="ko">한국어</a><a href="/th/cup/" hreflang="th" lang="th">ไทย</a><a href="/ar/cup/" hreflang="ar" lang="ar" dir=rtl>العربية</a></div></div><div class="at"><button type="button" class="btn" data-pop="get" aria-expanded="false" aria-controls="get">Unduh</button><div class="pop getpop" id="get"><div class="qr"><img src="/landing/qr-site-id.svg?v=8b5fb51f67" alt="Kode QR: membuka Fitmer di App Store atau Google Play di ponselmu" width="124" height="124" loading="lazy"></div><p>Pakai komputer? Pindai dengan ponselmu.</p><div class="stores quiet"><a class="store" href="https://apps.apple.com/app/apple-store/id1509055701?pt=121440697&amp;mt=8&amp;ct=cup-id" data-store="ios" data-gc="store-ios-menu"><img src="/landing/badges/app-store-en.svg?v=a26fc5b383" alt="Unduh Fitmer di App Store" width="156" height="52"></a><a class="store" href="https://play.google.com/store/apps/details?id=com.vivchar.fitmer&amp;referrer=utm_source%3Dcup-id%26utm_medium%3Dweb%26utm_campaign%3Dcup" data-store="android" data-gc="store-android-menu"><img src="/landing/badges/google-play-en.png?v=f73f1ba79f" alt="Dapatkan Fitmer di Google Play" width="175" height="52"></a></div></div></div><button type="button" class="burger" data-pop="sheet" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div></div><div class="sheet" id="sheet"><a class="main" href="/id/">Timer</a><a href="/id/tabata-timer/">Tabata</a><a href="/id/emom-timer/">EMOM</a><a href="/id/amrap-timer/">AMRAP</a><a href="/id/crossfit-timer/">For Time</a><a class="main" href="/id/#workouts">Latihan</a><a href="/id/#workouts">Latihan legendaris</a><a href="/calculator/">Kalkulator kekuatan</a><a class="main" href="/id/tournaments/">Turnamen</a><a class="main" href="/id/compete/">Penyelenggara</a><a href="/id/compete/#list">Tambah turnamen</a><a href="/id/compete/">Video untuk juri</a><a href="/heats/?lang=en&amp;ch=site">Perencana heat</a><details><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9S15 18 12 21c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg>Bahasa: Bahasa Indonesia</summary><div class="lg"><a href="/cup/" hreflang="en" lang="en">English</a><a href="/ru/cup/" hreflang="ru" lang="ru">Русский</a><a href="/uk/cup/" hreflang="uk" lang="uk">Українська</a><a href="/de/cup/" hreflang="de" lang="de">Deutsch</a><a href="/es/cup/" hreflang="es" lang="es">Español</a><a href="/fr/cup/" hreflang="fr" lang="fr">Français</a><a href="/pt/cup/" hreflang="pt" lang="pt">Português</a><a href="/it/cup/" hreflang="it" lang="it">Italiano</a><a href="/nl/cup/" hreflang="nl" lang="nl">Nederlands</a><a href="/da/cup/" hreflang="da" lang="da">Dansk</a><a href="/nb/cup/" hreflang="nb" lang="nb">Norsk</a><a href="/cs/cup/" hreflang="cs" lang="cs">Čeština</a><a href="/hr/cup/" hreflang="hr" lang="hr">Hrvatski</a><a href="/hu/cup/" hreflang="hu" lang="hu">Magyar</a><a href="/tr/cup/" hreflang="tr" lang="tr">Türkçe</a><a href="/id/cup/" hreflang="id" lang="id" aria-current=page>Bahasa Indonesia</a><a href="/ja/cup/" hreflang="ja" lang="ja">日本語</a><a href="/ko/cup/" hreflang="ko" lang="ko">한국어</a><a href="/th/cup/" hreflang="th" lang="th">ไทย</a><a href="/ar/cup/" hreflang="ar" lang="ar" dir=rtl>العربية</a></div></details></div></header>
+
+<section class="stage top-s cup-top on-dark"><div class="col">
+<section class="hero">
+      <div>
+        <p class="kicker">Turnamen online</p>
+        <h1>Fitmer Cup <span>#1</span></h1>
+        <p class="sub">7 menit burpee</p>
+      </div>
+      <div class="clock" aria-hidden="true"><b>7:00</b><span>burpee</span></div>
+      <dl class="facts">
+        <div><dt>Tanggal</dt><dd>22–29 Desember 2026</dd></div>
+        <div><dt>Divisi</dt><dd>Putra dan putri</dd></div>
+        <div><dt>Hadiah</dt><dd>Fitmer Pro</dd></div>
+      </dl>
+    </section>
+</div></section>
+<main class="col cup">
+
+
+    <h2>Cara ikut</h2>
+    <ol>
+      <li><b>Pasang Fitmer</b> (versi 2.34 atau lebih baru) dan buka <b>Turnamen</b> di layar utama. Pilih <b>Fitmer Cup #1</b>: timer, latihan, dan logo piala langsung terpasang.</li>
+      <li><b>Rekam percobaanmu</b> di mode kompetisi. Masukkan namamu saat diminta — nama itu tetap ada di frame bersama timer.</li>
+      <li><b>Unggah ke Instagram</b> — Reel atau Story dengan <b>#fitmercup</b>, tandai Fitmer: <b>@fitmer.app</b> atau <b>@fitmerapp</b>, mana saja yang kamu temukan. Reel boleh dipercepat atau dipotong. <b>Tag wajib.</b></li>
+      <li><b>Unggah video lengkap</b> — seluruh rekaman, tanpa dipercepat atau dipotong — di mana saja: YouTube (tidak publik), Google Drive, Dropbox, VK Video. Link harus bisa dibuka tanpa meminta akses.</li>
+      <li><b>Kirim skormu</b> lewat <a href="#send">formulir di bawah</a>: nama, divisi, skor, link video, dan username Instagram.</li>
+    </ol>
+
+    <h2 id="send">Kirim skormu</h2>
+    <form class="send" id="cup-form" novalidate data-sending="Mengirim…" data-sent="Beres! Skormu sudah kami terima dan akan muncul di papan peringkat." data-error="Gagal mengirim. Coba lagi atau DM kami di @fitmer.app." data-invalid="Periksa kolom yang ditandai merah.">
+      <label>Nama atau nickname<small>seperti di frame</small><input name="name" maxlength="40" required autocomplete="nickname"></label>
+      <fieldset><legend>Divisi</legend>
+        <label class="opt"><input type="radio" name="division" value="men" required> Putra</label>
+        <label class="opt"><input type="radio" name="division" value="women"> Putri</label>
+      </fieldset>
+      <label>Skor<small>jumlah burpee</small><input name="reps" type="number" inputmode="numeric" min="1" max="300" required></label>
+      <label>Link video lengkap<small>YouTube, Google Drive, Dropbox, VK Video</small><input name="video" type="url" maxlength="300" placeholder="https://" required></label>
+      <label>Username Instagram<small>akun tempat kamu mengunggah dan menandai kami</small><input name="instagram" maxlength="40" placeholder="@" required></label>
+      <label class="check"><input type="checkbox" name="rules" required> Saya sudah membaca aturan dan merekam sesuai aturan</label>
+      <label class="check"><input type="checkbox" name="repost"> Fitmer boleh mengunggah ulang video saya</label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-ink" type="submit">Kirim</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <h2>Latihannya</h2>
+    <div class="card"><h3>7:00 — burpee maksimal</h3>
+      <p>Burpee sebanyak mungkin dalam 7 menit. Skormu adalah jumlah burpee yang selesai.</p></div>
+    <div class="card"><h3>Burpee yang dihitung</h3>
+      <p>Di bawah, dada menyentuh lantai. Di atas, berdiri tegak dan tepuk tangan di atas kepala. Lompat tidak wajib; boleh berdiri dengan melangkah.</p></div>
+    <p>Burpee tanpa dada menyentuh lantai atau tanpa tepuk tangan di atas kepala tidak dihitung.</p>
+
+    <h2>Divisi</h2>
+    <p>Putra dan putri.</p>
+
+    <h2>Syarat video</h2>
+    <ul>
+      <li>Direkam di mode kompetisi Fitmer dengan logo Fitmer Cup #1 dan namamu di frame.</li>
+      <li>Satu rekaman tanpa putus, tanpa potongan atau editan. Timer berjalan dari 0:00 sampai 7:00 tanpa lompatan.</li>
+      <li>Seluruh tubuhmu terlihat di frame sepanjang waktu. Paling baik dari samping, sekitar 45°.</li>
+      <li>Kamu boleh mencoba berkali-kali selama piala berlangsung; hanya satu skor yang dihitung — yang kamu kirim ke kami.</li>
+    </ul>
+
+    <h2>Penjurian dan hasil</h2>
+    <p>Setiap skor muncul di papan peringkat sebagai <b>belum diverifikasi</b>. Kami menonton video 5 besar tiap divisi dan pemenang undian lewat link-mu; untuk mereka, hitungan juri bersifat final. Skor tanpa tag Instagram, tanpa link video lengkap, atau dengan link yang tidak bisa dibuka tidak dihitung. Simpan videonya sampai hasil final.</p>
+    <p>Hasil sementara paling lambat 31 Desember. Setelah itu kamu punya <b>48 jam</b> untuk mengajukan banding lewat DM; setelahnya hasil final.</p>
+
+    <h2>Hadiah</h2>
+    <ul>
+      <li><b>Juara 1</b> tiap divisi — Fitmer Pro selama 1 tahun.</li>
+      <li><b>Juara 2 dan 3</b> — Fitmer Pro selama 3 bulan.</li>
+      <li><b>Undian</b>: 3 peserta acak dengan skor sah — Fitmer Pro selama 1 bulan.</li>
+    </ul>
+    <p>Kami akan DM para pemenang dan meminta ID dari aplikasi: ada di <b>Pengaturan</b>, baris paling bawah; ketuk untuk menyalin. Pro ditambahkan ke ID itu tanpa kode — cukup buka aplikasinya. Jangan instal ulang aplikasi sebelum itu: di iPhone, ID bisa berubah setelah instal ulang. Hadiah tidak bisa diuangkan atau ditukar.</p>
+    <p>Undian memilih pemenang secara acak dari semua skor sah; metode dan hasilnya kami umumkan bersama papan peringkat final.</p>
+
+    <h2>Papan peringkat</h2>
+    <p class="note">Papan peringkat akan muncul di sini setelah skor pertama masuk.</p>
+
+    <h2>Ketentuan</h2>
+    <ul>
+      <li>Terbuka untuk atlet berusia 16 tahun ke atas.</li>
+      <li>Apple, Google, dan Meta (Instagram) bukan sponsor piala ini dan tidak terlibat dengan cara apa pun.</li>
+      <li>Papan peringkat hanya menampilkan nama atau nickname dan skormu.</li>
+      <li>Kami hanya mengunggah ulang video dengan izinmu.</li>
+      <li>Kamu berlatih dengan risiko sendiri.</li>
+    </ul>
+    <p>Pertanyaan: DM <a href="https://instagram.com/fitmer.app">@fitmer.app</a> atau tulis ke <a href="mailto:support@fitmer.app">support@fitmer.app</a>.</p>
+
+</main>
+
+<section class="get on-dark" id="app"><div class="col get-in"><div><h2>Latihan berikutnya, dihitung dengan suara.</h2><div class="stores"><a class="store" href="https://apps.apple.com/app/apple-store/id1509055701?pt=121440697&amp;mt=8&amp;ct=cup-id" data-store="ios" data-gc="store-ios-final"><img src="/landing/badges/app-store-en.svg?v=a26fc5b383" alt="Unduh Fitmer di App Store" width="156" height="52"></a><a class="store" href="https://play.google.com/store/apps/details?id=com.vivchar.fitmer&amp;referrer=utm_source%3Dcup-id%26utm_medium%3Dweb%26utm_campaign%3Dcup" data-store="android" data-gc="store-android-final"><img src="/landing/badges/google-play-en.png?v=f73f1ba79f" alt="Dapatkan Fitmer di Google Play" width="175" height="52"></a></div></div><div class="qr"><img src="/landing/qr-site-id.svg?v=8b5fb51f67" alt="Kode QR: membuka Fitmer di App Store atau Google Play di ponselmu" width="144" height="144" loading="lazy"><p>Pakai komputer? Pindai dengan ponselmu.</p></div></div></section><footer class="ft"><div class="col"><div class="ft-c"><div><a class="logo" href="/id/" aria-label="Fitmer"><svg viewBox="0 0 4627 686" aria-hidden="true"><path d="M74 686V-2H697V166H307V283H646V447H307V686ZM808 686V-2H1041V686ZM1396 686V180H1138V-2H1886V180H1629V686Z"/><path class="m" d="M1985 686V-2H2331L2405 245Q2411 262 2419 290Q2426 319 2434 351Q2442 382 2448 407H2456Q2461 387 2468 358Q2476 330 2484 300Q2492 269 2499 245L2573 -2H2908V686H2680V413Q2680 380 2680 344Q2681 307 2681 274Q2682 240 2682 217H2674Q2669 238 2662 267Q2654 296 2647 324Q2639 351 2632 372L2534 686H2343L2244 372Q2236 346 2228 317Q2220 288 2213 262Q2207 235 2202 217H2194Q2195 238 2196 270Q2197 303 2197 340Q2198 377 2198 413V686ZM3058 686V-2H3720V166H3292V258H3660V418H3292V518H3727V686ZM3844 686V-2H4354Q4431 -2 4483 29Q4534 61 4560 112Q4586 163 4586 222Q4586 289 4555 342Q4525 394 4469 426L4604 686H4341L4237 463H4077V686ZM4077 301H4284Q4311 301 4329 282Q4348 263 4348 230Q4348 209 4339 194Q4331 179 4317 170Q4302 162 4284 162H4077Z"/></svg></a></div><nav aria-label="Timer"><b>Timer</b><a href="/id/tabata-timer/">Tabata</a><a href="/id/emom-timer/">EMOM</a><a href="/id/amrap-timer/">AMRAP</a><a href="/id/crossfit-timer/">For Time</a><a href="https://chromewebstore.google.com/detail/fhnleojfcenkcmdkphnabdkgcialhnil">Ekstensi Chrome</a></nav><nav aria-label="Latihan"><b>Latihan</b><a href="/id/#workouts">Latihan legendaris</a><a href="/calculator/">Kalkulator kekuatan</a><a href="/code/">Masukkan kode</a></nav><nav aria-label="Event online"><b>Event online</b><a href="/id/tournaments/">Turnamen</a><a href="/id/compete/#list">Tambah turnamen</a><a href="/id/compete/">Video untuk juri</a><a href="/heats/?lang=en&amp;ch=site">Perencana heat</a></nav><nav aria-label="Fitmer"><b>Fitmer</b><a href="/id/#platforms">Platform</a><a href="mailto:support@fitmer.app">Hubungi kami</a><a href="/privacy.html">Privasi</a><a href="/terms.html">Ketentuan</a></nav></div><div class="ft-l"><span>© 2027 Fitmer</span><div><a href="https://www.instagram.com/fitmer.app/" rel="noopener">Instagram</a><a href="https://www.youtube.com/@fitmerapp" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@fitmerapp" rel="noopener">TikTok</a><a href="https://www.instagram.com/fitmerapp/" rel="noopener">Instagram <i>RU</i></a><a href="https://t.me/fitmer_app" rel="noopener">Telegram <i>RU</i></a></div></div></div></footer>
+</div>
+<script>
+/* Заявка Fitmer Cup → Firestore (REST, без входа; правила — firestore.rules).
+   ?emu — локальный эмулятор Firestore (firebase emulators:start --only firestore). */
+(function () {
+  // Счётчик GoatCounter без cookie, как на лендинге: /cup-<язык>/view|sent|error[/<канал из ?ch=>], второй кубок — /cup2-<язык>/…
+  var ch = '';
+  try { ch = (new URLSearchParams(location.search).get('ch') || '').toLowerCase(); } catch (e) {}
+  if (!/^[a-z0-9_-]{1,40}$/.test(ch)) ch = '';
+  function hit(ev) {
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    var path = '/cup-id/' + ev + (ch ? '/' + ch : '');
+    try { fetch('https://fitmer.goatcounter.com/count?p=' + encodeURIComponent(path) + '&r=' + encodeURIComponent(document.referrer.indexOf(location.origin + '/') ? document.referrer.split(/[?#]/)[0] : '') + '&rnd=' + Math.random().toString(36).slice(2),
+      { mode: 'no-cors', keepalive: true, credentials: 'omit' }).catch(function () {}); } catch (e) {}
+  }
+  hit('view');
+  var form = document.getElementById('cup-form');
+  if (!form) return;
+  var CUP = 'fitmer-cup-1', PROJECT = 'fitmer-app', KEY = 'AIzaSyAK-cESCnWFM74UcYmiIg1AxMk8wQDl5AA';
+  var host = new URLSearchParams(location.search).has('emu') ? 'http://127.0.0.1:8085' : 'https://firestore.googleapis.com';
+  var db = 'projects/' + PROJECT + '/databases/(default)/documents';
+  var status = form.querySelector('.status'), btn = form.querySelector('button');
+  function say(text, cls) { status.textContent = text; status.className = 'status' + (cls ? ' ' + cls : ''); }
+  function id() {
+    var a = new Uint8Array(12); crypto.getRandomValues(a);
+    return Array.from(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  function insta(v) { return v.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, ''); }
+  form.addEventListener('input', function (e) { e.target.classList.remove('bad'); var box = e.target.closest('.bad-box'); if (box) box.classList.remove('bad-box'); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements, bad = false;
+    ['name', 'reps', 'video', 'instagram'].forEach(function (n) {
+      var el = f[n], ok = el.checkValidity() && el.value.trim() !== '';
+      if (n === 'video') ok = ok && /^https:\/\/\S+$/.test(el.value.trim());
+      if (n === 'instagram') ok = ok && insta(el.value) !== '';
+      el.classList.toggle('bad', !ok); bad = bad || !ok;
+    });
+    var div = form.querySelector('fieldset'), rules = f.rules.closest('label');
+    div.classList.toggle('bad-box', !f.division.value); rules.classList.toggle('bad-box', !f.rules.checked);
+    if (!f.division.value || !f.rules.checked) bad = true;
+    if (bad) { say(form.dataset.invalid, 'err'); return; }
+    if (f.website.value) { say(form.dataset.sent, 'ok'); form.reset(); return; }
+    var fields = {
+      cup: { stringValue: CUP },
+      name: { stringValue: f.name.value.trim().slice(0, 40) },
+      division: { stringValue: f.division.value },
+      reps: { integerValue: String(parseInt(f.reps.value, 10)) },
+      video: { stringValue: f.video.value.trim() },
+      instagram: { stringValue: insta(f.instagram.value).slice(0, 40) },
+      repost: { booleanValue: f.repost.checked },
+      lang: { stringValue: (document.documentElement.lang || 'en').slice(0, 5) }
+    };
+    var body = { writes: [{ update: { name: db + '/cup_entries/' + id(), fields: fields },
+      currentDocument: { exists: false },
+      updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }] }] };
+    btn.disabled = true; say(form.dataset.sending);
+    fetch(host + '/v1/' + db + ':commit?key=' + KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); })
+      .then(function () { say(form.dataset.sent, 'ok'); form.reset(); hit('sent'); })
+      .catch(function () { say(form.dataset.error, 'err'); hit('error'); })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

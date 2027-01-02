@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <script>/* fitmer.web.app → fitmer.app, website/tools/redirect.js */
+(function () {
+  var l = location;
+  if ((l.hostname !== 'fitmer.web.app' && l.hostname !== 'fitmer.tom.ru') || /^\/\.well-known(\/|$)/.test(l.pathname)) return;
+  var late = false, ctl = window.AbortController ? new AbortController() : null;
+  setTimeout(function () { late = true; if (ctl) ctl.abort(); }, 1500);
+  fetch('https://fitmer.app/landing/ok.txt', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) {
+      if (!late && t.trim() === 'ok') l.replace('https://fitmer.app' + l.pathname + l.search + l.hash);
+    })
+    .catch(function () {});
+})();
+</script>
+  <script>/* тема, website/tools/theme.js */
+(function () {
+  var d = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)');
+  function saved() { try { return localStorage.getItem('fitmer-theme'); } catch (e) { return null; } }
+  function put() { d.dataset.theme = saved() || (dark.matches ? 'dark' : 'light'); dispatchEvent(new Event('fitmer-theme')); }
+  put();
+  dark.addEventListener('change', put);
+  addEventListener('storage', put);
+  // Страница из кэша «Назад» помнит старую тему.
+  addEventListener('pageshow', function (e) { if (e.persisted) put(); });
+  window.FITMER_THEME = function (t) { try { localStorage.setItem('fitmer-theme', t); } catch (e) {} d.dataset.theme = t; dispatchEvent(new Event('fitmer-theme')); };
+})();
+</script>
+  <script>window.FITMER_GA={"id": "G-P822WN6RB4", "text": "Usamos cookies para estadísticas anónimas del sitio (Google Analytics).", "yes": "Permitir", "no": "Rechazar", "privacy": "Privacidad"};</script>
+  <script src="/landing/ga.js?v=6bfa31637c" async></script>
+  <!-- Список турниров: /tournaments (en) и /<lang>/tournaments/, собирает
+       website/tools/build_landing.py из website/site/events/events.json (те же записи, что видит
+       приложение в «Турнирах»). Статус и даты ставит скрипт внизу по data-from/to. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Torneos Fitmer: competiciones online con el tiempo en imagen</title>
+  <meta name="description" content="Torneos online en la app Fitmer: elige un evento en Torneos y el temporizador, el entrenamiento y el logo se configuran solos. Eventos actuales y próximos.">
+  <link rel="canonical" href="https://fitmer.app/es/tournaments/">
+  <link rel="alternate" hreflang="en" href="https://fitmer.app/tournaments/">
+  <link rel="alternate" hreflang="ru" href="https://fitmer.app/ru/tournaments/">
+  <link rel="alternate" hreflang="uk" href="https://fitmer.app/uk/tournaments/">
+  <link rel="alternate" hreflang="de" href="https://fitmer.app/de/tournaments/">
+  <link rel="alternate" hreflang="es" href="https://fitmer.app/es/tournaments/">
+  <link rel="alternate" hreflang="fr" href="https://fitmer.app/fr/tournaments/">
+  <link rel="alternate" hreflang="pt" href="https://fitmer.app/pt/tournaments/">
+  <link rel="alternate" hreflang="it" href="https://fitmer.app/it/tournaments/">
+  <link rel="alternate" hreflang="nl" href="https://fitmer.app/nl/tournaments/">
+  <link rel="alternate" hreflang="da" href="https://fitmer.app/da/tournaments/">
+  <link rel="alternate" hreflang="nb" href="https://fitmer.app/nb/tournaments/">
+  <link rel="alternate" hreflang="cs" href="https://fitmer.app/cs/tournaments/">
+  <link rel="alternate" hreflang="hr" href="https://fitmer.app/hr/tournaments/">
+  <link rel="alternate" hreflang="hu" href="https://fitmer.app/hu/tournaments/">
+  <link rel="alternate" hreflang="tr" href="https://fitmer.app/tr/tournaments/">
+  <link rel="alternate" hreflang="id" href="https://fitmer.app/id/tournaments/">
+  <link rel="alternate" hreflang="ja" href="https://fitmer.app/ja/tournaments/">
+  <link rel="alternate" hreflang="ko" href="https://fitmer.app/ko/tournaments/">
+  <link rel="alternate" hreflang="th" href="https://fitmer.app/th/tournaments/">
+  <link rel="alternate" hreflang="ar" href="https://fitmer.app/ar/tournaments/">
+  <link rel="alternate" hreflang="x-default" href="https://fitmer.app/tournaments/">
+  <meta property="og:url" content="https://fitmer.app/es/tournaments/">
+  <meta property="og:locale" content="es_ES">
+  <meta name="theme-color" content="#1f242b">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fitmer">
+  <meta property="og:title" content="Torneos Fitmer: competiciones online con el tiempo en imagen">
+  <meta property="og:description" content="Torneos online en la app Fitmer: elige un evento en Torneos y el temporizador, el entrenamiento y el logo se configuran solos. Eventos actuales y próximos.">
+  <meta property="og:image" content="https://fitmer.app/og/tournaments.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preload" href="/landing/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/landing/site.css?v=56d54e4a9a">
+  <link rel="stylesheet" href="/landing/compete.css?v=9f7b88fb6e">
+  <script src="/landing/ui.js?v=9f3e47a2da" defer></script>
+  <script src="/landing/landing.js?v=1276b9a2e6" defer></script>
+</head>
+<body data-lang="es" data-ch="tournaments-es">
+<div class="site">
+<header class="hd over on-dark"><div class="col hd-in"><a class="logo" href="/es/" aria-label="Fitmer"><svg viewBox="0 0 4627 686" aria-hidden="true"><path d="M74 686V-2H697V166H307V283H646V447H307V686ZM808 686V-2H1041V686ZM1396 686V180H1138V-2H1886V180H1629V686Z"/><path class="m" d="M1985 686V-2H2331L2405 245Q2411 262 2419 290Q2426 319 2434 351Q2442 382 2448 407H2456Q2461 387 2468 358Q2476 330 2484 300Q2492 269 2499 245L2573 -2H2908V686H2680V413Q2680 380 2680 344Q2681 307 2681 274Q2682 240 2682 217H2674Q2669 238 2662 267Q2654 296 2647 324Q2639 351 2632 372L2534 686H2343L2244 372Q2236 346 2228 317Q2220 288 2213 262Q2207 235 2202 217H2194Q2195 238 2196 270Q2197 303 2197 340Q2198 377 2198 413V686ZM3058 686V-2H3720V166H3292V258H3660V418H3292V518H3727V686ZM3844 686V-2H4354Q4431 -2 4483 29Q4534 61 4560 112Q4586 163 4586 222Q4586 289 4555 342Q4525 394 4469 426L4604 686H4341L4237 463H4077V686ZM4077 301H4284Q4311 301 4329 282Q4348 263 4348 230Q4348 209 4339 194Q4331 179 4317 170Q4302 162 4284 162H4077Z"/></svg></a><nav class="nav" aria-label="Principal"><i></i><div><button type="button" data-pop="p-timers" aria-expanded="false" aria-controls="p-timers">Temporizadores<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pop" id="p-timers"><a class="it" href="/es/tabata-timer/"><svg viewBox="0 0 74 28" aria-hidden="true"><rect x="0" y="0" width="8" height="28" rx="2.5" fill="#1fa863"/><rect x="10.4" y="12" width="4" height="16" rx="2.5" fill="#2f9fdc"/><rect x="16.8" y="0" width="8" height="28" rx="2.5" fill="#1fa863"/><rect x="27.2" y="12" width="4" height="16" rx="2.5" fill="#2f9fdc"/><rect x="33.6" y="0" width="8" height="28" rx="2.5" fill="#1fa863"/><rect x="44" y="12" width="4" height="16" rx="2.5" fill="#2f9fdc"/><rect x="50.4" y="0" width="8" height="28" rx="2.5" fill="#1fa863"/><rect x="60.8" y="12" width="4" height="16" rx="2.5" fill="#2f9fdc"/><rect x="67.2" y="0" width="8" height="28" rx="2.5" fill="#1fa863"/><rect x="77.6" y="12" width="4" height="16" rx="2.5" fill="#2f9fdc"/></svg><div><b>Tabata</b><span>20 segundos de trabajo, 10 de descanso</span></div></a><a class="it" href="/es/emom-timer/"><svg viewBox="0 0 74 28" aria-hidden="true"><rect x="0" y="0" width="16" height="28" rx="2.5" fill="#1fa863"/><rect x="18.4" y="0" width="16" height="28" rx="2.5" fill="#1fa863"/><rect x="36.8" y="0" width="16" height="28" rx="2.5" fill="#1fa863"/><rect x="55.2" y="0" width="16" height="28" rx="2.5" fill="#1fa863"/></svg><div><b>EMOM</b><span>Una serie nueva cada minuto</span></div></a><a class="it" href="/es/amrap-timer/"><svg viewBox="0 0 74 28" aria-hidden="true"><rect x="0" y="0" width="72" height="28" rx="2.5" fill="#1fa863"/></svg><div><b>AMRAP</b><span>Tantas rondas como puedas</span></div></a><a class="it" href="/es/crossfit-timer/"><svg viewBox="0 0 74 28" aria-hidden="true"><rect x="0" y="0" width="50" height="28" rx="2.5" fill="#1fa863"/><rect x="52.4" y="0" width="20" height="28" rx="2.5" fill="#dce5e0"/></svg><div><b>For Time</b><span>Lo más rápido posible</span></div></a></div></div><div><button type="button" data-pop="p-training" aria-expanded="false" aria-controls="p-training">Entrenos<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pop" id="p-training"><a class="it txt" href="/es/#workouts"><div><b>Entrenos legendarios</b><span>Fran, Cindy y más, con el temporizador listo</span></div></a><a class="it txt" href="/calculator/"><div><b>Calculadora de fuerza</b><span>1RM, %, Sinclair, DOTS, Wilks</span></div></a></div></div><a href="/es/tournaments/" aria-current="page">Torneos</a><div><button type="button" data-pop="p-org" aria-expanded="false" aria-controls="p-org">Organizadores<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pop" id="p-org"><a class="it txt" href="/es/compete/#list"><div><b>Añadir un torneo</b><span>Tu evento en la app y en el calendario</span></div></a><a class="it txt" href="/es/compete/"><div><b>Vídeo para jueces</b><span>Reloj, nombre y palabra clave en la imagen</span></div></a><a class="it txt" href="/heats/?lang=en&amp;ch=site"><div><b>Planificador de heats</b><span>Grupos, horas de salida y jueces</span></div></a></div></div></nav><div class="hd-end"><button type="button" class="theme" data-theme-btn aria-label="Tema" data-dark="Tema: Oscuro" data-light="Tema: Claro"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21q-3.775 0-6.387-2.613T3 12q0-3.45 2.25-5.988T11 3.05q.325-.05.575.088t.4.362t.163.525t-.188.575q-.425.65-.638 1.375T11.1 7.5q0 2.25 1.575 3.825T16.5 12.9q.775 0 1.538-.225t1.362-.625q.275-.175.563-.162t.512.137q.25.125.388.375t.087.6q-.35 3.45-2.937 5.725T12 21"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.463 15.538Q7 14.075 7 12t1.463-3.537T12 7t3.538 1.463T17 12t-1.463 3.538T12 17t-3.537-1.463M2 13q-.425 0-.712-.288T1 12t.288-.712T2 11h2q.425 0 .713.288T5 12t-.288.713T4 13zm18 0q-.425 0-.712-.288T19 12t.288-.712T20 11h2q.425 0 .713.288T23 12t-.288.713T22 13zm-8.712-8.287Q11 4.425 11 4V2q0-.425.288-.712T12 1t.713.288T13 2v2q0 .425-.288.713T12 5t-.712-.288m0 18Q11 22.426 11 22v-2q0-.425.288-.712T12 19t.713.288T13 20v2q0 .425-.288.713T12 23t-.712-.288M5.65 7.05L4.575 6q-.3-.275-.288-.7t.288-.725q.3-.3.725-.3t.7.3L7.05 5.65q.275.3.275.7t-.275.7t-.687.288t-.713-.288M18 19.425l-1.05-1.075q-.275-.3-.275-.712t.275-.688q.275-.3.688-.287t.712.287L19.425 18q.3.275.288.7t-.288.725q-.3.3-.725.3t-.7-.3M16.95 7.05q-.3-.275-.288-.687t.288-.713L18 4.575q.275-.3.7-.288t.725.288q.3.3.3.725t-.3.7L18.35 7.05q-.3.275-.7.275t-.7-.275M4.575 19.425q-.3-.3-.3-.725t.3-.7l1.075-1.05q.3-.275.712-.275t.688.275q.3.275.288.688t-.288.712L6 19.425q-.275.3-.7.288t-.725-.288"/></svg></button><div class="at"><button type="button" class="lang" data-pop="langs" aria-expanded="false" aria-controls="langs" aria-label="Idioma: Español"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9S15 18 12 21c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg>ES</button><div class="pop langs" id="langs"><a href="/tournaments/" hreflang="en" lang="en">English</a><a href="/ru/tournaments/" hreflang="ru" lang="ru">Русский</a><a href="/uk/tournaments/" hreflang="uk" lang="uk">Українська</a><a href="/de/tournaments/" hreflang="de" lang="de">Deutsch</a><a href="/es/tournaments/" hreflang="es" lang="es" aria-current=page>Español</a><a href="/fr/tournaments/" hreflang="fr" lang="fr">Français</a><a href="/pt/tournaments/" hreflang="pt" lang="pt">Português</a><a href="/it/tournaments/" hreflang="it" lang="it">Italiano</a><a href="/nl/tournaments/" hreflang="nl" lang="nl">Nederlands</a><a href="/da/tournaments/" hreflang="da" lang="da">Dansk</a><a href="/nb/tournaments/" hreflang="nb" lang="nb">Norsk</a><a href="/cs/tournaments/" hreflang="cs" lang="cs">Čeština</a><a href="/hr/tournaments/" hreflang="hr" lang="hr">Hrvatski</a><a href="/hu/tournaments/" hreflang="hu" lang="hu">Magyar</a><a href="/tr/tournaments/" hreflang="tr" lang="tr">Türkçe</a><a href="/id/tournaments/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/ja/tournaments/" hreflang="ja" lang="ja">日本語</a><a href="/ko/tournaments/" hreflang="ko" lang="ko">한국어</a><a href="/th/tournaments/" hreflang="th" lang="th">ไทย</a><a href="/ar/tournaments/" hreflang="ar" lang="ar" dir=rtl>العربية</a></div></div><div class="at"><button type="button" class="btn" data-pop="get" aria-expanded="false" aria-controls="get">Descargar</button><div class="pop getpop" id="get"><div class="qr"><img src="/landing/qr-site-es.svg?v=311dbc109e" alt="Código QR: abre Fitmer en el App Store o en Google Play desde tu móvil" width="124" height="124" loading="lazy"></div><p>¿Desde el ordenador? Escanea con el móvil.</p><div class="stores quiet"><a class="store" href="https://apps.apple.com/app/apple-store/id1509055701?pt=121440697&amp;mt=8&amp;ct=tournaments-es" data-store="ios" data-gc="store-ios-menu"><img src="/landing/badges/app-store-en.svg?v=a26fc5b383" alt="Descarga Fitmer en el App Store" width="156" height="52"></a><a class="store" href="https://play.google.com/store/apps/details?id=com.vivchar.fitmer&amp;referrer=utm_source%3Dtournaments-es%26utm_medium%3Dweb%26utm_campaign%3Dtournaments" data-store="android" data-gc="store-android-menu"><img src="/landing/badges/google-play-en.png?v=f73f1ba79f" alt="Consigue Fitmer en Google Play" width="175" height="52"></a></div></div></div><button type="button" class="burger" data-pop="sheet" aria-expanded="false" aria-controls="sheet" aria-label="Menú"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div></div><div class="sheet" id="sheet"><a class="main" href="/es/">Temporizadores</a><a href="/es/tabata-timer/">Tabata</a><a href="/es/emom-timer/">EMOM</a><a href="/es/amrap-timer/">AMRAP</a><a href="/es/crossfit-timer/">For Time</a><a class="main" href="/es/#workouts">Entrenos</a><a href="/es/#workouts">Entrenos legendarios</a><a href="/calculator/">Calculadora de fuerza</a><a class="main" href="/es/tournaments/">Torneos</a><a class="main" href="/es/compete/">Organizadores</a><a href="/es/compete/#list">Añadir un torneo</a><a href="/es/compete/">Vídeo para jueces</a><a href="/heats/?lang=en&amp;ch=site">Planificador de heats</a><details><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9S15 18 12 21c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg>Idioma: Español</summary><div class="lg"><a href="/tournaments/" hreflang="en" lang="en">English</a><a href="/ru/tournaments/" hreflang="ru" lang="ru">Русский</a><a href="/uk/tournaments/" hreflang="uk" lang="uk">Українська</a><a href="/de/tournaments/" hreflang="de" lang="de">Deutsch</a><a href="/es/tournaments/" hreflang="es" lang="es" aria-current=page>Español</a><a href="/fr/tournaments/" hreflang="fr" lang="fr">Français</a><a href="/pt/tournaments/" hreflang="pt" lang="pt">Português</a><a href="/it/tournaments/" hreflang="it" lang="it">Italiano</a><a href="/nl/tournaments/" hreflang="nl" lang="nl">Nederlands</a><a href="/da/tournaments/" hreflang="da" lang="da">Dansk</a><a href="/nb/tournaments/" hreflang="nb" lang="nb">Norsk</a><a href="/cs/tournaments/" hreflang="cs" lang="cs">Čeština</a><a href="/hr/tournaments/" hreflang="hr" lang="hr">Hrvatski</a><a href="/hu/tournaments/" hreflang="hu" lang="hu">Magyar</a><a href="/tr/tournaments/" hreflang="tr" lang="tr">Türkçe</a><a href="/id/tournaments/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/ja/tournaments/" hreflang="ja" lang="ja">日本語</a><a href="/ko/tournaments/" hreflang="ko" lang="ko">한국어</a><a href="/th/tournaments/" hreflang="th" lang="th">ไทย</a><a href="/ar/tournaments/" hreflang="ar" lang="ar" dir=rtl>العربية</a></div></details></div></header>
+<main>
+<section class="stage top-s on-dark"><div class="col"><h1>Torneos en Fitmer</h1><p class="sub">Participa desde la app: abre Torneos en la pantalla principal y elige un evento. El temporizador, el entrenamiento y el logo del evento se configuran solos.</p></div></section>
+<section class="sec"><div class="col">
+  <div class="t-list" data-now="En curso" data-soon="Próximamente" data-past="Finalizado">
+<article class="t-card" data-from="2026-12-22" data-to="2026-12-29"><div class="t-logo"><img src="/events/fitmer-cup-1.png" alt="" loading="lazy"></div><div class="t-body"><div class="t-head"><p class="t-meta"><span class="t-status"></span><time class="t-dates">2026-12-22 – 2026-12-29</time></p><h2>Fitmer Cup #1</h2></div><div class="t-text"><p>Torneo online: máximo de burpees en 7 minutos. Graba tu intento en el modo competición y envía tu resultado con el formulario de la web del torneo. Premio: Fitmer Pro. Todas las reglas están en la web del torneo.</p><ul class="t-tasks"><li><b>7 minutos de burpees</b></li></ul></div></div><a class="t-rules more" href="/es/cup/">Reglas y premios<svg class="ic go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="t-card" data-from="2027-01-20" data-to="2027-01-26"><div class="t-logo"><img src="/events/fitmer-cup-2-disc.png" alt="" loading="lazy"></div><div class="t-body"><div class="t-head"><p class="t-meta"><span class="t-status"></span><time class="t-dates">2027-01-20 – 2027-01-26</time></p><h2>Fitmer Cup #2</h2></div><div class="t-text"><p>Torneo online: sentadillas Tabata, 8 rondas de 20 segundos de trabajo y 10 segundos de descanso. Graba tu intento en el modo competición y envía tu resultado con el formulario de la web del torneo. Premio: Fitmer Pro. Todas las reglas están en la web del torneo.</p><ul class="t-tasks"><li><b>Sentadillas Tabata</b> <span>8 × 20/10</span></li></ul></div></div><a class="t-rules more" href="/es/cup-2/">Reglas y premios<svg class="ic go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="t-card" data-from="2027-02-17" data-to="2027-02-23"><div class="t-logo t-logo-empty" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><div class="t-body"><div class="t-head"><p class="t-meta"><span class="t-status"></span><time class="t-dates">2027-02-17 – 2027-02-23</time></p><h2>Fitmer Cup #3</h2></div><div class="t-text"><p>Torneo online en febrero. Anunciaremos el entrenamiento cerca del inicio.</p><ul class="t-tasks"><li><b>Entrenamiento por anunciar</b></li></ul></div></div></article>
+<article class="t-card" data-from="2027-03-17" data-to="2027-03-23"><div class="t-logo t-logo-empty" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><div class="t-body"><div class="t-head"><p class="t-meta"><span class="t-status"></span><time class="t-dates">2027-03-17 – 2027-03-23</time></p><h2>Fitmer Cup #4</h2></div><div class="t-text"><p>Torneo online en marzo. Anunciaremos el entrenamiento cerca del inicio.</p><ul class="t-tasks"><li><b>Entrenamiento por anunciar</b></li></ul></div></div></article>
+  </div>
+</div></section>
+<section class="sec talk"><div class="col own">
+  <div><h2>¿Organiza un torneo?</h2><p class="sub">Añádalo a la lista de la app: los atletas tendrán su temporizador, su entrenamiento y su logo con un toque.</p></div>
+  <a class="btn big" href="/es/compete/#list">Para organizadores<svg class="ic go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></section>
+</main>
+<section class="get on-dark" id="app"><div class="col get-in"><div><h2>Tu próximo entreno, contado en voz alta.</h2><div class="stores"><a class="store" href="https://apps.apple.com/app/apple-store/id1509055701?pt=121440697&amp;mt=8&amp;ct=tournaments-es" data-store="ios" data-gc="store-ios-final"><img src="/landing/badges/app-store-en.svg?v=a26fc5b383" alt="Descarga Fitmer en el App Store" width="156" height="52"></a><a class="store" href="https://play.google.com/store/apps/details?id=com.vivchar.fitmer&amp;referrer=utm_source%3Dtournaments-es%26utm_medium%3Dweb%26utm_campaign%3Dtournaments" data-store="android" data-gc="store-android-final"><img src="/landing/badges/google-play-en.png?v=f73f1ba79f" alt="Consigue Fitmer en Google Play" width="175" height="52"></a></div></div><div class="qr"><img src="/landing/qr-site-es.svg?v=311dbc109e" alt="Código QR: abre Fitmer en el App Store o en Google Play desde tu móvil" width="144" height="144" loading="lazy"><p>¿Desde el ordenador? Escanea con el móvil.</p></div></div></section><footer class="ft"><div class="col"><div class="ft-c"><div><a class="logo" href="/es/" aria-label="Fitmer"><svg viewBox="0 0 4627 686" aria-hidden="true"><path d="M74 686V-2H697V166H307V283H646V447H307V686ZM808 686V-2H1041V686ZM1396 686V180H1138V-2H1886V180H1629V686Z"/><path class="m" d="M1985 686V-2H2331L2405 245Q2411 262 2419 290Q2426 319 2434 351Q2442 382 2448 407H2456Q2461 387 2468 358Q2476 330 2484 300Q2492 269 2499 245L2573 -2H2908V686H2680V413Q2680 380 2680 344Q2681 307 2681 274Q2682 240 2682 217H2674Q2669 238 2662 267Q2654 296 2647 324Q2639 351 2632 372L2534 686H2343L2244 372Q2236 346 2228 317Q2220 288 2213 262Q2207 235 2202 217H2194Q2195 238 2196 270Q2197 303 2197 340Q2198 377 2198 413V686ZM3058 686V-2H3720V166H3292V258H3660V418H3292V518H3727V686ZM3844 686V-2H4354Q4431 -2 4483 29Q4534 61 4560 112Q4586 163 4586 222Q4586 289 4555 342Q4525 394 4469 426L4604 686H4341L4237 463H4077V686ZM4077 301H4284Q4311 301 4329 282Q4348 263 4348 230Q4348 209 4339 194Q4331 179 4317 170Q4302 162 4284 162H4077Z"/></svg></a></div><nav aria-label="Temporizadores"><b>Temporizadores</b><a href="/es/tabata-timer/">Tabata</a><a href="/es/emom-timer/">EMOM</a><a href="/es/amrap-timer/">AMRAP</a><a href="/es/crossfit-timer/">For Time</a><a href="https://chromewebstore.google.com/detail/fhnleojfcenkcmdkphnabdkgcialhnil">Extensión de Chrome</a></nav><nav aria-label="Entrenos"><b>Entrenos</b><a href="/es/#workouts">Entrenos legendarios</a><a href="/calculator/">Calculadora de fuerza</a><a href="/code/">Introducir un código</a></nav><nav aria-label="Eventos online"><b>Eventos online</b><a href="/es/tournaments/">Torneos</a><a href="/es/compete/#list">Añadir un torneo</a><a href="/es/compete/">Vídeo para jueces</a><a href="/heats/?lang=en&amp;ch=site">Planificador de heats</a></nav><nav aria-label="Fitmer"><b>Fitmer</b><a href="/es/#platforms">Plataformas</a><a href="mailto:support@fitmer.app">Contáctanos</a><a href="/privacy.html">Privacidad</a><a href="/terms.html">Condiciones</a></nav></div><div class="ft-l"><span>© 2027 Fitmer</span><div><a href="https://www.instagram.com/fitmer.app/" rel="noopener">Instagram</a><a href="https://www.youtube.com/@fitmerapp" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@fitmerapp" rel="noopener">TikTok</a><a href="https://www.instagram.com/fitmerapp/" rel="noopener">Instagram <i>RU</i></a><a href="https://t.me/fitmer_app" rel="noopener">Telegram <i>RU</i></a></div></div></div></footer>
+</div>
+<script>
+/* Статус и даты по data-from/to (включительно, по местной дате): идёт → сверху, завершённые — вниз. */
+(function () {
+  var list = document.querySelector('.t-list');
+  if (!list) return;
+  var lang = document.documentElement.lang || 'en';
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  function day(s) { var p = (s || '').split('-'); return p.length === 3 ? new Date(+p[0], p[1] - 1, +p[2]) : null; }
+  var fmt = null;
+  try { fmt = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
+  var cards = Array.prototype.slice.call(list.querySelectorAll('.t-card'));
+  cards.forEach(function (c) {
+    var a = day(c.dataset.from), b = day(c.dataset.to), st = 'soon';
+    if (a && b) st = today < a ? 'soon' : today > b ? 'past' : 'now';
+    c.classList.add(st);
+    var rules = c.querySelector('.t-rules');
+    if (rules && st === 'now') rules.className = 't-rules btn big';
+    c.querySelector('.t-status').textContent = list.dataset[st] || '';
+    var t = c.querySelector('.t-dates');
+    if (fmt && a && b) { try { t.textContent = fmt.formatRange ? fmt.formatRange(a, b) : fmt.format(a) + ' – ' + fmt.format(b); } catch (e) {} }
+  });
+  var rank = { now: 0, soon: 1, past: 2 };
+  cards.sort(function (x, y) {
+    var rx = rank[['now', 'soon', 'past'].find(function (k) { return x.classList.contains(k); })];
+    var ry = rank[['now', 'soon', 'past'].find(function (k) { return y.classList.contains(k); })];
+    return rx - ry || (rx === 2 ? (y.dataset.from > x.dataset.from ? 1 : -1) : (x.dataset.from > y.dataset.from ? 1 : -1));
+  }).forEach(function (c) { list.appendChild(c); });
+})();
+</script>
+</body>
+</html>

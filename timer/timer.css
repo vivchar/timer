@@ -1,0 +1,93 @@
+/* Страницы режимов и комплексов: первый экран с таймером. Пульт, цифры, дорожка и тексты — landing/site.css.
+   Разметка — website/tools/timer.html и build_timers.py, движок — timer.js. Спека — docs/infrastructure/site.md. */
+.tmr { padding-top: 116px; }
+.tmr > .col { width: 100%; }
+.tmr h1 { font-size: clamp(32px, 4.4vw, 64px); }
+.tmr .sub { margin-top: 16px; }
+.tmr .hd2, .tmr .fc { display: grid; grid-template-columns: minmax(0,1fr) 400px; gap: 24px 56px; align-items: end; }
+.tmr .hd2 > :only-child { grid-column: 1/-1; }
+.tmr .fc { padding-block: 36px 26px; }
+.tmr .clock { --fs: clamp(130px, 21.5vw, 320px); margin-inline-start: -.03em; }
+.tmr.tap .clock { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tmr .words { display: flex; flex-wrap: wrap; gap: 0 .7em; margin-bottom: 24px; }
+.tmr .rd { color: var(--on2); font-variant-numeric: tabular-nums; }
+.tmr.paused .face { opacity: .62; }
+.tmr .face { transition: opacity .3s; min-width: 0; }
+.tmr .trk { padding-bottom: 14px; }
+.tmr .track { height: 72px; }
+.tmr .track b { position: absolute; z-index: 1; top: 0; bottom: 0; width: 2px; background: var(--sbg); transition: background-color .5s; }
+.tmr #splits { min-height: 1.5em; margin-top: 10px; color: var(--on2); font-size: 17px; font-variant-numeric: tabular-nums; }
+
+/* Состав комплекса рядом с названием. */
+.mv li { display: grid; grid-template-columns: 112px minmax(0,1fr) auto; gap: 14px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--onl); font-size: 18px; line-height: 1.3; }
+.mv b { font: 600 26px/1 var(--num); white-space: nowrap; }
+.mv i { font-style: normal; font-size: 17px; color: var(--on2); white-space: nowrap; }
+.mv p { font-size: 15px; line-height: 1.35; color: var(--on2); padding-top: 8px; }
+
+/* Переключатель режимов: ссылки, чтобы у каждого режима был свой адрес. Плашка та же, что под кнопками (.seg > i). */
+.site .tmr .seg a { position: relative; z-index: 1; flex: 1; text-decoration: none; display: grid; place-items: center; min-height: 46px; padding: 0 6px; font-weight: 800; font-size: 14px; color: var(--on2); white-space: nowrap; transition: color .2s; }
+.site .tmr .seg a:hover { color: var(--on); }
+.site .tmr .seg a[aria-current] { color: var(--act-ink); }
+
+/* Заголовок и подпись занимают поровну места на всех четырёх страницах, иначе переключатель прыгает. */
+.tmr:has(nav.seg) .sub { min-height: 2lh; }
+
+/* Пульт: добавлены «Пропустить» и финиш со сторами на месте строк. */
+/* Подсказка «дальше» бывает в две строки: место под неё держим всегда. */
+.tmr .bare .top { min-height: 54px; }
+.tmr .line { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.tmr .line p { font-size: 17px; line-height: 1.35; max-height: 2.7em; overflow: hidden; }
+.tmr #skip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; font-size: 15px; white-space: nowrap; transition: opacity .3s, visibility .3s; }
+.tmr #skip.off { opacity: 0; visibility: hidden; position: absolute; }
+.tmr .fin { align-self: end; display: grid; gap: 14px; transition: opacity .32s .1s, visibility .32s; }
+.tmr .fin:not(.on) { opacity: 0; visibility: hidden; transition-delay: 0s; }
+.tmr .fin p { font-size: 16px; line-height: 1.35; color: var(--on2); }
+.tmr .fin .stores { flex-wrap: nowrap; gap: 10px; }
+.tmr .fin .store { flex: 156 1 0; min-width: 0; max-width: 156px; }
+.tmr .fin .store + .store { flex-grow: 175; max-width: 175px; }
+.tmr .fin .store img { width: 100%; height: auto; }
+/* Финиш выше строк не поднимает: ряд ровно по высоте блока. */
+.tmr .mid { grid-template-rows: 100%; }
+.tmr .ctl[style*="--n:1"] .fin p { display: none; }
+
+/* Весь экран: остаются цифры, пульт и дорожка. На iPhone браузер его не даёт, растягиваем стилями. */
+.tmr.full { position: fixed; inset: 0; z-index: 60; overflow: hidden auto; display: flex; flex-direction: column; justify-content: safe center; }
+html.locked { overflow: hidden; }
+.tmr:is(:fullscreen, .full) { padding-block: 24px; }
+.tmr:is(:fullscreen, .full) :is(.crumb, .hd2) { display: none; }
+.tmr:is(:fullscreen, .full) .clock { --fs: min(23vw, 60vh); }
+.tmr:is(:fullscreen, .full) .col { max-width: none; }
+
+@media (max-width: 380px) { .tmr:has(nav.seg) .sub { min-height: 3lh; } }
+.more-l { background: var(--surf); }
+.more-l .rows-l { margin-top: 32px; }
+.site .get .open { display: flex; width: fit-content; margin-bottom: 16px; }
+.site .get .sub { margin: -14px 0 28px; }
+.site .get .open + .stores { margin-top: 0; }
+@media (max-width: 1040px) {
+  .tmr .hd2, .tmr .fc { grid-template-columns: minmax(0,1fr); }
+  .tmr .fc { gap: 18px; }
+}
+@media (max-width: 700px) {
+  .tmr { padding-top: 78px; }
+  .tmr h1 { font-size: clamp(28px, 8vw, 40px); }
+  .tmr:has(nav.seg) h1 { font-size: min(8vw, 40px, calc((100vw - 40px) / var(--h1w, 9))); white-space: nowrap; }
+  .tmr .sub { margin-top: 10px; font-size: 17px; line-height: 1.35; }
+  .tmr .fc { padding-block: 20px 16px; }
+  .tmr .clock { --fs: 40vw; }
+  .tmr .words { margin-bottom: 12px; font-size: 18px; }
+  .tmr .track { height: 48px; }
+  .mv li { grid-template-columns: 92px minmax(0,1fr) auto; padding: 8px 0; font-size: 17px; }
+  .mv b { font-size: 22px; }
+  .tmr:is(:fullscreen, .full) .clock { --fs: 42vw; }
+}
+@media (max-width: 900px) and (orientation: landscape) {
+  .tmr:is(:fullscreen, .full) { padding-block: 0; }
+  .tmr:is(:fullscreen, .full) .fc { grid-template-columns: minmax(0,1fr) 320px; align-items: start; padding-block: 14px; }
+  /* Пульт выше экрана телефона: цифры держим на месте, «Старт» сразу под режимами. */
+  .tmr:is(:fullscreen, .full) .fc > :first-child { position: sticky; top: 14px; }
+  .tmr:is(:fullscreen, .full) .ctl .goes { order: 1; margin: 8px 0; }
+  .tmr:is(:fullscreen, .full) .ctl .mid { order: 2; }
+  .tmr:is(:fullscreen, .full) .ctl .tools { order: 3; }
+  .tmr:is(:fullscreen, .full) .clock { --fs: 25vw; }
+}
